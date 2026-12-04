@@ -1,0 +1,22 @@
+# Mac / Windows / Linux system files
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+*~
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Just in case (this site has no build step or secrets)
+node_modules/
+.env
+.env.*
+dist/
+build/
+.wrangler/
+
+# Personal backups from the game's 💾 Backup button: keep these off GitHub
+pack-quest-backup-*.json
