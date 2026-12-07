@@ -1534,7 +1534,7 @@ body{background:
 
   <div class="hsec hidden" data-door="learn"><h2>📘 Learn <small>present the grammar or feelings, then play</small></h2><div class="tiles4">
     <button class="tile t-l" id="homeLessons" style="min-height:130px"><span class="tag">58 topics · Pre-A1 → C1 · slides for screen sharing</span><div class="ic">📘</div><h3>Grammar lessons</h3><p>Examples → check questions → the rule → rule check → spot the mistake → quick quiz → play a game with the same grammar.</p></button>
-    <button class="tile t-l" id="homeEmoLessons" style="min-height:130px"><span class="tag">21 topics · Pre-A1 → C2 · slides for screen sharing</span><div class="ic">😊</div><h3>Emotions lessons</h3><p>Feeling words, -ed / -ing, prepositions, idioms and more → quick quiz → play a game with emotions questions.</p></button>
+    <button class="tile t-l" id="homeEmoLessons" style="min-height:130px"><span class="tag">28 topics · Pre-A1 → C2 · slides for screen sharing</span><div class="ic">😊</div><h3>Emotions lessons</h3><p>Feeling words, -ed / -ing, prepositions, idioms and more → quick quiz → play a game with emotions questions.</p></button>
   </div></div>
   <div class="hsec hidden" data-door="games"><h2>🎤 Game shows <small>teams or solo</small></h2><div class="tiles4">
     <button class="tile t-m" data-g="m"><span class="tag">Any questions</span><div class="ic">🪜</div><h3>Star Ladder</h3><p>Climb 15 questions to the top star, with 3 helpers.</p></button>
@@ -14811,6 +14811,203 @@ const EMO_LESSONS=[
  tip:"One idiom per paragraph is plenty – too many sound unnatural.",
  err:[["I was on tenterhook.","I was on *tenterhooks*."],["She walked in the air.","She was *walking on air*."],["It made my blood boiling.","It made my blood *boil*."]]}
 ];
+
+/* ===== MORE EMOTIONS: one new lesson per level + new words in the question bank ===== */
+EMO_LESSONS.push(
+{id:"emo-good",lv:"P",e:"👍",n:"Good, bad, great, OK!",k:"w,s",w:["good","bad","great","OK","sick","brave","silly"],
+ ex:["I feel *great*! 🤩","I feel *bad*. 😞","I'm *OK*. 🙂","He's *sick*. 🤒","She's *brave*! 🦸‍♀️"],
+ ccq:[["“I feel great!” Am I very happy or a little sad?","very happy","a little sad"],["“He's sick.” Does he go to the doctor or to a party?","to the doctor","to a party"]],
+ form:[["word","face","example"],["*great*","🤩","I'm great! I've got a new bike."],["*good*","😊","I feel good today."],["*OK*","🙂","I'm OK, thank you."],["*bad*","😞","I feel bad. I broke the cup."],["*sick*","🤒","He's sick. He's in bed."],["*brave*","🦸","She's brave. She isn't scared."],["*silly*","🤪","I feel silly in this hat!"]],
+ use:["To answer <i>How are you?</i>: <i>Great! / Good. / OK. / Not good.</i>","To talk about how you feel inside: <i>I feel bad. I feel brave.</i>"],
+ tip:"Great 🤩 → good 😊 → OK 🙂 → bad 😞",
+ err:[["I am greatly!","I am *great*!"],["He sick.","He*'s* sick."],["I feels good.","I *feel* good."],["She is brave. She is very scared.","She is brave. She *isn't* scared."],["He are OK.","He *is* OK."],["We is silly!","We *are* silly!"]],
+ rq:[["Which word is the happiest?","great","OK","bad"],["Which word goes with “I”?","I feel","I feels","I feeling"],["“Brave” means…","not scared","very hungry","very sad"]]},
+{id:"emo-calm",lv:"A1",e:"😌",n:"Calm, sorry, lucky, upset",k:"w,s",w:["calm","sorry","lucky","unhappy","busy","upset"],
+ ex:["I'm on the beach. I feel *calm*. 🏖️","I broke your pen. I'm *sorry*. 😔","I found 10 euros! I'm *lucky*! 🍀","She's *upset* because her cat is ill. 😢","Dad has a lot of work. He's *busy*. 💼"],
+ ccq:[["“I'm sorry.” Did I do something good or something wrong?","something wrong","something good"],["“He's lucky.” Did something good happen or something bad?","something good","something bad"]],
+ form:[["word","meaning","example"],["*calm*","quiet, not worried","The sea is quiet. I feel calm."],["*sorry*","sad about something you did","I'm sorry I'm late."],["*lucky*","good things happen to you","I'm lucky! I won the game."],["*unhappy*","not happy","He's unhappy at his new school."],["*busy*","lots to do","Mum's busy. She's cooking."],["*upset*","sad and worried","She's upset. She lost her phone."]],
+ use:["To say how you feel and why: <i>I'm upset because…</i>","To say sorry: <i>I'm sorry I broke it.</i>"],
+ tip:"un- = not: unhappy = not happy",
+ err:[["I'm sorry because I late.","I'm sorry *I'm* late."],["She is very luck.","She is very *lucky*."],["He is no happy.","He is *unhappy*. / He *isn't* happy."],["I am calmly.","I am *calm*."],["They is busy.","They *are* busy."],["She upset.","She*'s* upset."]],
+ rq:[["What does “un-” mean in “unhappy”?","not","very","a little"],["Which sentence is right?","I'm sorry I'm late.","I sorry I'm late.","I'm sorry I late."],["Which word means “good things happen to you”?","lucky","busy","calm"]]},
+{id:"emo-cheer",lv:"A2",e:"😊",n:"Cheerful, stressed, miserable…",k:"w,s",w:["cheerful","stressed","miserable","pleased","thankful","disgusted","hopeful"],
+ ex:["My grandma always smiles. She's very *cheerful*. 😊","I have three exams this week. I'm *stressed*! 😫","It's cold, raining and I'm ill. I feel *miserable*. 🌧️","The teacher was *pleased* with my homework. 👍","Ugh! There's a hair in my soup. I'm *disgusted*! 🤢"],
+ ccq:[["“I'm stressed.” Do I have too much to do or nothing to do?","too much to do","nothing to do"],["“I feel miserable.” Am I very happy or very unhappy?","very unhappy","very happy"]],
+ form:[["word","meaning","example"],["*cheerful*","happy and smiling","He's always cheerful in the morning."],["*stressed*","worried because of too much work","She's stressed about her exams."],["*miserable*","very unhappy","I feel miserable when it rains."],["*pleased*","happy about something","I'm pleased with my test result."],["*thankful*","happy that something is good","I'm thankful for my friends."],["*disgusted*","feeling something is horrible","I'm disgusted by the dirty kitchen."],["*hopeful*","thinking something good will happen","We're hopeful we'll win."]],
+ use:["Use <b>about</b>, <b>with</b> and <b>for</b>: <i>stressed about, pleased with, thankful for</i>","<i>-ful</i> often means “full of”: hopeful, thankful, cheerful"],
+ tip:"-ful = full of: hope → hopeful, thanks → thankful, cheer → cheerful",
+ err:[["I'm stressed for my exams.","I'm stressed *about* my exams."],["She's pleased about her new bike.","She's pleased *with* her new bike."],["I'm thankful of my family.","I'm thankful *for* my family."],["He's very cheerfull.","He's very *cheerful*."],["The food was disgusted.","The food was *disgusting*."],["I feel misery today.","I feel *miserable* today."]],
+ rq:[["What does “-ful” mean in “hopeful”?","full of","without","not"],["Which preposition goes with “pleased”?","with","for","on"],["“Disgusting” describes…","the thing that is horrible","how a person feels","a happy feeling"]]},
+{id:"emo-confident",lv:"B1",e:"💪",n:"Confident, insecure, overwhelmed…",k:"w,s",w:["confident","insecure","overwhelmed","impressed","offended","puzzled","envious","emotional"],
+ ex:["I've practised a lot, so I feel *confident* about the test. 💪","He feels *insecure* about his English when he speaks in public. 😟","So many emails and so little time – I'm *overwhelmed*! 📧","I was really *impressed* by her speech. 👏","She was *offended* when he laughed at her accent. 😤"],
+ ccq:[["“I'm overwhelmed.” Do I have too much to deal with or too little?","too much","too little"],["“He was offended.” Did someone say something rude or something kind?","something rude","something kind"]],
+ form:[["word","meaning","example"],["*confident*","sure you can do something","I'm confident about the interview."],["*insecure*","not sure of yourself","She's insecure about her looks."],["*overwhelmed*","with too much to deal with","I'm overwhelmed with work."],["*impressed*","admiring something","We were impressed by the view."],["*offended*","upset by something rude","He was offended by the joke."],["*puzzled*","confused, can't understand","I'm puzzled by this question."],["*envious*","wanting what someone else has","I'm envious of her new car."],["*emotional*","showing strong feelings","She got emotional at the wedding."]],
+ use:["Learn the prepositions: <i>confident about, insecure about, overwhelmed with/by, impressed by, offended by, envious of</i>","<i>get emotional</i> = start to cry or show strong feelings"],
+ tip:"in- = not: secure → insecure. Confident ↔ insecure.",
+ err:[["I'm very confident of the exam.","I'm very confident *about* the exam."],["We were impressed from the show.","We were impressed *by* the show."],["She's envious on her sister.","She's envious *of* her sister."],["He felt offending by the comment.","He felt *offended* by the comment."],["I'm overwhelming with homework.","I'm *overwhelmed* with homework."],["I got very emotion at the end of the film.","I got very *emotional* at the end of the film."]],
+ rq:[["What is the opposite of “confident”?","insecure","impressed","envious"],["Which preposition goes with “impressed”?","by","of","on"],["Which preposition goes with “envious”?","of","with","about"]]},
+{id:"emo-devastated",lv:"B2",e:"😱",n:"Devastated, overjoyed, appalled…",k:"w,s",w:["devastated","overjoyed","restless","sentimental","bitter","vulnerable","startled","appalled","intrigued"],
+ ex:["She was *devastated* when her dog died. 💔","We were *overjoyed* to hear that she'd had a baby. 👶","I'm too *restless* to sit and watch a film. 🦵","He gets *sentimental* when he looks at old photos. 📸","I was *appalled* by the way they treated the animals. 😡"],
+ ccq:[["“She was devastated.” Was she a little sad or extremely sad?","extremely sad","a little sad"],["“I was startled.” Was it a sudden surprise or a slow feeling?","a sudden surprise","a slow feeling"]],
+ form:[["word","meaning","example"],["*devastated*","extremely shocked and sad","He was devastated by the news."],["*overjoyed*","extremely happy","They were overjoyed at the result."],["*restless*","unable to relax or keep still","The kids are restless on long trips."],["*sentimental*","emotional about the past","I'm sentimental about my old toys."],["*bitter*","angry and hurt about unfair treatment","She's still bitter about losing her job."],["*vulnerable*","easily hurt, physically or emotionally","He felt vulnerable after the operation."],["*startled*","suddenly surprised or frightened","The loud bang startled me."],["*appalled*","shocked because something is very bad","We were appalled at the price."],["*intrigued*","very interested in something strange","I'm intrigued by his story."]],
+ use:["Strong adjectives go with <i>absolutely</i>, not <i>very</i>: <i>absolutely devastated / overjoyed / appalled</i>","Common prepositions: <i>appalled at/by, overjoyed at, bitter about, intrigued by</i>"],
+ tip:"absolutely devastated ✅ · very devastated ❌",
+ err:[["I was very devastated.","I was *absolutely* devastated."],["She's still bitter for the divorce.","She's still bitter *about* the divorce."],["We were appalled about his rudeness.","We were appalled *at / by* his rudeness."],["He was startling by the noise.","He was *startled* by the noise."],["I'm intriguing by the mystery.","I'm *intrigued* by the mystery."],["She feels vulnerability after the accident.","She feels *vulnerable* after the accident."]],
+ rq:[["Which word goes with “devastated” and “overjoyed”?","absolutely","very","a bit"],["“Startled” describes a feeling that is…","sudden","slow and calm","long-lasting"],["“Sentimental” is about feelings for…","the past","the future","money"]]},
+{id:"emo-exasperated",lv:"C1",e:"😮‍💨",n:"Exasperated, disillusioned, ambivalent…",k:"w,s",w:["exasperated","disillusioned","ambivalent","aggrieved","perturbed","nonchalant","jaded","remorseful","rattled"],
+ ex:["I've explained it five times – I'm *exasperated*! 😮‍💨","After years in politics, she became *disillusioned* with the system. 🗳️","I'm *ambivalent* about moving abroad – part of me wants to, part of me doesn't. ⚖️","He seemed *nonchalant* about losing the match. 🤷","The scary phone call left her quite *rattled*. 📞"],
+ ccq:[["“I'm ambivalent.” Do I have mixed feelings or one clear feeling?","mixed feelings","one clear feeling"],["“She became disillusioned.” Did she lose her good opinion or gain it?","lose it","gain it"]],
+ form:[["word","meaning","example"],["*exasperated*","very annoyed, out of patience","She was exasperated by the delays."],["*disillusioned*","disappointed because something isn't as good as you believed","He's disillusioned with his job."],["*ambivalent*","having mixed feelings","I'm ambivalent about the offer."],["*aggrieved*","feeling treated unfairly","Workers felt aggrieved at the decision."],["*perturbed*","worried and anxious","She seemed perturbed by the news."],["*nonchalant*","calm, seeming not to care","He was nonchalant about the danger."],["*jaded*","bored because you've done too much of something","I'm jaded with city life."],["*remorseful*","feeling sorry for doing something wrong","He was remorseful about his actions."],["*rattled*","nervous and confused","The question rattled the minister."]],
+ use:["Useful patterns: <i>exasperated by/at, disillusioned with, ambivalent about, aggrieved at/by, jaded with</i>","<i>nonchalant</i> and <i>rattled</i> are near opposites: calm ↔ shaken"],
+ tip:"Mixed feelings? → ambivalent. No longer believe in it? → disillusioned.",
+ err:[["I'm disillusioned of politics.","I'm disillusioned *with* politics."],["She felt very ambivalent for the offer.","She felt *ambivalent about* the offer."],["He was remorse after the argument.","He was *remorseful* after the argument."],["I'm exasperating by the delays.","I'm *exasperated* by the delays."],["She was perturbed of the news.","She was perturbed *by* the news."],["The interview really rattle him.","The interview really *rattled* him."]],
+ rq:[["Which word means “having mixed feelings”?","ambivalent","nonchalant","jaded"],["Which preposition goes with “disillusioned”?","with","of","for"],["Which word is closest to “very sorry for what you did”?","remorseful","aggrieved","perturbed"]]},
+{id:"emo-rueful",lv:"C2",e:"🎭",n:"Rueful, incensed, sanguine…",k:"w,s",w:["melancholy","rueful","incensed","apoplectic","disconsolate","sanguine","trepidatious","effervescent","querulous"],
+ ex:["She gave a *rueful* smile as she admitted her mistake. 😅","Residents were *incensed* by plans to close the hospital. 🏥","He remains *sanguine* about the company's future. 🌤️","The coach was *apoplectic* after the referee's decision. 🤬","A *melancholy* mood hung over the empty house. 🌫️"],
+ ccq:[["“He remains sanguine.” Is he optimistic or pessimistic?","optimistic","pessimistic"],["“She was disconsolate.” Could anyone comfort her easily?","No","Yes"]],
+ form:[["word","meaning","example"],["*melancholy*","a deep, long-lasting sadness","a melancholy song"],["*rueful*","showing regret, often with a little humour","a rueful smile"],["*incensed*","extremely angry","They were incensed at the decision."],["*apoplectic*","so angry you can hardly speak","He was apoplectic with rage."],["*disconsolate*","so sad that nothing helps","The disconsolate fans left early."],["*sanguine*","calmly optimistic","She's sanguine about her chances."],["*trepidatious*","nervous and fearful","I felt trepidatious before the speech."],["*effervescent*","lively and full of energy","her effervescent personality"],["*querulous*","complaining in an irritated way","a querulous voice"]],
+ use:["These words are mostly literary or formal – great for C2 writing.","Patterns: <i>incensed at/by, sanguine about, apoplectic with rage</i>"],
+ tip:"sanguine = calmly optimistic (not “bloody”, its old meaning!)",
+ err:[["He was incensed for the decision.","He was incensed *at / by* the decision."],["She's sanguine of her chances.","She's sanguine *about* her chances."],["He gave a ruthful smile.","He gave a *rueful* smile."],["The fans were disconsolated.","The fans were *disconsolate*."],["She has an effervescing personality.","She has an *effervescent* personality."],["The coach was apoplectic of rage.","The coach was apoplectic *with* rage."]],
+ rq:[["Which word means “calmly optimistic”?","sanguine","rueful","querulous"],["Which word describes someone who complains in an irritated way?","querulous","effervescent","melancholy"],["Which is the strongest anger?","apoplectic","annoyed","irritated"]]}
+);
+const EMO_RAW_MORE={
+P:`w|👍|I feel very well! I feel…|great|bad;sick;silly|Great = very good.
+w|😞|I broke my toy. I feel…|bad|great;good;brave|When something goes wrong, you feel bad.
+w|🙂|How are you? I'm not great, but I'm not bad. I'm…|OK|sick;silly;brave|OK = not good, not bad.
+w|🤒|He has a temperature. He's…|sick|brave;great;silly|Sick = ill.
+w|🦸|She isn't scared of the big dog. She's…|brave|sick;bad;silly|Brave = not scared.
+w|🤪|I'm wearing a funny hat. I feel…|silly|sick;sad;brave|Silly = funny, not serious.
+w|😊|I feel ___ today. I'm happy.|good|bad;sick;cold|Good = happy and well.
+w|🤒|What's the opposite of ‘well’?|sick|great;brave;good|well ≠ sick
+w|😞|What's the opposite of ‘good’?|bad|great;OK;brave|good ≠ bad
+s|🚲|I've got a new bike! I feel…|great|bad;sick;scared|A new bike = great!
+s|🛏️|I'm in bed. I can't go to school. I'm…|sick|brave;great;silly|You stay in bed when you are sick.
+s|🦁|I'm not scared of the lion! I'm…|brave|sick;sad;bad|Brave people are not scared.
+s|🍦|I dropped my ice cream. I feel…|bad|great;brave;silly|Losing your ice cream is bad!
+s|🤡|We're dancing and laughing. We feel…|silly|sick;sad;tired|Silly = funny and playful.
+s|💉|The doctor gives her an injection. She doesn't cry. She's…|brave|sick;silly;hungry|Brave = not afraid.
+s|🙂|How are you? – I'm ___, thanks.|OK|sick;bad;scared|We often say: I'm OK, thanks.`,
+A1:`w|😌|I'm sitting by the lake. Everything is quiet. I feel…|calm|busy;upset;lucky|Calm = quiet and relaxed.
+w|😔|I broke your cup. I'm…|sorry|lucky;calm;busy|We say sorry when we do something wrong.
+w|🍀|I found some money! I'm…|lucky|sorry;busy;unhappy|Lucky = good things happen to you.
+w|😟|She isn't happy. She's…|unhappy|lucky;calm;busy|un- + happy = not happy.
+w|💼|Dad has a lot of work today. He's…|busy|calm;lucky;sorry|Busy = lots to do.
+w|😢|Her cat is ill. She's…|upset|lucky;calm;busy|Upset = sad and worried.
+w|😌|What's the opposite of ‘worried’?|calm|busy;upset;sorry|worried ≠ calm
+w|😟|What's the opposite of ‘happy’?|unhappy|lucky;calm;busy|happy ≠ unhappy
+s|🎟️|I won a ticket to the concert! I'm…|lucky|sorry;upset;busy|Winning something = lucky.
+s|⏰|I'm late for school. I say: I'm ___ I'm late.|sorry|lucky;calm;busy|I'm sorry I'm late.
+s|📚|I've got lots of homework and football practice. I'm…|busy|calm;lucky;sorry|Lots to do = busy.
+s|💔|He lost his best friend's present. He's…|upset|lucky;calm;busy|Losing something makes you upset.
+s|🧘|Take a deep breath. Be…|calm|busy;upset;lucky|Breathing slowly helps you be calm.
+s|🌧️|He doesn't like his new school. He's…|unhappy|lucky;busy;calm|Not happy = unhappy.
+s|🎲|I always win this game! I'm so…|lucky|sorry;upset;busy|Always winning = lucky!
+s|🏥|My grandma is in hospital. I'm…|upset|lucky;busy;calm|We feel upset when someone we love is ill.`,
+A2:`w|😊|He's always smiling and happy. He's…|cheerful|miserable;stressed;disgusted|Cheerful = happy and smiling.
+w|😫|I have too much work! I'm…|stressed|cheerful;pleased;hopeful|Stressed = worried because of too much work.
+w|🌧️|I'm cold, wet and ill. I feel…|miserable|cheerful;pleased;hopeful|Miserable = very unhappy.
+w|👍|The teacher is happy with my work. She's…|pleased|disgusted;stressed;miserable|Pleased = happy about something.
+w|🙏|I'm happy I have good friends. I'm ___ for them.|thankful|disgusted;stressed;miserable|thankful for = happy and grateful.
+w|🤢|There's a fly in my soup! I'm…|disgusted|cheerful;hopeful;pleased|Disgusted = feeling something is horrible.
+w|🤞|I think we will win. I'm…|hopeful|miserable;disgusted;stressed|Hopeful = thinking something good will happen.
+w|😊|What's the opposite of ‘miserable’?|cheerful|stressed;disgusted;thankful|miserable ≠ cheerful
+s|📝|Three exams tomorrow and I haven't studied! I'm…|stressed|cheerful;pleased;thankful|Too much to do = stressed.
+s|🎁|My friend helped me move house. I'm very ___ .|thankful|disgusted;miserable;stressed|We feel thankful when people help us.
+s|🧹|The bathroom is so dirty! I'm…|disgusted|hopeful;cheerful;pleased|Something horrible = disgusted.
+s|⚽|We're losing 1–0, but there are ten minutes left. I'm still…|hopeful|disgusted;miserable;stressed|Hopeful = thinking it can still be good.
+s|🏅|Mum saw my medal. She was very ___ .|pleased|disgusted;stressed;miserable|Pleased = happy with something.
+s|☔|It rained all holiday. We were…|miserable|cheerful;thankful;hopeful|Miserable = very unhappy.
+g|😫|She's stressed ___ her exams.|about|with;for;of|stressed about something
+g|👍|I'm pleased ___ my test result.|with|for;about;of|pleased with something
+g|🙏|I'm thankful ___ your help.|for|with;of;about|thankful for something
+g|🤢|The smell was ___ !|disgusting|disgusted;disgust;disgustful|-ing describes the thing: disgusting smell.`,
+B1:`w|💪|I've practised a lot. I feel ___ about the test.|confident|insecure;offended;puzzled|Confident = sure you can do it.
+w|😟|He isn't sure of himself. He feels…|insecure|confident;impressed;envious|Insecure = not sure of yourself.
+w|📧|Too many emails, too little time! I'm…|overwhelmed|confident;impressed;envious|Overwhelmed = too much to deal with.
+w|👏|What a great performance! I'm really…|impressed|offended;insecure;puzzled|Impressed = admiring something.
+w|😤|He laughed at my accent. I was…|offended|impressed;confident;envious|Offended = upset because something was rude.
+w|🤔|I don't understand this question at all. I'm…|puzzled|offended;envious;confident|Puzzled = confused.
+w|🚗|My neighbour has a new sports car. I'm a bit…|envious|puzzled;offended;insecure|Envious = wanting what someone else has.
+w|😭|She cried at her sister's wedding. She got very…|emotional|puzzled;offended;envious|get emotional = show strong feelings.
+w|💪|What's the opposite of ‘insecure’?|confident|impressed;emotional;puzzled|confident ≠ insecure
+s|🎤|I've never spoken to a big audience before. I feel…|insecure|impressed;envious;offended|Not sure of yourself = insecure.
+s|🧩|The instructions make no sense. I'm completely…|puzzled|offended;impressed;emotional|Puzzled = confused.
+s|🏆|You won every race? I'm…|impressed|offended;puzzled;insecure|Impressed = admiring.
+s|💼|New job, new house and a new baby – she's feeling a bit…|overwhelmed|offended;envious;puzzled|So much at once = overwhelmed.
+s|👗|“That dress doesn't suit you.” She was…|offended|impressed;confident;puzzled|A rude comment can offend people.
+c|👏|We were very impressed ___ the view.|by|of;on;about|impressed by something
+c|🚗|I'm envious ___ her new car.|of|by;with;about|envious of something
+c|💪|I'm confident ___ the interview.|about|of;on;by|confident about something
+c|📧|I'm overwhelmed ___ work.|with|of;about;on|overwhelmed with/by something`,
+B2:`w|💔|Her dog died. She was absolutely…|devastated|overjoyed;intrigued;restless|Devastated = extremely shocked and sad.
+w|👶|They heard about the new baby and were…|overjoyed|devastated;bitter;appalled|Overjoyed = extremely happy.
+w|🦵|I can't sit still. I feel…|restless|sentimental;overjoyed;appalled|Restless = unable to relax.
+w|📸|He gets ___ when he looks at old photos.|sentimental|restless;bitter;startled|Sentimental = emotional about the past.
+w|😠|She's still ___ about losing her job unfairly.|bitter|overjoyed;intrigued;startled|Bitter = angry and hurt about unfair treatment.
+w|🛡️|After the break-up, he felt very…|vulnerable|overjoyed;intrigued;restless|Vulnerable = easily hurt.
+w|💥|The loud bang ___ me.|startled|intrigued;appalled;devastated|Startle = suddenly surprise or frighten.
+w|😡|We were ___ by the dirty hospital.|appalled|overjoyed;intrigued;sentimental|Appalled = shocked because it's very bad.
+w|🕵️|I'm ___ by this mysterious letter.|intrigued|appalled;devastated;bitter|Intrigued = very interested in something strange.
+s|🏠|Their house burned down. They were…|devastated|intrigued;restless;sentimental|Losing your home = devastated.
+s|🎓|She got into her dream university. She was…|overjoyed|devastated;bitter;appalled|Extremely happy = overjoyed.
+s|🧸|I can't throw away my old teddy bear – I'm too…|sentimental|restless;appalled;startled|Keeping things from the past = sentimental.
+s|🚶|After a week stuck indoors, the kids were…|restless|sentimental;appalled;overjoyed|Unable to keep still = restless.
+s|🐈|A cat jumped out from behind the bin. I was…|startled|bitter;sentimental;overjoyed|A sudden surprise = startled.
+f|😡|‘appal’ → adjective (the thing)|appalling|appalled;appalful;appallive|-ing describes the thing: appalling behaviour.
+f|🕵️|‘intrigue’ → adjective (the thing)|intriguing|intrigued;intriguous;intrigative|an intriguing story
+f|😠|‘bitter’ → noun|bitterness|bitterity;bitterment;bitterance|bitter → bitterness
+f|🛡️|‘vulnerable’ → noun|vulnerability|vulnerableness;vulnerance;vulneration|vulnerable → vulnerability`,
+C1:`w|😮‍💨|I've told you five times! I'm…|exasperated|nonchalant;ambivalent;jaded|Exasperated = completely out of patience.
+w|🗳️|She no longer believes the system works. She's…|disillusioned|nonchalant;remorseful;rattled|Disillusioned = disappointed because it isn't as good as you thought.
+w|⚖️|Part of me wants the job, part of me doesn't. I'm…|ambivalent|exasperated;aggrieved;rattled|Ambivalent = having mixed feelings.
+w|😤|The workers felt ___ at the unfair decision.|aggrieved|nonchalant;jaded;ambivalent|Aggrieved = treated unfairly.
+w|😟|She seemed ___ by the strange phone call.|perturbed|nonchalant;jaded;ambivalent|Perturbed = worried and anxious.
+w|🤷|He was ___ about missing the flight – he didn't seem to care.|nonchalant|perturbed;remorseful;rattled|Nonchalant = calm, seeming not to care.
+w|🥱|After 20 years of parties, he's a bit ___ .|jaded|remorseful;rattled;aggrieved|Jaded = bored because of too much of something.
+w|😔|He was deeply ___ about hurting her.|remorseful|nonchalant;jaded;ambivalent|Remorseful = sorry for doing wrong.
+w|📞|The tough question clearly ___ the minister.|rattled|exasperated;disillusioned;aggrieved|Rattle = make someone nervous and confused.
+s|🚂|The train was delayed for the third time this week. Passengers were…|exasperated|nonchalant;ambivalent;remorseful|Repeated problems = exasperated.
+s|🎤|She forgot her words in the middle of the speech and looked…|rattled|jaded;nonchalant;aggrieved|Rattled = shaken and nervous.
+s|🍾|He's been to so many awards ceremonies that he's become…|jaded|rattled;perturbed;remorseful|Too much of something = jaded.
+s|💼|Passed over for promotion again, she felt…|aggrieved|nonchalant;jaded;ambivalent|Unfair treatment = aggrieved.
+c|🗳️|He's become disillusioned ___ politics.|with|of;for;about|disillusioned with something
+c|⚖️|I'm ambivalent ___ the idea.|about|with;of;to|ambivalent about something
+c|😮‍💨|She was exasperated ___ his excuses.|by|of;with;for|exasperated by/at something
+f|😔|‘remorseful’ → noun|remorse|remorsion;remorsement;remorsity|remorseful → remorse
+f|⚖️|‘ambivalent’ → noun|ambivalence|ambivalency;ambivalation;ambivalness|ambivalent → ambivalence
+f|🗳️|‘disillusioned’ → noun|disillusionment|disillusion;disillusity;disillusiveness|disillusioned → disillusionment`,
+C2:`w|🌫️|A deep, quiet sadness filled the old house. The mood was…|melancholy|effervescent;sanguine;querulous|Melancholy = a deep, long-lasting sadness.
+w|😅|She gave a ___ smile as she admitted her mistake.|rueful|effervescent;sanguine;apoplectic|Rueful = showing regret, often with humour.
+w|🏥|Residents were ___ by plans to close the hospital.|incensed|sanguine;effervescent;melancholy|Incensed = extremely angry.
+w|🤬|He was so angry he couldn't speak – absolutely…|apoplectic|sanguine;rueful;effervescent|Apoplectic = speechless with anger.
+w|😿|Nothing could comfort the ___ child.|disconsolate|sanguine;effervescent;querulous|Disconsolate = so sad nothing helps.
+w|🌤️|Despite the losses, the CEO remains ___ about the future.|sanguine|disconsolate;apoplectic;querulous|Sanguine = calmly optimistic.
+w|😰|I felt rather ___ before going on stage.|trepidatious|effervescent;sanguine;rueful|Trepidatious = nervous and fearful.
+w|🥂|Her ___ personality lights up every room.|effervescent|querulous;melancholy;disconsolate|Effervescent = lively and full of energy.
+w|🗣️|A ___ voice kept complaining about the service.|querulous|effervescent;sanguine;melancholy|Querulous = complaining in an irritated way.
+s|⚽|The fans sat in silence long after the final whistle, utterly…|disconsolate|effervescent;sanguine;querulous|So sad nothing helps = disconsolate.
+s|📉|Shares fell again, but the investor seemed…|sanguine|apoplectic;disconsolate;incensed|Calmly optimistic = sanguine.
+s|🎻|The violin played a slow, ___ tune.|melancholy|effervescent;querulous;apoplectic|A sad tune = melancholy.
+s|🧓|The old man grumbled about everything in a ___ tone.|querulous|effervescent;sanguine;rueful|Complaining = querulous.
+c|🤬|He was apoplectic ___ rage.|with|of;by;in|apoplectic with rage
+c|🌤️|She's sanguine ___ her chances.|about|of;with;on|sanguine about something
+c|🏥|Locals were incensed ___ the decision.|at|of;for;with|incensed at/by something
+f|😰|‘trepidatious’ → noun|trepidation|trepidity;trepidance;trepidness|trepidatious → trepidation
+f|🥂|‘effervescent’ → noun|effervescence|effervescency;effervescity;effervesment|effervescent → effervescence
+f|😅|‘rueful’ → adverb|ruefully|ruefuly;ruefullily;ruefulwise|rueful → ruefully`
+};
+Object.entries(EMO_RAW_MORE).forEach(([k,v])=>{EMO_RAW[k]=(EMO_RAW[k]||"").trim()+"\n"+v.trim();});
+const EMO_TABOO_MORE={
+P:[["great","good|very|happy|super"],["sick","ill|doctor|bed|temperature"],["brave","scared|not|lion|hero"],["silly","funny|laugh|clown|serious"],["bad","good|wrong|sad|not"]],
+A1:[["calm","quiet|relaxed|worried|peaceful"],["sorry","wrong|apologise|mistake|forgive"],["lucky","win|money|chance|four-leaf"],["busy","work|lots|time|free"],["upset","sad|cry|worried|unhappy"]],
+A2:[["cheerful","happy|smile|always|morning"],["stressed","work|exams|too much|worried"],["miserable","unhappy|sad|rain|very"],["disgusted","horrible|yuck|dirty|smell"],["hopeful","hope|future|good|win"],["thankful","thanks|grateful|help|friends"]],
+B1:[["confident","sure|believe|yourself|shy"],["overwhelmed","too much|stress|work|busy"],["impressed","admire|wow|good|great"],["offended","rude|upset|insult|joke"],["puzzled","confused|understand|question|mystery"],["envious","jealous|want|green|has"]],
+B2:[["devastated","very|sad|shocked|destroyed"],["overjoyed","very|happy|delighted|thrilled"],["restless","still|sit|relax|bored"],["sentimental","past|memories|old|emotional"],["vulnerable","hurt|weak|protect|easily"],["appalled","shocked|terrible|horrified|bad"]],
+C1:[["exasperated","patience|annoyed|again|frustrated"],["disillusioned","believe|disappointed|ideals|lose"],["ambivalent","mixed|feelings|both|unsure"],["nonchalant","calm|care|casual|relaxed"],["jaded","bored|tired|too much|cynical"],["remorseful","sorry|guilty|regret|wrong"]],
+C2:[["melancholy","sad|deep|gloomy|mood"],["sanguine","optimistic|positive|calm|hopeful"],["incensed","angry|furious|outraged|very"],["disconsolate","sad|comfort|hopeless|nothing"],["effervescent","lively|bubbly|energy|sparkling"],["querulous","complain|moan|whine|irritated"]]
+};
+Object.entries(EMO_TABOO_MORE).forEach(([k,v])=>{if(EMO_TABOO[k])EMO_TABOO[k].push(...v);});
 
 /* ===== EXTRA LESSON PRACTICE: more mistakes (e) + rule questions (r: [question, right, wrong, wrong]) ===== */
 const L_MORE={
