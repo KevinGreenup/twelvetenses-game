@@ -11240,7 +11240,7 @@ function chRender(){
 function chMoveTxt(m,b){const p=b[m.f];return `${chPc(p)} ${CH_N[p.toLowerCase()]} ${chSqN(m.f)} → ${chSqN(m.t)}`;}
 function chPanel(){
   const p=chP(),el=$("ch-panel"),s=p.s;
-  if(CH.phase==="end"){el.innerHTML=`<div class="xo-turn"><div class="big">♛</div><h2>${esc(CH.win.why)}</h2></div>`;return;}
+  if(CH.phase==="end"||CH.phase==="over"){el.innerHTML=`<div class="xo-turn"><div class="big">♛</div><h2>${esc(CH.win.why)}</h2></div>`;return;}
   if(CH.phase==="pick"){
     const inChk=chCheck(CH.st,s);
     el.innerHTML=(p.cpu?`<div class="xo-turn"><div class="big">${chPc(s==="w"?"K":"k")}</div><h2>🤖 The computer is thinking<span class="xo-dots"></span></h2><p>Get ready to check its answer!</p></div>`
@@ -11286,7 +11286,8 @@ function chAnswer(k){
   const s=chP().s;
   if(q.ok){const n=chMake(CH.st,q.m);q.cap=n.cap;if(n.cap)CH.capt[s].push(n.cap);CH.st={b:n.b,cs:n.cs,ep:n.ep};CH.last=q.m;CH.nw=q.m.t;sfx.correct();
     if(chKing(n.b,chOpp(s))<0)CH.win={w:s,why:"The king is captured!"};
-    else if(chOnlyKings(n.b))CH.win={w:"draw",why:"Only the kings are left – it's a draw!"};}
+    else if(chOnlyKings(n.b))CH.win={w:"draw",why:"Only the kings are left – it's a draw!"};
+    else if(!chLegal(CH.st,chOpp(s)).length)CH.win=chCheck(CH.st,chOpp(s))?{w:s,why:"Checkmate!"}:{w:"draw",why:"Stalemate – no legal moves."};}
   else{CH.st=Object.assign({},CH.st,{ep:-1});CH.nw=-1;sfx.wrong();}
   if(CH.win&&CH.win.w!=="draw") setTimeout(()=>sfx.win(),500);
   chRender();
