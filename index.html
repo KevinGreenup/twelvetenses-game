@@ -1092,6 +1092,12 @@ body[data-zoom="3"] .screen:not(#d-game),body[data-zoom="3"] .modal,body[data-zo
 .l-err{font-size:clamp(24px,2.8vw,36px);font-weight:800;border-radius:16px;padding:16px 20px;margin:10px 0;cursor:pointer}
 .l-err.bad{background:#ffe0e6;color:#9f1239;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(159,18,57,.5)}
 .l-err.good{background:#d8f5d0;color:#14532d;animation:pop .35s}
+.l-spot{font-size:clamp(24px,2.8vw,36px);font-weight:800;background:#fff4f6;border-radius:16px;padding:14px 16px;margin:10px 0;line-height:1.9}
+.l-w{font:inherit;color:#1b2540;background:#fff;border:3px solid #c9d3f5;border-radius:12px;padding:2px 10px;margin:2px 0;cursor:pointer}
+.l-w:hover:not(:disabled){border-color:#2563eb}.l-w:disabled{cursor:default}
+.l-w.no{background:#e5e7eb;color:#9ca3af;border-color:#d1d5db;text-decoration:line-through}
+.l-w.bad{background:#ff8fa3;border-color:#d6246e;color:#7f1d1d;text-decoration:line-through}
+.l-note{font-size:.6em;color:#8a94ad;font-weight:600}
 .l-games{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 .l-game{border:3px solid #c9d3f5;background:#f2f5ff;color:#1b2540;border-radius:16px;padding:14px;font-weight:800;font-size:17px;display:flex;align-items:center;gap:10px}
 .l-game span{font-size:30px}.l-game:hover{border-color:#2563eb;background:#e3ebff}
@@ -1527,7 +1533,7 @@ body{background:
   <div class="door-bar hidden" id="door-bar"><button class="btn" id="door-back">← Home</button><h2 id="door-title"></h2></div>
 
   <div class="hsec hidden" data-door="learn"><h2>📘 Learn <small>present the grammar or feelings, then play</small></h2><div class="tiles4">
-    <button class="tile t-l" id="homeLessons" style="min-height:130px"><span class="tag">58 topics · Pre-A1 → C1 · slides for screen sharing</span><div class="ic">📘</div><h3>Grammar lessons</h3><p>Examples → check questions → the rule → common mistakes → quick quiz → play a game with the same grammar.</p></button>
+    <button class="tile t-l" id="homeLessons" style="min-height:130px"><span class="tag">58 topics · Pre-A1 → C1 · slides for screen sharing</span><div class="ic">📘</div><h3>Grammar lessons</h3><p>Examples → check questions → the rule → rule check → spot the mistake → quick quiz → play a game with the same grammar.</p></button>
     <button class="tile t-l" id="homeEmoLessons" style="min-height:130px"><span class="tag">21 topics · Pre-A1 → C2 · slides for screen sharing</span><div class="ic">😊</div><h3>Emotions lessons</h3><p>Feeling words, -ed / -ing, prepositions, idioms and more → quick quiz → play a game with emotions questions.</p></button>
   </div></div>
   <div class="hsec hidden" data-door="games"><h2>🎤 Game shows <small>teams or solo</small></h2><div class="tiles4">
@@ -14806,12 +14812,175 @@ const EMO_LESSONS=[
  err:[["I was on tenterhook.","I was on *tenterhooks*."],["She walked in the air.","She was *walking on air*."],["It made my blood boiling.","It made my blood *boil*."]]}
 ];
 
+/* ===== EXTRA LESSON PRACTICE: more mistakes (e) + rule questions (r: [question, right, wrong, wrong]) ===== */
+const L_MORE={
+be:{e:[["We is friends.","We *are* friends."],["You is my teacher.","You *are* my teacher."],["He are seven.","He *is* seven."]],
+ r:[["Which word goes with “I”?","am","is","are"],["Which word goes with “he”, “she” and “it”?","is","am","are"],["Which word goes with “we”, “you” and “they”?","are","is","am"]]},
+hg:{e:[["He have got blue eyes.","He *has got* blue eyes."],["They has got a big house.","They *have got* a big house."],["Has she got a cat? Yes, she have.","Has she got a cat? Yes, she *has*."]],
+ r:[["Which goes with “he”, “she” and “it”?","has got","have got","haves got"],["How do we make a question?","Have you got…? / Has she got…?","Do you have got…?","You have got…?"],["What is the short answer to “Have you got a pet?”","Yes, I have.","Yes, I have got.","Yes, I got."]]},
+there:{e:[["There are a book on the table.","There *is* a book on the table."],["There is three apples.","There *are* three apples."],["Are there a dog in the garden?","*Is there* a dog in the garden?"]],
+ r:[["We use “there is” with…","one thing","two or more things","no things"],["We use “there are” with…","two or more things","one thing","names"],["How do we make a question?","Is there…? / Are there…?","There is…?","Do there is…?"]]},
+can:{e:[["He cans play the piano.","He *can* play the piano."],["I can't to swim.","I *can't swim*."],["Can she rides a bike?","Can she *ride* a bike?"]],
+ r:[["After “can”, the verb is…","the base form (swim, play)","with -s (swims)","with to (to swim)"],["What is the negative of “can”?","can't","don't can","not can"],["How do we make a question?","Can you swim?","Do you can swim?","You can swim?"]]},
+ps:{e:[["My brother watch TV every day.","My brother *watches* TV every day."],["They doesn't like rain.","They *don't* like rain."],["Do he play football?","*Does* he play football?"]],
+ r:[["With “he”, “she” and “it”, the verb…","adds -s (plays)","stays the same (play)","adds -ing (playing)"],["What is the negative with “she”?","doesn't + verb","don't + verb","not + verb"],["We use the present simple for…","things we do every day","things happening now","things in the past"]]},
+pc:{e:[["They is playing in the park.","They *are* playing in the park."],["He is runing fast.","He is *running* fast."],["What you are doing?","What *are you* doing?"]],
+ r:[["How do we make the present continuous?","am / is / are + verb-ing","verb + -s","did + verb"],["We use it for things happening…","now","every day","yesterday"],["Which word goes with it?","now","every day","usually"]]},
+qw:{e:[["Where is you from?","Where *are* you from?"],["Who is your birthday?","*When* is your birthday?"],["What colour you like?","What colour *do you* like?"]],
+ r:[["Which question word asks about a place?","Where","When","Who"],["Which question word asks about a person?","Who","What","Why"],["Which question word asks about a reason?","Why","How","When"]]},
+art:{e:[["I have an dog.","I have *a* dog."],["She is an doctor.","She is *a* doctor."],["I play the football on Sundays.","I play football on Sundays."]],
+ r:[["We use “an” before…","a vowel sound (an apple, an hour)","every noun","plural nouns"],["We use “the” when…","we know which one (the sun, the book on the table)","we talk about one of many","before names of people"],["Which is right for things in general?","I like dogs.","I like the dogs.","I like a dogs."]]},
+poss:{e:[["This is my sister bike.","This is my *sister's* bike."],["Their names is Tom and Ann.","Their names *are* Tom and Ann."],["Is this pen your?","Is this pen *yours*?"]],
+ r:[["How do we show something belongs to Tom?","Tom's bag","the bag of Tom","Tom bag"],["Which word comes before a noun?","my (my book)","mine (mine book)","me (me book)"],["Which word can be used alone, without a noun?","mine","my","me"]]},
+prep:{e:[["I get up in 7 o'clock.","I get up *at* 7 o'clock."],["My birthday is on May.","My birthday is *in* May."],["We go to the beach at summer.","We go to the beach *in* summer."]],
+ r:[["Which preposition goes with days (Monday)?","on","in","at"],["Which preposition goes with months and years?","in","on","at"],["Which preposition goes with clock times (7 pm)?","at","in","on"]]},
+pas:{e:[["Yesterday I play football.","Yesterday I *played* football."],["She buyed a new dress.","She *bought* a new dress."],["Where you went last summer?","Where *did you go* last summer?"]],
+ r:[["How do we make the past of regular verbs?","add -ed (play → played)","add -s (plays)","add -ing (playing)"],["After “did” and “didn't”, the verb is…","the base form (go)","the past form (went)","the -ing form (going)"],["Which word goes with the past simple?","yesterday","tomorrow","now"]]},
+pac:{e:[["We was sleeping at midnight.","We *were* sleeping at midnight."],["What you were doing at 8 pm?","What *were you* doing at 8 pm?"],["While I walked home, it started to rain. (in progress)","While I *was walking* home, it started to rain."]],
+ r:[["How do we make the past continuous?","was / were + verb-ing","did + verb","have + past participle"],["We use it for actions…","in progress at a time in the past","finished quickly in the past","happening now"],["In “I was cooking when the phone rang”, which action interrupts?","the phone rang","I was cooking","both"]]},
+pp:{e:[["I have finish my homework.","I have *finished* my homework."],["He have lived here for ten years.","He *has* lived here for ten years."],["I've been to Paris last year.","I *went* to Paris last year."]],
+ r:[["How do we make the present perfect?","have / has + past participle","had + verb","was / were + verb-ing"],["Which word can we NOT use with the present perfect?","yesterday","ever","just"],["“I have lost my keys.” What does it mean?","I can't find them now.","I found them yesterday.","I will lose them."]]},
+fs:{e:[["I think it rains tomorrow.","I think it *will rain* tomorrow."],["She won't comes.","She won't *come*."],["I will be call you later.","I will *call* you later."]],
+ r:[["After “will”, the verb is…","the base form (go)","with to (to go)","with -s (goes)"],["What is the negative of “will”?","won't","don't will","willn't"],["We often use “will” for…","predictions and quick decisions","finished past actions","things that are always true"]]},
+gt:{e:[["We are going to visiting Grandma.","We are going to *visit* Grandma."],["He going to buy a car.","He *is* going to buy a car."],["Look at the clouds! It will rain. (I can see it)","Look at the clouds! It*'s going to* rain."]],
+ r:[["How do we make “going to”?","am / is / are + going to + verb","going to + verb","will + going to"],["We use “going to” for…","plans we have already made","things in the past","things happening now"],["We also use it when we can see something will happen…","Look! He's going to fall!","Look! He fell!","Look! He falls!"]]},
+c0:{e:[["If you will mix red and blue, you get purple.","If you *mix* red and blue, you get purple."],["Water boil if you heat it to 100°C.","Water *boils* if you heat it to 100°C."],["If I don't sleep, I'd be tired. (always)","If I don't sleep, I*'m* tired."]],
+ r:[["Which tenses do we use in the zero conditional?","present + present","past + would","will + will"],["We use the zero conditional for…","facts and things that are always true","impossible things","plans for tomorrow"],["Which word can replace “if” here?","when","unless","why"]]},
+comp:{e:[["My bag is more heavy than yours.","My bag is *heavier* than yours."],["She is the most tall girl in the class.","She is *the tallest* girl in the class."],["This book is more better.","This book is *better*."]],
+ r:[["Short adjectives (tall, fast) make the comparative with…","-er (taller)","more (more tall)","-est (tallest)"],["Long adjectives (beautiful) make the superlative with…","the most (the most beautiful)","-est (beautifulest)","more (more beautiful)"],["What is the comparative of “bad”?","worse","badder","more bad"]]},
+qty:{e:[["How many money do you have?","How *much* money do you have?"],["Have you got some brothers?","Have you got *any* brothers?"],["There isn't many milk.","There isn't *much* milk."]],
+ r:[["We use “many” with…","nouns we can count (apples)","nouns we can't count (water)","all nouns"],["We usually use “any” in…","questions and negatives","positive sentences only","names"],["Which is right?","a lot of water / a lot of apples","many water","much apples"]]},
+must:{e:[["He musts wear a uniform.","He *must* wear a uniform."],["You don't must run in the corridor.","You *mustn't* run in the corridor."],["Do I must go?","*Do I have to* go?"]],
+ r:[["“You mustn't” means…","it's not allowed","it's not necessary","it's a good idea"],["“You don't have to” means…","it's not necessary","it's not allowed","you must"],["Which goes with “he”, “she” and “it”?","has to","have to","musts"]]},
+should:{e:[["You shouldn't to eat so much sugar.","You *shouldn't eat* so much sugar."],["He should goes to the doctor.","He should *go* to the doctor."],["What should I to wear?","What should I *wear*?"]],
+ r:[["We use “should” to…","give advice","talk about the past","say something is impossible"],["After “should”, the verb is…","the base form (go)","with to (to go)","with -s (goes)"],["How do we make a question?","Should I go?","Do I should go?","I should go?"]]},
+ut:{e:[["She used to has long hair.","She used to *have* long hair."],["I didn't used to like vegetables.","I didn't *use* to like vegetables."],["We use to live in London. (but not now)","We *used* to live in London."]],
+ r:[["We use “used to” for…","past habits that are not true now","things we do now","future plans"],["After “used to”, the verb is…","the base form (play)","-ing (playing)","the past form (played)"],["In questions and negatives we write…","use to (Did you use to…?)","used to (Did you used to…?)","uses to"]]},
+toen:{e:[["The tea is enough hot.","The tea is hot *enough*."],["She's too young for drive.","She's too young *to* drive."],["We have money enough.","We have *enough money*."]],
+ r:[["Where does “enough” go with adjectives?","after (old enough)","before (enough old)","at the end of the sentence"],["Where does “enough” go with nouns?","before (enough money)","after (money enough)","in the middle"],["“Too” means…","more than is good or possible","the right amount","not at all"]]},
+ppc:{e:[["How long are you learning English?","How long *have you been learning* English?"],["She has been work here since May.","She has been *working* here since May."],["I've been liking this song for years.","I've *liked* this song for years."]],
+ r:[["How do we make it?","have / has been + verb-ing","have / has + verb-ing","had been + verb"],["Which verbs do NOT usually take the continuous form?","know, like, believe","work, wait, run","study, play, read"],["“I've been painting. I'm tired.” What is important?","the activity (and its result now)","how many rooms are finished","a finished time in the past"]]},
+pap:{e:[["The film already started when we arrived.","The film *had* already *started* when we arrived."],["She had never saw the sea before.","She had never *seen* the sea before."],["After he had ate, he went out.","After he had *eaten*, he went out."]],
+ r:[["How do we make the past perfect?","had + past participle","have + past participle","was + verb-ing"],["We use it for…","an action before another past action","an action happening now","a future plan"],["“When I got there, he had left.” Which happened first?","He left.","I got there.","Both at the same time."]]},
+c1:{e:[["If I will see him, I'll tell him.","If I *see* him, I'll tell him."],["We'll go to the beach if it will be sunny.","We'll go to the beach if it*'s* sunny."],["If you don't hurry, you miss the bus.","If you don't hurry, you*'ll miss* the bus."]],
+ r:[["Which tenses do we use in the first conditional?","if + present, will + verb","if + past, would + verb","if + will, will"],["We use it for…","real possible situations in the future","impossible situations","the past"],["“Unless” means…","if not","because","when"]]},
+c2:{e:[["If I won the lottery, I buy a house.","If I won the lottery, I *would buy* a house."],["If she would know the answer, she'd tell us.","If she *knew* the answer, she'd tell us."],["What would you do if you see a ghost?","What would you do if you *saw* a ghost?"]],
+ r:[["Which tenses do we use in the second conditional?","if + past, would + verb","if + present, will + verb","if + had done, would have done"],["We use it for…","unreal or unlikely situations now or in the future","real plans","past regrets"],["“If I were you…” is used to…","give advice","talk about the past","make a promise"]]},
+ppvps:{e:[["I've lost my phone last night.","I *lost* my phone last night."],["She works here for five years. (and still does)","She *has worked* here for five years."],["When have you arrived?","When *did you arrive*?"]],
+ r:[["With a finished time (yesterday, in 2010) we use…","the past simple","the present perfect","both"],["With “ever”, “never”, “just” and “yet” we usually use…","the present perfect","the past simple","the past continuous"],["Questions with “When…?” use…","the past simple","the present perfect","both"]]},
+pas1:{e:[["This house was build in 1900.","This house was *built* in 1900."],["The letters is delivered every day.","The letters *are* delivered every day."],["The window broken by the ball.","The window *was* broken by the ball."]],
+ r:[["How do we make the passive?","be + past participle","have + past participle","be + verb-ing"],["Which word introduces who did the action?","by","from","with"],["We use the passive when…","the action is more important than who did it","we want to sound informal","the action is happening now"]]},
+rs1:{e:[["She said she is hungry.","She said she *was* hungry."],["He told to me the answer.","He told *me* the answer."],["Tom said, he can swim.","Tom said *(that)* he *could* swim."]],
+ r:[["After “told” we need…","a person (told me)","“that” only (told that)","“to” (told to me)"],["In reported speech, “am / is” usually changes to…","was","were not","has been"],["“I can help,” she said. → She said she…","could help","can helped","will help"]]},
+gi:{e:[["I decided buying a new car.","I decided *to buy* a new car."],["She avoids to eat meat.","She avoids *eating* meat."],["Thank you for help me.","Thank you for *helping* me."]],
+ r:[["After a preposition (in, for, about) we use…","-ing (interested in learning)","to + verb","the base form"],["Which verb is followed by -ing?","enjoy","want","decide"],["Which verb is followed by to + verb?","want","enjoy","finish"]]},
+rel:{e:[["The book who I'm reading is great.","The book *that* I'm reading is great."],["That's the woman which car was stolen.","That's the woman *whose* car was stolen."],["I know a café where it sells great cake.","I know a café *that* sells great cake."]],
+ r:[["Which word do we use for people?","who","which","where"],["Which word do we use for things?","which / that","who","whose"],["Which word shows possession (his, her, its)?","whose","who's","which"]]},
+may:{e:[["He could to be late.","He could *be* late."],["She may comes tomorrow.","She may *come* tomorrow."],["Maybe it might rain tomorrow.","It *might* rain tomorrow."]],
+ r:[["“It might rain” means…","maybe it will rain","it will definitely rain","it rained"],["After may, might and could, the verb is…","the base form (be)","with to (to be)","with -s (comes)"],["Which word means the same as “might”?","may","must","should"]]},
+qt:{e:[["He can swim, can he?","He can swim, *can't he*?"],["They didn't come, didn't they?","They didn't come, *did they*?"],["Let's go, don't we?","Let's go, *shall we*?"]],
+ r:[["After a positive sentence, the tag is…","negative (isn't she?)","positive (is she?)","always “isn't it?”"],["What is the tag for “I am…”?","aren't I?","amn't I?","isn't I?"],["What is the tag for “Let's…”?","shall we?","don't we?","will you?"]]},
+sosuch:{e:[["It was so a good film.","It was *such* a good film."],["The test was such difficult.","The test was *so* difficult."],["He is so a funny person that everyone likes him.","He is *such* a funny person that everyone likes him."]],
+ r:[["We use “so” before…","an adjective alone (so kind)","a + adjective + noun","a noun alone"],["We use “such” before…","(a) + adjective + noun (such a nice day)","an adjective alone","a verb"],["Which is right?","such nice people","such a nice people","so nice people a"]]},
+papc:{e:[["Her eyes were red. She had cried.","Her eyes were red. She *had been crying*."],["We had been knew about it for weeks.","We *had known* about it for weeks."],["He had being studying all day.","He had *been* studying all day."]],
+ r:[["How do we make it?","had been + verb-ing","have been + verb-ing","had + verb-ing"],["We use it for…","a longer activity up to a point in the past","a single finished action","a future plan"],["Which is better with stative verbs like “know”?","the past perfect (had known)","the past perfect continuous","the present continuous"]]},
+fc:{e:[["This time tomorrow I will lie on the beach.","This time tomorrow I *will be lying* on the beach."],["Don't call at 8 – I will be have dinner.","Don't call at 8 – I will be *having* dinner."],["She will being working late.","She will *be* working late."]],
+ r:[["How do we make it?","will be + verb-ing","will + verb-ing","will have + past participle"],["We use it for…","an action in progress at a future time","an action finished before a future time","a past habit"],["“Will you be using the car tonight?” is…","a polite question about plans","an order","a past question"]]},
+fp:{e:[["By 2030 they will built the bridge.","By 2030 they will *have built* the bridge."],["I will have finish by six.","I will have *finished* by six."],["By next week, he has left.","By next week, he *will have left*."]],
+ r:[["How do we make it?","will have + past participle","will be + verb-ing","will + past participle"],["Which time phrase often goes with it?","by (by Friday, by then)","since","ago"],["“By June I'll have finished.” When will I finish?","before or in June","after June","I finished last June"]]},
+c3:{e:[["If I had saw you, I would have said hello.","If I had *seen* you, I would have said hello."],["She would have passed if she studied.","She would have passed if she *had studied*."],["If it hadn't rained, we would go to the beach. (yesterday)","If it hadn't rained, we *would have gone* to the beach."]],
+ r:[["Which tenses do we use in the third conditional?","if + had done, would have done","if + past, would + verb","if + present, will"],["We use it for…","imagining a different past","real future plans","facts"],["“If I had known, I would have come.” Did I know?","No","Yes","We don't know"]]},
+calt:{e:[["I'll come as long as I will finish work.","I'll come as long as I *finish* work."],["Bring an umbrella in case of it rains.","Bring an umbrella *in case* it rains."],["Unless it doesn't rain, we'll play.","*Unless* it rains, we'll play. / If it doesn't rain, we'll play."]],
+ r:[["“Unless” means…","if not","if","because"],["“In case” means…","because something might happen","only if","after"],["“As long as” means…","only if","in case","although"]]},
+pas2:{e:[["The car will be repair tomorrow.","The car will be *repaired* tomorrow."],["The bridge is being build now.","The bridge is being *built* now."],["The emails have sent.","The emails have *been* sent."]],
+ r:[["Passive of the present continuous?","is / are being + past participle","is / are + verb-ing","has been + verb-ing"],["Passive of the present perfect?","has / have been + past participle","has / have + past participle","is being + past participle"],["After modals (must, can, should), the passive is…","be + past participle (must be done)","been + past participle","be + verb-ing"]]},
+caus:{e:[["I'm going to have my house paint.","I'm going to have my house *painted*."],["She had cut her hair yesterday. (at the hairdresser's)","She *had her hair cut* yesterday."],["We got the car to wash.","We got the car *washed*."]],
+ r:[["How do we make it?","have / get + object + past participle","have + past participle + object","get + verb-ing"],["We use it when…","someone else does a job for us","we do the job ourselves","the job is not finished"],["Which is more informal?","get something done","have something done","they are the same"]]},
+rs2:{e:[["He asked me what time was it.","He asked me what time *it was*."],["She asked me if did I like it.","She asked me if *I liked* it."],["The teacher told us to not talk.","The teacher told us *not to* talk."]],
+ r:[["In reported questions, the word order is…","like a statement (where I lived)","like a question (where did I live)","any order"],["For yes/no questions, we use…","if / whether","that","what"],["Reported commands use…","told / asked + person + (not) to + verb","said + person + verb","told + that + verb-ing"]]},
+wish:{e:[["I wish I can speak French.","I wish I *could* speak French."],["If only I didn't eat so much last night!","If only I *hadn't eaten* so much last night!"],["I wish you stop shouting.","I wish you *would* stop shouting."]],
+ r:[["To wish about the present, we use…","wish + past simple","wish + present simple","wish + will"],["To regret the past, we use…","wish + past perfect","wish + past simple","wish + would"],["“I wish you would…” is used for…","annoying behaviour we want to change","past regrets","facts"]]},
+ded:{e:[["She can't to be serious.","She can't *be* serious."],["They must been tired after the trip.","They must *have been* tired after the trip."],["He must be in London – I saw him in Paris five minutes ago.","He *can't* be in London – I saw him in Paris five minutes ago."]],
+ r:[["“He must be tired” means…","I'm sure he is tired","he has to be tired","maybe he is tired"],["“He can't be at home” means…","I'm sure he is not at home","he is not allowed","maybe he is not"],["For deductions about the past, we use…","modal + have + past participle","modal + past simple","modal + verb-ing"]]},
+pmod:{e:[["I shouldn't have eat so much.","I shouldn't have *eaten* so much."],["She could has called me.","She could *have* called me."],["You must have tell her.","You *should have told* her."]],
+ r:[["“You should have told me” means…","you didn't tell me, and that was a mistake","you told me","you have to tell me now"],["“I could have won” means…","it was possible, but I didn't win","I won","I can win now"],["How do we make past modals?","modal + have + past participle","modal + had + verb","modal + past simple"]]},
+bused:{e:[["I'm not used to drive on the left.","I'm not used to *driving* on the left."],["She used to living in a village.","She used to *live* in a village."],["I'm getting use to the cold.","I'm getting *used* to the cold."]],
+ r:[["“Used to + verb” describes…","a past habit","something that is normal for you now","a future plan"],["After “be used to” we use…","noun / verb-ing","the base form","to + verb"],["“Get used to” means…","become familiar with something new","a finished past habit","something you dislike"]]},
+nrel:{e:[["My car which is red is very old.","My car*,* which is red*,* is very old."],["Tom, that lives next door, is a pilot.","Tom, *who* lives next door, is a pilot."],["My brother, who he lives in Rome, is visiting.","My brother, who lives in Rome, is visiting."]],
+ r:[["Non-defining clauses give…","extra information (not necessary)","necessary information","the subject of the sentence"],["Can we use “that” in non-defining clauses?","No","Yes","Only for things"],["What do non-defining clauses need?","commas","no punctuation","brackets"]]},
+link:{e:[["However it was late, we kept working.","*Although* it was late, we kept working."],["She was tired. Although, she finished.","She was tired. *However*, she finished."],["Due to it rained, the match was cancelled.","*Due to the rain*, the match was cancelled. / *Because* it rained…"]],
+ r:[["Which is followed by a noun or -ing?","despite","although","however"],["Which is followed by a full clause (subject + verb)?","although","despite","because of"],["“However” usually…","starts a new sentence, followed by a comma","joins two parts of one sentence","comes before a noun"]]},
+fpc:{e:[["By 10 pm I'll have been drive for 8 hours.","By 10 pm I'll have been *driving* for 8 hours."],["Next year she'll be teaching here for ten years.","Next year she'll *have been teaching* here for ten years."],["By June we will been living here for a year.","By June we will *have* been living here for a year."]],
+ r:[["How do we make it?","will have been + verb-ing","will be + verb-ing","will have + past participle"],["We use it to talk about…","how long an activity will have continued by a future time","an action in progress at a future time","finished actions"],["Which phrase often goes with it?","for (for 5 years) + by…","ago","yet"]]},
+cm:{e:[["If I hadn't missed the train, I would have been at home now.","If I hadn't missed the train, I *would be* at home now."],["If she were more careful, she wouldn't crash yesterday.","If she were more careful, she *wouldn't have crashed* yesterday."],["If I had took the job, I'd live in Paris now.","If I had *taken* the job, I'd live in Paris now."]],
+ r:[["Past condition → present result:","if + had done, would + verb","if + past, would have done","if + present, will"],["Present condition → past result:","if + past, would have done","if + had done, would + verb","if + will, would"],["“If I had studied, I'd be a doctor now.” Am I a doctor?","No","Yes","We don't know"]]},
+cinv:{e:[["Was I to know the answer, I'd tell you.","*Were* I to know the answer, I'd tell you."],["Had they not helped, we would fail.","Had they not helped, we would *have failed*."],["Should you to have questions, call me.","Should you *have* questions, call me."]],
+ r:[["“Had I known…” means…","If I had known…","If I have known…","If I know…"],["“Should you need help…” means…","If you need help…","You must need help…","If you needed help yesterday…"],["Where does “not” go in an inverted conditional?","after the subject (Had I not…)","before the verb (Hadn't I…)","at the end"]]},
+rverb:{e:[["He insisted to pay.","He insisted *on paying*."],["She warned me not touching it.","She warned me *not to touch* it."],["They apologised to be late.","They apologised *for being* late."]],
+ r:[["Which verb is followed by -ing?","deny","promise","refuse"],["Which verb is followed by object + to + verb?","advise (advised me to go)","suggest","admit"],["Which preposition goes with “accuse”?","of","for","about"]]},
+ninv:{e:[["Rarely we go out these days.","Rarely *do we* go out these days."],["Hardly I had sat down when the phone rang.","Hardly *had I* sat down when the phone rang."],["Under no circumstances you should open this door.","Under no circumstances *should you* open this door."]],
+ r:[["After a negative adverbial at the start, we use…","question word order (have I, do we)","normal word order","the -ing form"],["Which word goes with “No sooner…”?","than","when","that"],["Which word goes with “Hardly / Scarcely…”?","when","than","so"]]},
+cleft:{e:[["What I want it is a holiday.","What I want *is* a holiday."],["It is Maria which won the prize.","It *was* Maria *who* won the prize."],["All what I need is sleep.","All *(that)* I need is sleep."]],
+ r:[["We use cleft sentences to…","emphasise part of the sentence","ask questions","make the sentence shorter"],["“What I need is…” – which word starts it?","What","That","Which"],["“It was Tom who…” – which word for people?","who / that","which","what"]]},
+part:{e:[["Having eat lunch, we went for a walk.","Having *eaten* lunch, we went for a walk."],["Built in 1900, the house it is very old.","Built in 1900, the house is very old."],["Feeling tired, an early night seemed a good idea.","Feeling tired, *I decided to have* an early night."]],
+ r:[["A participle clause and the main clause must have…","the same subject","different subjects","no subject"],["“Having finished” shows…","an action completed before the main action","an action at the same time","a future action"],["A past participle clause (Written in…) has a…","passive meaning","continuous meaning","future meaning"]]},
+ipass:{e:[["It is believed that he to be in Spain.","It is believed that he *is* in Spain. / He is believed *to be* in Spain."],["The painting is said be worth millions.","The painting is said *to be* worth millions."],["They are thought to win the match yesterday.","They are thought *to have won* the match yesterday."]],
+ r:[["Which pattern is correct?","It is said that… / He is said to…","It is said to… that…","He is said that…"],["For a past action, after “is said” we use…","to have + past participle","to + verb","that + verb-ing"],["Impersonal passives are common in…","news and formal writing","text messages","children's stories"]]},
+itstime:{e:[["It's high time you start revising.","It's high time you *started* revising."],["I'd rather you not tell anyone.","I'd rather you *didn't* tell anyone."],["He talks as if he is the boss. (he isn't)","He talks as if he *were / was* the boss."]],
+ r:[["After “It's time + subject”, we use…","the past simple (It's time we went)","the present simple","will"],["“I'd rather you…” is followed by…","the past simple","to + verb","the -ing form"],["“I'd rather stay” (same person) uses…","the base form","to + verb","the past simple"]]},
+fip:{e:[["He promised he will help.","He promised he *would* help."],["I was going to called you, but I forgot.","I was going to *call* you, but I forgot."],["We were about leaving when it started raining.","We were about *to leave* when it started raining."]],
+ r:[["Future in the past uses…","would / was going to","will / is going to","had + past participle"],["“I was going to call you” usually means…","I planned to, but I didn't","I called you","I will call you"],["“We were about to leave” means…","we were going to leave very soon","we left","we never leave"]]},
+"emo-feel":{e:[["They is happy.","They *are* happy."],["We tired.","We*'re* tired."],["I am scare.","I am *scared*."]],
+ r:[["Which word goes with “I”?","am (I'm happy)","is","are"],["How do we ask about feelings?","How do you feel?","How you feel?","What you feel?"],["😢 Which word?","sad","happy","angry"]]},
+"emo-body":{e:[["I am hungry. I want a drink.","I am *thirsty*. I want a drink."],["She is cold. She wants shorts.","She is *hot*. She wants shorts."],["We hungry.","We*'re* hungry."]],
+ r:[["When you want food, you are…","hungry","thirsty","cold"],["When you want a drink, you are…","thirsty","hungry","hot"],["When it's snowing, you are…","cold","hot","thirsty"]]},
+"emo-howare":{e:[["How is you?","How *are* you?"],["No, I amn't.","No, I*'m not*."],["Yes, I'm OK, thanks you.","Yes, I'm OK, *thank you*."]],
+ r:[["What do we say to “How are you?”","I'm fine, thanks.","I'm seven.","I'm Tom."],["Short answer to “Are you tired?”","Yes, I am.","Yes, I'm.","Yes, I tired."],["Which question asks how someone is?","How are you?","Who are you?","Where are you?"]]},
+"emo-more":{e:[["I'm worry about my test.","I'm *worried* about my test."],["We are very excite!","We are very *excited*!"],["She was surprise when she saw the cake.","She was *surprised* when she saw the cake."]],
+ r:[["When nothing is fun, you are…","bored","excited","surprised"],["When something unexpected happens, you are…","surprised","bored","worried"],["When you think something bad may happen, you are…","worried","excited","bored"]]},
+"emo-of":{e:[["I'm excited of my holiday.","I'm excited *about* my holiday."],["He's scared about spiders.","He's scared *of* spiders."],["Are you afraid to the dark?","Are you afraid *of* the dark?"]],
+ r:[["Which word goes with “scared” and “afraid”?","of","about","to"],["Which word goes with “excited”?","about","of","on"],["After “of” and “about” we use…","a noun (spiders, my party)","a verb (swim)","an adjective"]]},
+"emo-why":{e:[["Why she is happy?","Why *is she* happy?"],["I'm sad because I lose my toy.","I'm sad because I *lost* my toy."],["He is angry because of his brother took his ball.","He is angry *because* his brother took his ball."]],
+ r:[["How do we ask the reason?","Why are you sad?","Why you are sad?","Because are you sad?"],["How do we answer “Why…?”","Because…","So…","Why…"],["After “because” we need…","a subject + verb (because I lost)","only a noun","nothing"]]},
+"emo-edings":{e:[["This game is very excited.","This game is very *exciting*."],["I'm bored. This lesson is bored.","I'm bored. This lesson is *boring*."],["The news was very surprised.","The news was very *surprising*."]],
+ r:[["Adjectives ending in -ed describe…","how a person feels","the thing that causes the feeling","the weather"],["Adjectives ending in -ing describe…","the thing or person that causes the feeling","how a person feels","only people"],["“The film was boring, so I was…”","bored","boring","bore"]]},
+"emo-prep":{e:[["I'm good in maths.","I'm good *at* maths."],["She's angry on her brother.","She's angry *with* her brother."],["He's proud about his son.","He's proud *of* his son."]],
+ r:[["Which goes with “interested”?","in","on","of"],["Which goes with “worried”?","about","for","in"],["Which goes with “angry” + a person?","with","on","of"]]},
+"emo-a2words":{e:[["I'm very nervous for the exam.","I'm very nervous *about* the exam."],["He felt embarrass.","He felt *embarrassed*."],["She lives alone and feels lonelyness.","She lives alone and feels *lonely*."]],
+ r:[["When you feel silly in front of others, you are…","embarrassed","proud","lonely"],["When you feel good about what someone did, you are…","proud of them","nervous of them","lonely of them"],["When you are worried before something important, you are…","nervous","proud","lonely"]]},
+"emo-extreme":{e:[["I'm very furious!","I'm *absolutely* furious!"],["The food was absolutely good.","The food was *very* good. / *absolutely delicious*."],["She was a bit terrified.","She was *absolutely* terrified."]],
+ r:[["Which word goes with strong adjectives (furious, starving)?","absolutely","very","a bit"],["Which word goes with normal adjectives (angry, hungry)?","very","absolutely","totally"],["What is the strong adjective for “very tired”?","exhausted","sleepy","bored"]]},
+"emo-idioms1":{e:[["I'm feeling under the rain.","I'm feeling under the *weather*."],["She was down in the face.","She was down in the *dumps*."],["He's on cloud ten!","He's on cloud *nine*!"]],
+ r:[["“Over the moon” means…","very happy","very tired","a little sad"],["“Fed up with” means…","bored and annoyed","very happy","hungry"],["“Butterflies in my stomach” means…","nervous","hungry","ill"]]},
+"emo-make":{e:[["Rainy days make me to feel sad.","Rainy days make me *feel* sad."],["She looks happily today.","She looks *happy* today."],["That song makes me happiness.","That song makes me *happy*."]],
+ r:[["After “make + person” we use…","an adjective or verb (makes me happy / feel)","to + verb","-ing"],["After “look”, “feel”, “seem” we use…","an adjective (look sad)","an adverb (look sadly)","a noun (look sadness)"],["Which is right?","You seem worried.","You seem worriedly.","You seem worry."]]},
+"emo-nuance":{e:[["She felt nostalgia about her childhood.","She felt *nostalgic* about her childhood."],["He's content of his life.","He's content *with* his life."],["I'm frustrate with this computer.","I'm *frustrated* with this computer."]],
+ r:[["“Content” means…","quietly satisfied","very excited","angry"],["“Nostalgic” means…","happy but sad thinking about the past","worried about the future","bored"],["“Resentful” means…","angry about unfair treatment","grateful","relaxed"]]},
+"emo-family":{e:[["Her happy was clear to see.","Her *happiness* was clear to see."],["I felt a lot of angry.","I felt a lot of *anger*."],["He's afraid of fail.","He's afraid of *failure / failing*."]],
+ r:[["What is the noun of “anxious”?","anxiety","anxiousness","anxion"],["What is the noun of “proud”?","pride","proudness","proudy"],["What is the noun of “relieved”?","relief","relieve","relieved"]]},
+"emo-annoy":{e:[["It gets on my nerve.","It gets on my *nerves*."],["I'm sick of to wait.","I'm sick of *waiting*."],["What annoys me is when people are rude.","*It annoys me* when people are rude. / What annoys me is *people being rude*."]],
+ r:[["“It gets on my nerves” means…","it annoys me","it makes me happy","it worries me"],["After “can't stand” we use…","-ing (can't stand waiting)","to + verb only","the base form"],["“I'm worried sick” means…","very worried","a little ill","not worried"]]},
+"emo-c1words":{e:[["She was very ecstatic.","She was ecstatic. / She was *absolutely* ecstatic."],["He felt apprehensive of the interview.","He felt apprehensive *about* the interview."],["She felt ambivalent for the job offer.","She felt ambivalent *about* the job offer."]],
+ r:[["“Elated” means…","extremely happy","slightly worried","bored"],["“Apprehensive” means…","worried about the future","very angry","embarrassed"],["“Wary of” means…","careful because you don't trust something","excited about","sorry for"]]},
+"emo-colloc":{e:[["She burst in tears.","She burst *into* tears."],["He lost his temperature.","He lost his *temper*."],["I was filled of joy.","I was filled *with* joy."]],
+ r:[["Which verb goes with “tears”?","burst into","break into","fall into"],["Which verb goes with “temper”?","lose","miss","drop"],["“Much to my surprise” means…","I was very surprised","I was not surprised","I surprised someone"]]},
+"emo-idioms2":{e:[["She hit the ceiling when she saw the bill.","She hit the *roof* when she saw the bill."],["I was scared stiffly.","I was scared *stiff*."],["He's down in the dump.","He's down in the *dumps*."]],
+ r:[["“Fly off the handle” means…","suddenly get very angry","be very happy","be very scared"],["“Scared stiff” means…","extremely scared","a little worried","very bored"],["“Down in the dumps” means…","sad","angry","excited"]]},
+"emo-c2words":{e:[["She was despondent because she had won the prize.","She was *euphoric* because she had won the prize."],["He was mortified for the mistake.","He was mortified *by* the mistake."],["They were very ebullient of the result.","They were ebullient *about* the result."]],
+ r:[["“Crestfallen” means…","disappointed","delighted","angry"],["“Despondent” means…","without hope","full of energy","relaxed"],["“Jubilant” means…","very happy because of success","sad and quiet","bored"]]},
+"emo-invert":{e:[["So great her joy was that she cried.","So great *was her joy* that she cried."],["Not once he said sorry.","Not once *did he say* sorry."],["Only later I realised how sad I was.","Only later *did I realise* how sad I was."]],
+ r:[["After “Such was…” and “So great was…” we use…","inverted word order","normal word order","the -ing form"],["“Little did she know…” means…","she didn't know at all","she knew a little","she knew everything"],["Inversion is used mainly to…","add emphasis in formal or literary English","ask questions","sound informal"]]},
+"emo-idioms3":{e:[["I was in seventh heaven of joy.","I was in seventh heaven."],["He got the cold shoulders.","He got the cold *shoulder*."],["She was beside her when she heard.","She was beside *herself* when she heard."]],
+ r:[["“On tenterhooks” means…","nervously waiting","very relaxed","very angry"],["“Beside yourself” means…","overcome by strong emotion","alone","calm"],["“Walking on air” means…","extremely happy","very tired","nervous"]]}
+};
+[...LESSONS,...EMO_LESSONS].forEach(L=>{const m=L_MORE[L.id];if(m){L.err=L.err.concat(m.e||[]);L.rq=m.r||[];}else L.rq=L.rq||[];});
+
 /* ================= GRAMMAR LESSONS: screens ================= */
 const L_LEVELS=[["pre","Pre-A1","Starters"],["A1","A1","Movers"],["A2","A2","Flyers · KET"],["B1","B1","PET"],["B2","B2","FCE"],["C1","C1","CAE"]];
 const E_LEVELS=[["P","Pre-A1","Starters"],["A1","A1","Movers"],["A2","A2","Flyers · KET"],["B1","B1","PET"],["B2","B2","FCE"],["C1","C1","CAE"],["C2","C2","CPE"]];
 let LMODE="g";
 const lList=()=>LMODE==="e"?EMO_LESSONS:LESSONS,lLevels=()=>LMODE==="e"?E_LEVELS:L_LEVELS,lLvKey=()=>LMODE==="e"?"elv":"llv";
-const L_STEPS=[["👀","Examples"],["🤔","Check"],["📘","The rule"],["⚠️","Watch out"],["✏️","Quick quiz"],["🎮","Play"]];
+const L_STEPS=[["👀","Examples"],["🤔","Check"],["📘","The rule"],["📏","Rule check"],["⚠️","Spot the mistake"],["✏️","Quick quiz"],["🎮","Play"]];
 const lHL=s=>esc(s).replace(/\*([^*]+)\*/g,'<mark>$1</mark>');
 const lPlain=s=>String(s).replace(/\*/g,"");
 const LV_ORDER=["pre","A1","A2","B1","B2","C1","C2"];
@@ -14852,15 +15021,32 @@ function lStart(id){const L=LESSONS.find(l=>l.id===id)||EMO_LESSONS.find(l=>l.id
   LS={L,pre,step:0,sub:0,quiz:qDraw(P,Math.min(5,P.items.length),"|lesson"),qi:0,score:0,ans:[],paid:false};
   $("l-chip").textContent=`${(lLevels().find(x=>x[0]===L.lv)||[])[1]} · ${L.e} ${L.n}`;
   show("l-lesson");lRender();}
-function lSubCount(){const L=LS.L;return [L.ex.length,L.ccq.length,1,L.err.length,LS.quiz.length||1,1][LS.step];}
-function lNext(){if(!LS)return;const st=LS.step;
+function lSubCount(){const L=LS.L;return [L.ex.length,L.ccq.length,1,L.rq.length||1,L.err.length,LS.quiz.length||1,1][LS.step];}
+function lNext(){if(!LS)return;const st=LS.step,L=LS.L;
   if(st===1&&LS.ans[LS.sub]===undefined){lPulse();return;}
-  if(st===4&&LS.quiz.length&&LS.ans[LS.qi+"q"]===undefined){lPulse();return;}
-  if(st===3&&!LS.ans["e"+LS.sub]){LS.ans["e"+LS.sub]=1;sfx.ding();lRender();return;}
-  if(st===4){if(LS.qi<LS.quiz.length-1){LS.qi++;lRender();return;}}
+  if(st===3&&L.rq.length&&LS.ans["r"+LS.sub]===undefined){lPulse();return;}
+  if(st===5&&LS.quiz.length&&LS.ans[LS.qi+"q"]===undefined){lPulse();return;}
+  if(st===4&&!LS.ans["e"+LS.sub]){LS.ans["e"+LS.sub]=1;sfx.ding();lRender();return;}
+  if(st===5){if(LS.qi<LS.quiz.length-1){LS.qi++;lRender();return;}}
   else if(LS.sub<lSubCount()-1){LS.sub++;lRender();return;}
-  if(LS.step<5){LS.step++;LS.sub=0;if(LS.step===1)LS.ans=[];lRender();}}
-function lPrev(){if(!LS)return;if(LS.step!==4&&LS.sub>0){LS.sub--;lRender();return;}if(LS.step===4&&LS.qi>0){LS.qi--;lRender();return;}if(LS.step>0){LS.step--;LS.sub=LS.step===4?0:lSubCount()-1;if(LS.step===4)LS.qi=0;lRender();}}
+  if(LS.step<6){LS.step++;LS.sub=0;if(LS.step===1)LS.ans=[];lRender();}}
+function lPrev(){if(!LS)return;if(LS.step!==5&&LS.sub>0){LS.sub--;lRender();return;}if(LS.step===5&&LS.qi>0){LS.qi--;lRender();return;}if(LS.step>0){LS.step--;LS.sub=LS.step===5?0:lSubCount()-1;if(LS.step===5)LS.qi=0;lRender();}}
+/* spot the mistake: which words in the wrong sentence differ from the right one */
+function lSpot(e){
+  const wFull=lPlain(e[0]),note=(wFull.match(/\([^)]*\)/g)||[]).join(" "),w=wFull.replace(/\s*\([^)]*\)\s*/g," ").trim();
+  const r=lPlain(e[1]).split(/ \/ (?=[A-Z])/)[0].replace(/\s*\([^)]*\)\s*/g," ").replace(/[→…]/g," ").trim();
+  const wt=w.split(/\s+/),rt=r.split(/\s+/);
+  const run=f=>{const A=wt.map(f),B=rt.map(f),n=A.length,m=B.length,T=Array.from({length:n+1},()=>Array(m+1).fill(0));
+    for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i][j]=A[i]===B[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+    const bad=new Set(),near=new Set();let i=0,j=0;
+    while(i<n||j<m){if(i<n&&j<m&&A[i]===B[j]){i++;j++;}
+      else if(j<m&&(i>=n||T[i][j+1]>=T[i+1][j])){if(i>0)near.add(i-1);if(i<n)near.add(i);j++;}
+      else{bad.add(i);i++;}}
+    return bad.size?bad:near;};
+  let ok=run(t=>t.toLowerCase().replace(/[^a-z0-9'’]/g,""));
+  if(!ok.size)ok=run(t=>t.toLowerCase());
+  if(!ok.size)wt.forEach((_,i)=>ok.add(i));
+  return {wt,ok,note};}
 function lPulse(){const b=$("l-next");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");}
 function lRender(){
   const {L,step,sub}=LS;
@@ -14886,12 +15072,20 @@ function lRender(){
       <div class="l-tip">💡 ${esc(L.tip)}</div>`;
     say("");
   }else if(step===3){
-    const e=L.err[sub],shown=LS.ans["e"+sub];
-    h=`<h2 class="l-h">⚠️ Watch out! Find the mistake</h2><p class="l-sub">${sub+1} of ${L.err.length} · Can you correct it?</p>
-      <div class="l-err bad" data-say="${esc(lPlain(e[0]))}">❌ ${esc(e[0])}</div>
-      ${shown?`<div class="l-err good" data-say="${esc(lPlain(e[1]))}">✅ ${lHL(e[1])}</div>`:`<div class="center"><button class="btn gold big" id="l-show">Show the answer</button></div>`}`;
-    say(shown?lPlain(e[1]):e[0]);
+    if(!L.rq.length){h=`<h2 class="l-h">📏 Rule check</h2><p class="l-sub">No rule questions for this topic yet.</p>`;}
+    else{const r=L.rq[sub],a=LS.ans["r"+sub],ord=LS["ro"+sub]||(LS["ro"+sub]=shuffle([1,2,3].filter(i=>r[i])));
+      h=`<h2 class="l-h">📏 Rule check: ${esc(L.n)}</h2><p class="l-sub">Question ${sub+1} of ${L.rq.length} · What's the rule?</p>
+        <div class="l-ccq" data-say="${esc(r[0])}">${lHL(r[0])}</div>
+        <div class="l-opts four">${ord.map((i,k)=>`<button class="l-opt ${a!==undefined?(i===1?"right":a===i?"wrong":""):""}" data-ri="${i}" ${a!==undefined?"disabled":""}><b>${"ABCD"[k]}</b> ${lHL(r[i])}</button>`).join("")}</div>
+        ${a!==undefined?`<div class="l-fb ${a===1?"ok":"no"}">${a===1?"✔ Yes, that's the rule!":"✘ Not quite – the answer is: "+esc(lPlain(r[1]))}</div>`:""}`;
+      if(a===undefined)say(r[0]+" "+ord.map(i=>lPlain(r[i])).join(", or "));}
   }else if(step===4){
+    const e=L.err[sub],shown=LS.ans["e"+sub],sp=lSpot(e),tried=LS["et"+sub]||[],hit=LS["eh"+sub];
+    h=`<h2 class="l-h">⚠️ Spot the mistake</h2><p class="l-sub">${sub+1} of ${L.err.length} · ${shown?(hit!==undefined?"✔ Well spotted!":"Here's the answer:"):"Click the word that's wrong. Can you correct it?"}</p>
+      <div class="l-spot">${sp.wt.map((t,i)=>`<button class="l-w ${shown&&sp.ok.has(i)?"bad":""} ${!shown&&tried.includes(i)?"no":""}" data-w="${i}" ${shown?"disabled":""}>${esc(t)}</button>`).join(" ")}${sp.note?` <span class="l-note">${esc(sp.note)}</span>`:""}</div>
+      ${shown?`<div class="l-err good" data-say="${esc(lPlain(e[1]))}">✅ ${lHL(e[1])}</div>`:`<div class="center"><button class="btn" id="l-show">Show the answer</button></div>`}`;
+    say(shown?lPlain(e[1]):lPlain(e[0]));
+  }else if(step===5){
     if(!LS.quiz.length){h=`<h2 class="l-h">✏️ Quick quiz</h2><p class="l-sub">No quiz questions for this topic yet.</p>`;}
     else{const x=LS.quiz[LS.qi],a=LS.ans[LS.qi+"q"],ord=LS["o"+LS.qi]||(LS["o"+LS.qi]=shuffle(x.o.map((_,i)=>i)));
       h=`<h2 class="l-h">✏️ Quick quiz</h2><p class="l-sub">Question ${LS.qi+1} of ${LS.quiz.length} · ${LS.score} correct</p>
@@ -14910,22 +15104,26 @@ function lRender(){
       setTimeout(()=>{if(LS)pqPay((LMODE==="e"?"Emotions lesson: ":"Grammar lesson: ")+L.n,[{name:"You",score:LS.score,coins:10+LS.score*5}]);},400);}
   }
   $("l-slide").innerHTML=h;$("l-slide").className="l-slide step"+step;
-  $("l-prev").disabled=step===0&&sub===0;$("l-next").style.visibility=step===5?"hidden":"visible";
-  $("l-next").textContent=step===0&&sub<L.ex.length-1?"Next example ▶":step===3&&!LS.ans["e"+sub]?"Next ▶":"Next ▶";
+  $("l-prev").disabled=step===0&&sub===0;$("l-next").style.visibility=step===6?"hidden":"visible";
+  $("l-next").textContent=step===0&&sub<L.ex.length-1?"Next example ▶":step===4&&!LS.ans["e"+sub]?"Next ▶":"Next ▶";
   // events
   document.querySelectorAll("#l-slide [data-say]").forEach(el=>el.onclick=()=>say(el.dataset.say,true));
   if(step===1)document.querySelectorAll(".l-opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;LS.ans[sub]=i;i===1?sfx.correct():sfx.wrong();lRender();});
-  if(step===3&&$("l-show"))$("l-show").onclick=()=>{LS.ans["e"+sub]=1;sfx.ding();lRender();};
-  if(step===4)document.querySelectorAll(".l-opt").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,x=LS.quiz[LS.qi],ord=LS["o"+LS.qi],ok=ord[k]===0;LS.ans[LS.qi+"q"]=k;if(ok){LS.score++;sfx.correct();}else sfx.wrong();qLog(x,ok,x.o[ord[k]]);lRender();});
-  if(step===5){
+  if(step===3)document.querySelectorAll(".l-opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.ri;LS.ans["r"+sub]=i;i===1?sfx.correct():sfx.wrong();lRender();});
+  if(step===4){if($("l-show"))$("l-show").onclick=()=>{LS.ans["e"+sub]=1;sfx.ding();lRender();};
+    const sp=lSpot(L.err[sub]);document.querySelectorAll("#l-slide .l-w").forEach(b=>b.onclick=()=>{const i=+b.dataset.w;
+      if(sp.ok.has(i)){LS["eh"+sub]=i;LS.ans["e"+sub]=1;sfx.correct();lRender();return;}
+      const t=LS["et"+sub]=LS["et"+sub]||[];if(!t.includes(i))t.push(i);sfx.wrong();if(t.length>=2)LS.ans["e"+sub]=1;lRender();});}
+  if(step===5)document.querySelectorAll(".l-opt").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,x=LS.quiz[LS.qi],ord=LS["o"+LS.qi],ok=ord[k]===0;LS.ans[LS.qi+"q"]=k;if(ok){LS.score++;sfx.correct();}else sfx.wrong();qLog(x,ok,x.o[ord[k]]);lRender();});
+  if(step===6){
     document.querySelectorAll(".l-game").forEach(b=>b.onclick=()=>{const g=b.dataset.g;Object.assign(S,LS.pre);if(g==="sl")S.slQ="quiz";if(g==="p")S.pStyle="type";saveS();LS=null;openSetup(g);});
     $("l-again").onclick=()=>lStart(L.id);$("l-cert").onclick=()=>certShow(curStudent()||"",(LMODE==="e"?"the emotions lesson: ":"the grammar lesson: ")+L.n,LS&&LS.quiz.length?`Quiz: ${LS.score} / ${LS.quiz.length}`:"");$("l-more").onclick=()=>{LS=null;lOpenHome();};}
 }
 $("l-next").onclick=lNext;$("l-prev").onclick=lPrev;
 function lKey(e){if(!LS)return;
-  if(e.key==="ArrowRight"||e.key===" "||e.key==="Enter"){e.preventDefault();if(LS.step===3&&!LS.ans["e"+LS.sub]&&$("l-show")){$("l-show").click();return;}lNext();}
+  if(e.key==="ArrowRight"||e.key===" "||e.key==="Enter"){e.preventDefault();if(LS.step===4&&!LS.ans["e"+LS.sub]&&$("l-show")){$("l-show").click();return;}lNext();}
   else if(e.key==="ArrowLeft")lPrev();
-  else if(LS.step===1||LS.step===4){const k="ABCD".indexOf(e.key.toUpperCase());const bs=document.querySelectorAll(".l-opt");if(k>=0&&k<bs.length&&!bs[k].disabled)bs[k].click();}}
+  else if(LS.step===1||LS.step===3||LS.step===5){const k="ABCD".indexOf(e.key.toUpperCase());const bs=document.querySelectorAll(".l-opt");if(k>=0&&k<bs.length&&!bs[k].disabled)bs[k].click();}}
 
 /* ================= PICTURE REVEAL (what's the phrase?) ================= */
 /* [picture, answer, meaning] */
