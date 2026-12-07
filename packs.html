@@ -72,6 +72,7 @@ textarea{min-height:160px;font-size:15px;line-height:1.45}
 .pack .meta{font-size:14px;opacity:.9;margin-bottom:10px}
 .pack .btn{width:100%;color:var(--ink)}
 .odds{font-size:14px;color:var(--soft);margin-top:18px}
+.chance{margin-top:8px;font-size:14px;font-weight:600;color:var(--soft);background:var(--panel2);border-radius:12px;padding:6px 14px;display:inline-block;line-height:1.45}.chance b{color:var(--ink)}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
 .tabs .btn{flex:none;min-height:44px;padding:6px 16px}
 .tabs .btn.on{background:var(--line);color:#fff4d6}
@@ -565,6 +566,10 @@ function vShop(){showMain();
  <p class="odds">Chances per pack: ${ORDER.map(r=>`${RL[r]} ${RW[r]}%`).join(' · ')}</p>
  <div class="row"><button class="btn" data-act="home">← Back</button><button class="btn hot" data-act="games">Earn more coins</button></div>`;
 }
+/* chance of a card: its rarity's share in this pack, and that share split between the cards of that rarity */
+function chance(b){const has=ORDER.filter(k=>B.some(x=>x.p===b.p&&x.r===k)),tot=has.reduce((a,k)=>a+RW[k],0),rp=RW[b.r]/tot*100,n=B.filter(x=>x.p===b.p&&x.r===b.r).length;return [rp,rp/n]}
+const pctf=v=>v>=10?Math.round(v)+'%':v>=1?v.toFixed(1)+'%':v>=0.01?v.toFixed(2)+'%':'under 0.01%';
+const chanceHtml=b=>{const [rp,cp]=chance(b);return `<div class="chance">🎲 ${RL[b.r]} cards: <b>${pctf(rp)}</b><br>This card: <b>${pctf(cp)}</b></div>`};
 function roll(pid){
  const has=ORDER.filter(k=>B.some(b=>b.p===pid&&b.r===k)),tot=has.reduce((a,k)=>a+RW[k],0);
  let t=Math.random()*tot,r=has[0];for(const k of has){if(t<RW[k]){r=k;break}t-=RW[k]}
@@ -578,7 +583,7 @@ function buy(pid){
  box.innerHTML=`<h2>Opening ${esc(p.n)}…</h2><div class="pack bigpack shake" style="background:linear-gradient(160deg,${p.bg},${p.bg2})">${art(BY[p.m])}<h3>${esc(p.n)}</h3></div>`;
  setTimeout(()=>{
   box.innerHTML=`<div class="reveal">${isNew?'<span class="new">NEW!</span>':`<span class="new" style="background:var(--teal)">Duplicate! Sell it for ${REFUND[b.r]} coins in My cards</span>`}
-  <div class="card r-${b.r} pop">${art(b)}<div class="cn">${esc(b.n)}</div>${b.f?`<div class="ci">${esc(fbInfo(b))}</div>`:''}<div class="cr">${RL[b.r]}</div></div></div>
+  <div class="card r-${b.r} pop">${art(b)}<div class="cn">${esc(b.n)}</div>${b.f?`<div class="ci">${esc(fbInfo(b))}</div>`:''}<div class="cr">${RL[b.r]}</div>${chanceHtml(b)}</div></div>
   <div class="row" style="justify-content:center"><button class="btn hot" data-act="buy" data-p="${pid}" ${s.coins<p.price?'disabled':''}>Open another (${p.price})</button><button class="btn" data-act="close" id="cl">Done</button></div>`;
   $('cl').focus();
  },matchMedia('(prefers-reduced-motion: reduce)').matches?150:950);
@@ -594,7 +599,7 @@ function vColl(){showMain();
  <div class="cards">${list.map(b=>{const n=s.cards[b.id]||0;return `<button class="card r-${b.r} ${n?'':'locked'}" ${n?`data-act="see" data-id="${b.id}"`:'tabindex="-1"'}>${art(b)}<div class="cn">${n?esc(b.n):'???'}</div>${b.f&&n?`<div class="ci">${esc(fbInfo(b))}</div>`:''}<div class="cr">${RL[b.r]}</div>${n>1?`<span class="cnt">×${n}</span>`:''}</button>`}).join('')}</div>
  <p style="margin-top:20px"><button class="btn" data-act="home">← Back</button></p>`;
 }
-function see(id){const b=BY[id],s=cur(),n=(s&&s.cards[id])||0,x=n-1,v=REFUND[b.r];$('modal').hidden=false;$('mbox').innerHTML=`<div class="reveal"><div class="card r-${b.r} pop">${art(b)}<div class="cn">${esc(b.n)}</div>${b.f?`<div class="ci">${esc(fbInfo(b))}</div>`:''}<div class="cr">${RL[b.r]} · ${esc(PACKS.find(p=>p.id===b.p).n)}</div>${n>1?`<span class="cnt">×${n}</span>`:''}</div></div>
+function see(id){const b=BY[id],s=cur(),n=(s&&s.cards[id])||0,x=n-1,v=REFUND[b.r];$('modal').hidden=false;$('mbox').innerHTML=`<div class="reveal"><div class="card r-${b.r} pop">${art(b)}<div class="cn">${esc(b.n)}</div>${b.f?`<div class="ci">${esc(fbInfo(b))}</div>`:''}<div class="cr">${RL[b.r]} · ${esc(PACKS.find(p=>p.id===b.p).n)}</div>${chanceHtml(b)}${n>1?`<span class="cnt">×${n}</span>`:''}</div></div>
  ${x>0?`<p class="sub" style="margin:0 0 10px">You have ${x} spare. Each one sells for ${v} coins. You always keep 1.</p><div class="row" style="justify-content:center;margin-bottom:10px"><button class="btn hot" data-act="sell1" data-id="${id}">Sell 1 (+${v})</button>${x>1?`<button class="btn teal" data-act="sellx" data-id="${id}">Sell all ${x} spares (+${x*v})</button>`:''}</div>`:`<p class="sub" style="margin:0 0 10px">${n===1?'Only 1 copy, so it can\'t be sold.':''}</p>`}
  <button class="btn" data-act="close" id="cl">Close</button>`;$('cl').focus()}
 function dupInfo(s){let n=0,c=0;for(const k in s.cards){const b=BY[k];if(b&&s.cards[k]>1){n+=s.cards[k]-1;c+=(s.cards[k]-1)*REFUND[b.r]}}return {n,c}}
