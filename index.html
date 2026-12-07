@@ -1512,6 +1512,34 @@ body{background:
 .su-row span{font-weight:800;font-size:13px;width:52px}
 .su-row .dot{width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d6c8f0;cursor:pointer;padding:0}
 .su-row .dot.sel{box-shadow:0 0 0 3px #46178f}
+
+/* ===== level picker ===== */
+.lv-pick{background:rgba(5,10,46,.55);border:2px solid rgba(143,163,232,.35);border-radius:26px;padding:26px 22px 22px;margin:0 0 30px;text-align:center}
+.lv-pick h2{margin:0 0 6px;font-size:clamp(24px,3.2vw,34px);font-weight:900;color:#fff}
+.lv-pick>p{margin:0 auto 18px;max-width:620px;color:var(--muted);font-weight:600;font-size:15px;line-height:1.45}
+.lv-row{margin:0 0 16px}
+.lv-row h3{margin:0 0 8px;font-size:15px;font-weight:800;letter-spacing:.5px;color:var(--gold2);text-align:left}
+.lv-btns{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.lv-b{border:0;border-radius:18px;padding:14px 10px 12px;min-height:104px;cursor:pointer;font-family:inherit;background:var(--c);color:var(--ink,#fff);box-shadow:0 6px 0 rgba(0,0,0,.3);transition:transform .12s,box-shadow .12s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.lv-b:hover{transform:translateY(-3px);box-shadow:0 9px 0 rgba(0,0,0,.3)}
+.lv-b:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.lv-b .lv-e{font-size:26px;line-height:1}
+.lv-b b{font-size:17px;font-weight:800;line-height:1.15}
+.lv-b span{font-size:22px;font-weight:900;line-height:1.1}
+.lv-b small{font-size:12px;font-weight:700;opacity:.85}
+.lv-b.sel{outline:4px solid #fff;outline-offset:3px}
+.lv-extra{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:6px}
+.lv-extra .lv-b{min-height:72px;flex-direction:row;gap:10px}
+.lv-extra .lv-b small{display:block}
+.lv-key{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 0;font-size:13px;font-weight:700;color:var(--muted)}
+.lv-key i{display:inline-block;width:160px;height:10px;border-radius:10px;background:linear-gradient(90deg,#1a9850,#66bd63,#a6d96a,#fee08b,#fdae61,#f46d43,#d73027)}
+.lv-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-8px 0 18px}
+.lv-chip{border:0;border-radius:30px;padding:7px 16px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;background:var(--c);color:var(--ink,#fff);box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.lv-chip small{font-weight:700;opacity:.85;margin-left:6px}
+.lv-hide{display:none!important}
+#l-tabs .lvl.lv-far{display:none}
+#l-tabs .lv-allbtn{grid-column:1/-1;justify-self:center;font-size:13px;padding:6px 14px}
+@media (max-width:600px){.lv-btns{grid-template-columns:repeat(2,1fr)}.lv-b{min-height:92px}}
 </style>
 </head>
 <body>
@@ -1524,6 +1552,15 @@ body{background:
     <div class="chips"><span class="chips" id="who-chip"></span><button class="btn gold" id="homePacks">🎴 Packs &amp; cards</button></div>
   </div>
   <div class="hello" id="hub-hello"></div>
+  <div class="lv-bar hidden" id="lv-bar"></div>
+  <div class="lv-pick hidden" id="lv-pick">
+    <h2>What's your level?</h2>
+    <p>Choose your level and we'll show you the games, lessons and questions that suit you. You can change it any time.</p>
+    <div class="lv-row"><h3>🧒 Kids</h3><div class="lv-btns" id="lv-kids"></div></div>
+    <div class="lv-row"><h3>🧑 Teens &amp; adults</h3><div class="lv-btns" id="lv-adults"></div></div>
+    <div class="lv-extra" id="lv-extra"></div>
+    <div class="lv-key">Easier <i></i> Harder</div>
+  </div>
   <div class="hub-tools teacher-only" id="hub-tools"><button class="btn" id="homeLesson">📋 Lesson report</button><button class="btn" id="homeProg">📈 Progress</button><button class="btn" id="homeClass">🏆 Class scoreboard</button><button class="btn" id="zoomBtn">🔍 Text: Normal</button><button class="btn" id="homeVoice">🗣️ Voice</button><button class="btn" id="homeBackup">💾 Backup</button><button class="btn" id="homePhone">📱 Phone: secret answers</button><button class="btn" id="homeTPin">🔒 Teacher PIN</button></div>
   <div id="hub-main">
     <div class="doors" id="hub-doors"></div>
@@ -15810,6 +15847,77 @@ const _showHub=show;show=function(id){const r=_showHub.apply(this,arguments);if(
 pqChip();
 if(!pqMode()&&CUR==="home"&&!/board|phone/i.test(location.hash))signinOpen();
 
+</script>
+<script>
+/* ================= LEVEL PICKER =================
+   The chosen level is saved on this device. It hides games and lessons that don't suit the level
+   and makes the level the default in the question picker. "Show everything" keeps the old home. */
+const TT_LV=[
+ {k:"starters",row:"kids",e:"🐣",n:"Starters",cefr:"Pre-A1",r:0,c:"#1a9850"},
+ {k:"movers",row:"kids",e:"🐥",n:"Movers",cefr:"A1",r:1,c:"#4daf4a"},
+ {k:"flyers",row:"kids",e:"🦅",n:"Flyers",cefr:"A2",r:2,c:"#a6d96a",ink:"#1b3a0c"},
+ {k:"A1",row:"adults",e:"🌱",n:"Beginner",cefr:"A1",r:1,c:"#4daf4a"},
+ {k:"A2",row:"adults",e:"🌿",n:"Elementary",cefr:"A2",r:2,c:"#a6d96a",ink:"#1b3a0c"},
+ {k:"B1",row:"adults",e:"🌻",n:"Intermediate",cefr:"B1",r:3,c:"#fee08b",ink:"#4a3500"},
+ {k:"B2",row:"adults",e:"🔥",n:"Upper-intermediate",cefr:"B2",r:4,c:"#fdae61",ink:"#4a2300"},
+ {k:"C1",row:"adults",e:"🚀",n:"Advanced",cefr:"C1",r:5,c:"#f46d43"},
+ {k:"C2",row:"adults",e:"👑",n:"Proficiency",cefr:"C2",r:6,c:"#d73027"}];
+const TT_EXTRA=[
+ {k:"exam",e:"🎓",n:"Exam prep",sub:"Cambridge, IELTS and the DET",r:4,c:"linear-gradient(135deg,#7b4dff,#4a1fc9)"},
+ {k:"all",e:"👀",n:"Show everything",sub:"All games and all levels",c:"linear-gradient(135deg,#5a6a9e,#33406e)"}];
+/* which levels each tile suits: [lowest, highest] on 0 Pre-A1 … 6 C2. Tiles not listed suit every level. */
+const TT_FIT={hm:[0,2],mp:[0,2],bi:[0,2],wm:[0,2],ws:[0,3],w:[2,6],cp:[2,6],t:[1,6],sb:[1,6],oo:[0,5],
+  eh:[3,6],wf:[3,6],ex:[3,6],"page:ielts":[4,6],"page:det":[3,6],"#homeLessons":[0,5]};
+const TT_EXAM_KEYS=["se","page:ielts","page:det","ex","wf","eh","p","o","pb","m","j","#homeLessons"];
+const ttLvKey=()=>store.get("tt-level",null);
+const ttLv=()=>{const k=ttLvKey();return TT_LV.find(x=>x.k===k)||TT_EXTRA.find(x=>x.k===k)||null;};
+const ttStyle=l=>`--c:${l.c};${l.ink?`--ink:${l.ink}`:""}`;
+function ttFits(key,l){if(!l||l.k==="all")return true;if(l.k==="exam")return TT_EXAM_KEYS.includes(key);
+  const f=TT_FIT[key];return !f||(l.r>=f[0]&&l.r<=f[1]);}
+function ttBtn(l){const sel=ttLvKey()===l.k?" sel":"";
+  return l.sub?`<button class="lv-b${sel}" style="${ttStyle(l)}" data-lv="${l.k}"><span class="lv-e">${l.e}</span><div style="text-align:left"><b>${l.n}</b><small>${l.sub}</small></div></button>`
+   :`<button class="lv-b${sel}" style="${ttStyle(l)}" data-lv="${l.k}"><span class="lv-e">${l.e}</span><b>${l.n}</b><span>${l.cefr}</span></button>`;}
+function ttPick(k){store.set("tt-level",k);const l=ttLv();
+  if(l&&l.row==="kids"){S.qa="kids";S.kl=l.k;}
+  else if(l&&l.row==="adults"){S.qa="adults";S.level=l.k;}
+  else if(k==="exam"){S.qa="cam";}
+  if(l&&l.r!=null){const r=Math.min(l.r,6);S.llv=["pre","A1","A2","B1","B2","C1","C1"][r];S.elv=["P","A1","A2","B1","B2","C1","C2"][r];}
+  saveS();ttPicking=false;VIEW="main";hubRender();window.scrollTo(0,0);}
+let ttPicking=false;
+const _ttHub=hubRender;
+hubRender=function(){_ttHub.apply(this,arguments);const home=$("home");if(!home||!$("lv-pick"))return;
+  const l=ttLv(),picking=ttPicking||!l;
+  /* picker screen */
+  $("lv-pick").classList.toggle("hidden",!picking);
+  if(picking){$("lv-kids").innerHTML=TT_LV.filter(x=>x.row==="kids").map(ttBtn).join("");
+    $("lv-adults").innerHTML=TT_LV.filter(x=>x.row==="adults").map(ttBtn).join("");
+    $("lv-extra").innerHTML=TT_EXTRA.map(ttBtn).join("");
+    $("lv-pick").querySelectorAll(".lv-b").forEach(b=>b.onclick=()=>ttPick(b.dataset.lv));
+    $("hub-main").classList.add("hidden");$("door-bar").classList.add("hidden");
+    home.querySelectorAll(".hsec[data-door]").forEach(s=>s.classList.add("hidden"));}
+  /* level chip */
+  const bar=$("lv-bar");bar.classList.toggle("hidden",picking||!l);
+  if(l&&!picking){bar.innerHTML=`<button class="lv-chip" style="${ttStyle(l)}" id="lv-change">${l.e} ${l.k==="all"?"Showing everything":l.sub?l.n:`Level: ${l.n} · ${l.cefr}`}<small>change</small></button>`;
+    $("lv-change").onclick=()=>{ttPicking=true;VIEW="main";hubRender();window.scrollTo(0,0);};}
+  /* hide tiles that don't suit the level */
+  home.querySelectorAll(".hsec[data-door] .tile").forEach(t=>t.classList.toggle("lv-hide",!ttFits(tileKey(t),l)));
+  home.querySelectorAll(".hsec[data-door]").forEach(sec=>sec.classList.toggle("lv-hide",!sec.querySelector(".tile:not(.lv-hide)")));
+  $("hub-doors").querySelectorAll(".door").forEach(d=>{const k=d.dataset.door;if(k==="packs")return;
+    const n=home.querySelectorAll(`.hsec[data-door="${k}"] .tile:not(.lv-hide)`).length;d.classList.toggle("lv-hide",!n);
+    const sm=d.querySelector("small");if(sm)sm.textContent=sm.textContent.replace(/^\d+/,n).replace(/^1 (lesson set|exam tool|game)s$/,"1 $1");});
+  ["hub-recent","hub-picks"].forEach(id=>{const box=$(id);if(!box)return;box.querySelectorAll(".tiles4>*").forEach(c=>{const o=[...home.querySelectorAll(".hsec[data-door] .tile")].find(t=>t.querySelector("h3")&&c.querySelector("h3")&&t.querySelector("h3").textContent===c.querySelector("h3").textContent);if(o&&o.classList.contains("lv-hide"))c.remove();});
+    box.classList.toggle("hidden",!box.querySelector(".tiles4>*"));});};
+/* lessons: show the student's level and the levels either side of it */
+let ttAllLv=false;
+const TT_LRANK={pre:0,P:0,A1:1,A2:2,B1:3,B2:4,C1:5,C2:6};
+const _ttLHome=lOpenHome;
+lOpenHome=function(){_ttLHome.apply(this,arguments);const l=ttLv();const tabs=$("l-tabs");if(!tabs)return;
+  if(!l||l.r==null){return;}
+  tabs.querySelectorAll(".lvl").forEach(b=>b.classList.toggle("lv-far",!ttAllLv&&Math.abs((TT_LRANK[b.dataset.l]??0)-l.r)>1));
+  const more=document.createElement("button");more.className="btn lv-allbtn";more.textContent=ttAllLv?"Show my level only":"Show all levels";
+  more.onclick=()=>{ttAllLv=!ttAllLv;lOpenHome();};tabs.append(more);};
+$("homeLessons").onclick=()=>lOpenHome("g");$("homeEmoLessons").onclick=()=>lOpenHome("e");
+if(CUR==="home")hubRender();
 </script>
 </body>
 </html>
