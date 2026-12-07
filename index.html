@@ -15809,13 +15809,17 @@ function signinOpen(){const s=pqLoad()||{students:{},current:null};const st=s.st
   $("signin").classList.remove("hidden");$("signin").scrollTop=0;
   document.querySelectorAll("#si-box .si-p[data-n]").forEach(b=>b.onclick=()=>{const n=b.dataset.n;pinCheck(st[n].pin,`Hi ${n}! Enter your PIN.`,()=>signIn(n));});
   $("si-new").onclick=()=>signupForm();
-  $("si-teacher").onclick=()=>pinCheck(tPin(),"Enter the teacher PIN.",()=>{pqSetMode("teacher");VIEW="main";signinClose();pqChip();});
+  $("si-teacher").onclick=()=>pinCheck(tOk,"Enter the teacher PIN.",()=>{pqSetMode("teacher");VIEW="main";signinClose();pqChip();});
   if($("si-close"))$("si-close").onclick=signinClose;}
 function signIn(n){const t=pqLoad();if(!t||!t.students[n])return;t.current=n;pqSave(t);pqSetMode("student");VIEW="main";signinClose();pqChip();try{show("home");}catch(e){}}
-function pinCheck(pin,title,ok){if(!pin)return ok();
+/* the teacher PIN works on every device; only a scrambled copy of it is kept in the code */
+const tHash=s=>{let h1=0xdeadbeef^7,h2=0x41c6ce57^7;for(const ch of "tt-teacher:"+s){const c=ch.charCodeAt(0);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);};
+const T_HASH="1wcalx4dbln";
+const tOk=v=>tHash(String(v))===T_HASH||(!!tPin()&&v===tPin());
+function pinCheck(pin,title,ok){if(!pin)return ok();const good=typeof pin==="function"?pin:(v=>v===pin);
   $("si-box").innerHTML=`<div class="si-pinbox"><h2>🔒 ${esc(title)}</h2><input class="si-pin" id="si-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><p class="si-err" id="si-err"></p><div class="si-foot"><button class="btn" id="si-back">← Back</button><button class="btn gold" id="si-ok">Go ›</button></div></div>`;
   const inp=$("si-pin");inp.style.cssText="font-size:30px;letter-spacing:12px;text-align:center;max-width:220px;width:100%;padding:10px;border:2px solid #d6c8f0;border-radius:12px;display:block;margin:0 auto";
-  const go=()=>{if(inp.value===pin)ok();else{$("si-err").textContent="That PIN isn't right. Try again.";inp.value="";inp.focus();}};
+  const go=()=>{if(good(inp.value))ok();else{$("si-err").textContent="That PIN isn't right. Try again.";inp.value="";inp.focus();}};
   $("si-ok").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go();};inp.focus();$("si-back").onclick=signinOpen;}
 function signupForm(edit){const t0=pqLoad()||{students:{},current:null,v:1};const old=edit&&t0.students[edit];let av=old?old.av||AVS[0]:AVS[Math.floor(Math.random()*AVS.length)],avc=old&&old.avc||AV_BG[0],tone=old&&old.tone||"",base=old&&old.avb||av,set=AV_SETS.find(x=>x[2].includes(base))?AV_SETS.find(x=>x[2].includes(base))[0]:"animals",grp=old?old.grp||"":"";
   $("signin").classList.remove("hidden");

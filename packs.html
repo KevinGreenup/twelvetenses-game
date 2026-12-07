@@ -637,7 +637,14 @@ function dupInfo(s){let n=0,c=0;for(const k in s.cards){const b=BY[k];if(b&&s.ca
 function sellCard(id,all){const s=cur(),b=BY[id];if(!s||!b)return;const have=s.cards[id]||0,q=all?have-1:Math.min(1,have-1);if(q<1)return toast('You need to keep 1 of each card');s.cards[id]=have-q;const g=q*REFUND[b.r];s.coins+=g;save();top();toast(`Sold ${q} × ${b.n}: +${g} coins`);if(view.querySelector('.cards'))vColl();see(id)}
 function sellAll(){const s=cur();if(!s)return;const d=dupInfo(s);sellSure=false;if(!d.n){vColl();return toast('No duplicates to sell')}for(const k in s.cards){if(BY[k]&&s.cards[k]>1)s.cards[k]=1}s.coins+=d.c;save();top();vColl();toast(`Sold ${d.n} duplicate${d.n>1?'s':''}: +${d.c} coins`)}
 
-function vTeacher(sure){
+const tHash=s=>{let h1=0xdeadbeef^7,h2=0x41c6ce57^7;for(const ch of "tt-teacher:"+s){const c=ch.charCodeAt(0);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);};
+const T_HASH='1wcalx4dbln';let T_OK=false;
+const tUnlocked=()=>{if(T_OK)return true;try{return localStorage.getItem('pq-mode')==='teacher'}catch(e){return false}};
+function tAsk(){$('modal').hidden=false;$('mbox').innerHTML=`<h2>🔒 Teacher tools</h2><p class="sub">Enter the teacher PIN.</p>
+ <input id="tpin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Teacher PIN" style="font:inherit;font-size:30px;letter-spacing:12px;text-align:center;max-width:220px;width:100%;padding:10px;border:3px solid var(--line);border-radius:14px;display:block;margin:0 auto">
+ <p id="tperr" style="color:#d9363e;font-weight:600;min-height:24px"></p><div class="row" style="justify-content:center"><button class="btn" data-act="close">Cancel</button><button class="btn hot" data-act="tpin">Unlock</button></div>`;
+ const i=$('tpin');i.focus();i.onkeydown=e=>{if(e.key==='Enter')$('mbox').querySelector('[data-act="tpin"]').click()}}
+function vTeacher(sure){if(!tUnlocked())return tAsk();
  const s=cur(),n=S.current;$('modal').hidden=false;
  $('mbox').innerHTML=`<h2>Teacher tools</h2>
  ${s?`<div class="tsec"><h3>Bonus coins for ${esc(n)}</h3><p>Reward good speaking, homework or effort.</p><div class="row"><button class="btn" data-act="bonus" data-v="10">+10</button><button class="btn" data-act="bonus" data-v="25">+25</button><button class="btn" data-act="bonus" data-v="50">+50</button></div></div>`:''}
@@ -708,7 +715,8 @@ document.addEventListener('click',e=>{
   case'sellallyes':sellAll();break;
   case'sellallno':sellSure=false;vColl();break;
   case'close':closeModal();break;
-  case'teacher':vTeacher(false);break;
+  case'teacher':if(tUnlocked())vTeacher(false);else tAsk();break;
+  case'tpin':{const i=$('tpin');if(tHash(i.value)===T_HASH){T_OK=true;vTeacher(false)}else{$('tperr').textContent="That PIN isn't right. Try again.";i.value='';i.focus()}}break;
   case'bonus':cur().coins+=+d.v;save();top();toast(`+${d.v} coins for ${S.current}!`);break;
   case'saveq':S.custom=$('cq').value;save();$('cqn').textContent=parseCustom().length+' saved';toast('Questions saved');break;
   case'copybk':{const v=$('bk').value;navigator.clipboard?.writeText(v).then(()=>toast('Backup copied'),()=>{$('bk').select();toast('Select all and copy')})||($('bk').select(),toast('Select all and copy'));break}
