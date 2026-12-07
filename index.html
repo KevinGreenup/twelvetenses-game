@@ -1540,6 +1540,18 @@ body{background:
 #l-tabs .lvl.lv-far{display:none}
 #l-tabs .lv-allbtn{grid-column:1/-1;justify-self:center;font-size:13px;padding:6px 14px}
 @media (max-width:600px){.lv-btns{grid-template-columns:repeat(2,1fr)}.lv-b{min-height:92px}}
+
+/* ===== Preply promo ===== */
+.pp-card{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,#fff8e6,#ffe9b8);color:#2a0d57;border-radius:22px;padding:18px 22px;margin:0 0 26px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.pp-card .pp-ic{font-size:44px;line-height:1;width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.pp-card .pp-tx{flex:1 1 280px}
+.pp-card b{display:block;font-size:20px;font-weight:900;margin-bottom:4px}
+.pp-card p{margin:0;font-size:15px;font-weight:600;line-height:1.45}
+.pp-go{display:inline-block;text-decoration:none;background:linear-gradient(180deg,#ff5a7a,#e0254d);color:#fff;font-weight:800;font-size:16px;border-radius:40px;padding:12px 22px;box-shadow:0 4px 0 rgba(0,0,0,.25);white-space:nowrap}
+.pp-go:hover{filter:brightness(1.08)}
+.pp-line{margin:16px 0 0;font-size:15px;font-weight:600}
+.pp-line a{color:#e0254d;font-weight:800}
+#home:not(.is-student) .pp-card{display:none}
 </style>
 </head>
 <body>
@@ -1627,6 +1639,7 @@ body{background:
   </div></div>
 
   <div class="board-link teacher-only hidden" style="margin-top:22px"><button class="btn" id="homeBoard" style="font-size:13px;padding:7px 14px">📺 Mystery Word student board (2 windows)</button></div>
+<div class="pp-card hidden" id="pp-card"></div>
 <p class="own-note" style="text-align:center;font-size:13px;opacity:.75;margin:26px auto 0;max-width:760px">Independent practice games. Cambridge English exams, IELTS and the Duolingo English Test are trademarks of their owners. This site is not affiliated with or endorsed by Cambridge University Press &amp; Assessment, the British Council, IDP: IELTS Australia or Duolingo.</p>
 
 </section>
@@ -15917,6 +15930,28 @@ lOpenHome=function(){_ttLHome.apply(this,arguments);const l=ttLv();const tabs=$(
   const more=document.createElement("button");more.className="btn lv-allbtn";more.textContent=ttAllLv?"Show my level only":"Show all levels";
   more.onclick=()=>{ttAllLv=!ttAllLv;lOpenHome();};tabs.append(more);};
 $("homeLessons").onclick=()=>lOpenHome("g");$("homeEmoLessons").onclick=()=>lOpenHome("e");
+if(CUR==="home")hubRender();
+</script>
+<script>
+/* ================= PREPLY: book a lesson with Kevin =================
+   Shown to students only (never in teacher mode), on the home screen and after a game. */
+const PP_URL="https://preply.in/KEVIN6EN23134467102?ts=17966446";
+function ppText(){const l=typeof ttLv==="function"?ttLv():null;
+  if(l&&l.row==="kids")return ["🧒","Fun online English lessons for kids","These games were made by Kevin, a CELTA-qualified teacher with 12+ years' experience. Book a 1-to-1 class with games, songs and lots of speaking."];
+  if(l&&l.k==="exam")return ["🎓","IELTS, Cambridge and DET preparation","These games were made by Kevin, a CELTA-qualified exam teacher with 12+ years' experience. Book a 1-to-1 lesson to get the score you need."];
+  if(l&&l.r>=3)return ["🗣️","Speak English with more confidence","These games were made by Kevin, a CELTA-qualified teacher with 12+ years' experience. Book a 1-to-1 lesson for speaking, grammar and Business English."];
+  return ["👋","Want real lessons too?","These games were made by Kevin, a CELTA-qualified teacher with 12+ years' experience. Book a 1-to-1 English lesson online."];}
+const _ppHub=hubRender;
+hubRender=function(){_ppHub.apply(this,arguments);const c=$("pp-card");if(!c)return;
+  const picking=$("lv-pick")&&!$("lv-pick").classList.contains("hidden");
+  c.classList.toggle("hidden",VIEW!=="main"||picking);
+  const [ic,t,d]=ppText();
+  c.innerHTML=`<div class="pp-ic">${ic}</div><div class="pp-tx"><b>${t}</b><p>${d}</p></div><a class="pp-go" href="${PP_URL}" target="_blank" rel="noopener">Book a lesson on Preply →</a>`;};
+const _ppEnd=gameEnd;
+gameEnd=function(){const r=_ppEnd.apply(this,arguments);
+  try{if(pqMode()!=="teacher"&&$("pay")&&!$("pay").classList.contains("hidden")&&!$("pay-box").querySelector(".pp-line")){
+    const p=document.createElement("p");p.className="pp-line";p.innerHTML=`Want to improve faster? <a href="${PP_URL}" target="_blank" rel="noopener">Book a lesson with Kevin on Preply →</a>`;$("pay-box").append(p);}}catch(e){}
+  return r;};
 if(CUR==="home")hubRender();
 </script>
 </body>
