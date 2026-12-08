@@ -32,6 +32,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-o
 <style>
 .top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px max(4vw,16px);max-width:1100px;margin:auto}
 .top h1{font-size:clamp(30px,5vw,46px)}
+.home{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-weight:800;text-decoration:none;box-shadow:0 4px 0 var(--line)}
 .top h1 span{color:var(--coral)}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{padding:8px 14px}
@@ -42,6 +43,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-o
 .stats div{background:var(--card);border:3px solid var(--line);border-radius:12px;padding:4px 12px;white-space:nowrap}
 </style>
 <header class="top">
+  <a class="home" id="home" href="/">🏠 Home</a>
   <h1>Irregular <span>Verbs</span></h1>
   <div class="seg lvl" role="group" aria-label="Level">
     <button data-l="A1" aria-pressed="false">A1</button>
@@ -499,6 +501,7 @@ function renderList(){
 }
 document.querySelectorAll('.lvl button').forEach(b=>b.onclick=()=>{S.lvl=b.dataset.l;save();newRound()});
 document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();if(S.mode==='list')render();else newRound()});
+document.getElementById("home").onclick=e=>{if(window.parent!==window){e.preventDefault();try{window.parent.postMessage({pq:"close"},"*")}catch(x){}}};
 newRound();
 }
 </script>
