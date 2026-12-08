@@ -1643,6 +1643,7 @@ body{background:
   <div class="hsec hidden" data-door="games"><h2>⚡ Quick practice <small>one student</small></h2><div class="tiles4">
     <button class="tile t-o" data-g="o"><span class="tag">Any questions · 3 modes</span><div class="ic">🦉</div><h3>Beat the Owl</h3><p>Streaks, multipliers, lives or a 60-second sprint.</p></button>
     <button class="tile t-p" data-g="p"><span class="tag">Type or choose · rule reminders</span><div class="ic">🎯</div><h3>Practice</h3><p>One question at a time with feedback. Includes the B2 grammar test.</p></button>
+    <button class="tile t-p" data-page="verbs"><span class="tag">A2 · B1 · 3 modes</span><div class="ic">📝</div><h3>Irregular Verbs</h3><p>All three forms: type them, play the quiz or study the verb table.</p></button>
   </div></div>
 
   <div class="hsec hidden" data-door="exams"><h2>🎓 Exam practice</h2><div class="tiles4">
@@ -14376,7 +14377,7 @@ window.addEventListener("message",e=>{const f=$("page-frame");if(!f||e.source!==
   if(d.pq==="coins")pqChip();});
 
 $("homePacks").onclick=()=>openPage("packs.html","🎴 Packs & cards");
-document.querySelectorAll(".tile[data-page]").forEach(t=>t.onclick=()=>t.dataset.page==="det"?openPage("det.html","💻 DET Practice"):openPage("ielts.html","🎧 IELTS Papers"));
+document.querySelectorAll(".tile[data-page]").forEach(t=>t.onclick=()=>t.dataset.page==="det"?openPage("det.html","💻 DET Practice"):t.dataset.page==="verbs"?openPage("verbs.html","📝 Irregular Verbs"):openPage("ielts.html","🎧 IELTS Papers"));
 pqChip();
 
 /* =====================================================================
@@ -16016,7 +16017,7 @@ const AV_BG=["#f1e9ff","#ffe4e6","#fff3c4","#d1fae5","#dbeafe","#fde68a","#c7d2f
 const withTone=(e,t)=>{if(!t)return e;const c=[...e];return c[0]+t+c.slice(1).join("");};
 const avBg=st=>st&&st.avc?`background:${st.avc}`:"";
 const GRPS=[["kids","🧒","Kids","Picture words and fun games"],["teens","🧑","Teens & adults","Grammar, vocabulary and speaking"],["exam","🎓","Exam preparation","Cambridge, IELTS and the DET"]];
-const PICKS={kids:["hm","mp","d","rc","ws","o"],teens:["p","o","m","pb","sb","eh"],exam:["page:det","page:ielts","ex","se","wf","eh"]};
+const PICKS={kids:["hm","mp","d","rc","ws","o"],teens:["p","page:verbs","o","m","pb","sb","eh"],exam:["page:det","page:ielts","ex","se","wf","eh"]};
 const DOORS=[["learn","📘","Learn","Lessons with slides, then a quick game"],["games","🎮","Play games","Game shows, board games, word games and puzzles"],["exams","🎓","Exams","Cambridge, IELTS and Duolingo English Test practice"],["packs","🎴","Packs & cards","Spend your coins and collect cards"]];
 let VIEW="main";
 function tileKey(t){return t.dataset.g?t.dataset.g:t.dataset.page?"page:"+t.dataset.page:t.id?"#"+t.id:"";}

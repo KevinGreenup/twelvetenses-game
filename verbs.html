@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>function pqPay(g,r){try{if(window.parent!==window)window.parent.postMessage({pq:"payout",game:g,rows:r},"*")}catch(e){}}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irregular Verbs · Twelve Tenses</title>
+<meta name="description" content="Free irregular verbs practice for A2 and B1: type the past simple and past participle, play a quiz or study the verb table.">
+<meta name="claude:search" content="An English irregular verbs practice game for A2 and B1 learners. Players type the past simple and past participle, answer multiple-choice questions, or study a verb table with hidden forms they can reveal. Bright, bold game-show look with scores, streaks and 10-question rounds, like a Kahoot or Blooket-style quiz.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE: loud, cheerful classroom game show for kids and teens
+   IDEA: a game-show stage with three big answer podiums: base, past, participle
+   PICTURE: the question card itself, huge verb on a tilted card, podium boxes below
+   COLOUR and TYPE: sunshine yellow ground, ink-black text, coral + electric blue accents; Fredoka (same as Pack Quest)
+   LAYOUT: top bar (title, level, mode), stage card centred, controls under it */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1d1a2f);--ink:light-dark(#1d1a2f,#fff6d6);--card:light-dark(#fff,#2b2745);--blue:#2d7ff9;--coral:#ff4d6d;--ok:#13a866;--line:light-dark(#1d1a2f,#0d0b18);--soft:light-dark(#fff3c4,#3a3560)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.big{font-family:Fredoka,"Trebuchet MS",sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:3px solid var(--line);border-radius:14px;background:var(--card);padding:10px 16px;font-weight:800;min-height:44px;box-shadow:0 4px 0 var(--line);transition:transform .08s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px max(4vw,16px);max-width:1100px;margin:auto}
+.top h1{font-size:clamp(30px,5vw,46px)}
+.top h1 span{color:var(--coral)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{padding:8px 14px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.lvl button[aria-pressed=true]{background:var(--coral)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+.stats{display:flex;gap:10px;font-weight:800}
+.stats div{background:var(--card);border:3px solid var(--line);border-radius:12px;padding:4px 12px;white-space:nowrap}
+</style>
+<header class="top">
+  <h1>Irregular <span>Verbs</span></h1>
+  <div class="seg lvl" role="group" aria-label="Level">
+    <button data-l="A2" aria-pressed="true">A2</button>
+    <button data-l="B1" aria-pressed="false">B1</button>
+    <button data-l="AB" aria-pressed="false">A2 + B1</button>
+  </div>
+</header>
+<div class="bar">
+  <div class="seg mode" role="group" aria-label="Game mode">
+    <button data-m="type" aria-pressed="true">Type the forms</button>
+    <button data-m="quiz" aria-pressed="false">Quiz</button>
+    <button data-m="list" aria-pressed="false">Verb table</button>
+  </div>
+  <div class="stats" id="stats"><div>Score <b id="sc">0</b></div><div>Streak <b id="st">0</b> 🔥</div><div>Q <b id="qn">1</b>/10</div></div>
+</div>
+
+<style>
+.stage{max-width:1100px;margin:22px auto 40px;padding:0 max(4vw,16px)}
+.card{background:var(--card);border:4px solid var(--line);border-radius:26px;box-shadow:0 10px 0 var(--line);padding:clamp(20px,4vw,40px)}
+.prompt{text-align:center;font-weight:800;font-size:18px;opacity:.8}
+.verb{text-align:center;font-size:clamp(56px,11vw,110px);color:var(--blue);margin:6px 0 4px;word-break:break-word}
+.pods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.pod{background:var(--soft);border:3px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.pod label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
+.pod input{width:100%;font-size:22px;font-weight:800;text-align:center;border:3px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}
+.pod .given{font-size:26px;font-weight:800;padding:8px;font-family:Fredoka,sans-serif}
+.pod.ok{background:#c8f5dc;color:#0d3d26}.pod.no{background:#ffd0d8;color:#4a0d1a}
+.pod.ok input,.pod.no input{background:#fff;color:#1d1a2f}
+.fix{font-weight:800;margin-top:6px;font-size:16px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.acts .go{background:var(--coral);color:#fff}
+.acts .nx{background:var(--blue);color:#fff}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.opts button{font-size:clamp(22px,3.5vw,32px);padding:18px;color:#fff;font-family:Fredoka,sans-serif}
+.opts button:nth-child(1){background:#ff4d6d}.opts button:nth-child(2){background:#2d7ff9}.opts button:nth-child(3){background:#f59e0b}.opts button:nth-child(4){background:#13a866}
+.opts button.dim{opacity:.35}.opts button.right{outline:6px solid var(--ink)}
+.msg{text-align:center;font-weight:800;font-size:22px;min-height:34px;margin-top:14px}
+.toggle{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:16px;font-weight:700;font-size:15px}
+.toggle input{width:22px;height:22px}
+@media(max-width:600px){.pods{grid-template-columns:1fr}.opts{grid-template-columns:1fr}}
+.end{text-align:center}
+.end .big{font-size:clamp(60px,12vw,120px);color:var(--coral)}
+.miss{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.miss span{background:var(--soft);border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:700}
+@keyframes pop{0%{transform:scale(.9) rotate(-2deg)}100%{transform:none}}
+.card.pop{animation:pop .25s ease-out}
+</style>
+<main class="stage"><div class="card" id="card"></div></main>
+
+<style>
+.tbl{width:100%;border-collapse:separate;border-spacing:0 8px}
+.tbl th{text-align:left;font-size:14px;padding:0 12px}
+.tbl th button{padding:4px 10px;font-size:13px;min-height:34px;margin-left:6px;box-shadow:0 2px 0 var(--line)}
+.tbl td{background:var(--soft);padding:10px 12px;font-weight:800;font-size:19px;border-block:2px solid var(--line)}
+.tbl td:first-child{border-left:2px solid var(--line);border-radius:12px 0 0 12px;color:var(--blue)}
+.tbl td:last-child{border-right:2px solid var(--line);border-radius:0 12px 12px 0}
+.tbl td.hid{color:transparent;cursor:pointer;background:repeating-linear-gradient(45deg,var(--soft) 0 10px,var(--card) 10px 20px)}
+.tbl td.hid::after{content:"tap";color:var(--ink);opacity:.4;font-size:13px}
+.tbl td.hid span{display:none}
+.lhint{text-align:center;font-weight:700;opacity:.8;margin:0 0 8px}
+</style>
+<script>
+{
+const A2=`be|was/were|been
+become|became|become
+begin|began|begun
+break|broke|broken
+bring|brought|brought
+build|built|built
+buy|bought|bought
+catch|caught|caught
+choose|chose|chosen
+come|came|come
+cost|cost|cost
+cut|cut|cut
+do|did|done
+draw|drew|drawn
+drink|drank|drunk
+drive|drove|driven
+eat|ate|eaten
+fall|fell|fallen
+feel|felt|felt
+find|found|found
+fly|flew|flown
+forget|forgot|forgotten
+get|got|got/gotten
+give|gave|given
+go|went|gone/been
+have|had|had
+hear|heard|heard
+know|knew|known
+leave|left|left
+lose|lost|lost
+make|made|made
+meet|met|met
+pay|paid|paid
+put|put|put
+read|read|read
+ride|rode|ridden
+run|ran|run
+say|said|said
+see|saw|seen
+sell|sold|sold
+send|sent|sent
+sing|sang|sung
+sit|sat|sat
+sleep|slept|slept
+speak|spoke|spoken
+spend|spent|spent
+swim|swam|swum
+take|took|taken
+teach|taught|taught
+tell|told|told
+think|thought|thought
+understand|understood|understood
+wake|woke|woken
+wear|wore|worn
+win|won|won
+write|wrote|written`;
+const B1=`beat|beat|beaten
+bend|bent|bent
+bet|bet|bet
+bite|bit|bitten
+blow|blew|blown
+burn|burnt/burned|burnt/burned
+deal|dealt|dealt
+dig|dug|dug
+dream|dreamt/dreamed|dreamt/dreamed
+feed|fed|fed
+fight|fought|fought
+forgive|forgave|forgiven
+freeze|froze|frozen
+grow|grew|grown
+hang|hung|hung
+hide|hid|hidden
+hit|hit|hit
+hold|held|held
+hurt|hurt|hurt
+keep|kept|kept
+lay|laid|laid
+lead|led|led
+learn|learnt/learned|learnt/learned
+lend|lent|lent
+let|let|let
+lie|lay|lain
+light|lit|lit
+mean|meant|meant
+ring|rang|rung
+rise|rose|risen
+shake|shook|shaken
+shine|shone|shone
+shoot|shot|shot
+show|showed|shown
+shut|shut|shut
+sink|sank|sunk
+smell|smelt/smelled|smelt/smelled
+spell|spelt/spelled|spelt/spelled
+spill|spilt/spilled|spilt/spilled
+stand|stood|stood
+steal|stole|stolen
+stick|stuck|stuck
+sting|stung|stung
+strike|struck|struck
+swing|swung|swung
+tear|tore|torn
+throw|threw|thrown`;
+const parse=t=>t.split('\n').map(l=>l.split('|'));
+const DATA={A2:parse(A2),B1:parse(B1)};DATA.AB=DATA.A2.concat(DATA.B1);
+const NAMES=['base form','past simple','past participle'];
+const $=s=>document.querySelector(s),card=$('#card');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={lvl:'A2',mode:'type',mix:false,deck:[],i:0,score:0,streak:0,missed:[],done:false,hide:[false,true,true]};
+try{const v=JSON.parse(localStorage.getItem('iv-set')||'{}');if(v.lvl in DATA)S.lvl=v.lvl;if(['type','quiz','list'].includes(v.mode))S.mode=v.mode;S.mix=!!v.mix}catch(e){}
+const save=()=>{try{localStorage.setItem('iv-set',JSON.stringify({lvl:S.lvl,mode:S.mode,mix:S.mix}))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/[’']/g,'').trim();
+const alts=f=>f.split('/');
+function correct(input,form){
+  const parts=norm(input).split(/\s*(?:\/|,|\bor\b)\s*/).filter(Boolean);
+  const ok=alts(form);return parts.length>0&&parts.every(p=>ok.includes(p));
+}
+function newRound(){
+  const d=shuffle(DATA[S.lvl]).slice(0,10);
+  S.deck=d.map(v=>({v,g:S.mix?Math.random()*3|0:0,ask:1+(Math.random()*2|0)}));
+  S.i=0;S.score=0;S.streak=0;S.missed=[];S.done=false;S.paid=0;render();
+}
+function stats(){$('#sc').textContent=S.score;$('#st').textContent=S.streak;$('#qn').textContent=Math.min(S.i+1,10);$('#stats').style.visibility=S.mode==='list'?'hidden':'visible'}
+function pop(){card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop')}
+function render(){
+  document.querySelectorAll('.lvl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lvl));
+  document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
+  stats();
+  if(S.mode==='list')return renderList();
+  if(S.i>=S.deck.length)return renderEnd();
+  S.mode==='type'?renderType():renderQuiz();pop();
+}
+function renderType(){
+  const q=S.deck[S.i],v=q.v;
+  card.innerHTML=`<p class="prompt">Write the missing forms</p>
+  <h2 class="verb big">${esc(v[q.g].split('/')[0])}</h2>
+  <div class="pods">${v.map((f,k)=>`<div class="pod" id="p${k}"><label for="in${k}">${NAMES[k]}</label>${k===q.g?`<div class="given">${esc(f)}</div>`:`<input id="in${k}" autocomplete="off" autocapitalize="off" spellcheck="false">`}</div>`).join('')}</div>
+  <div class="msg" id="msg"></div>
+  <div class="acts"><button class="go" id="chk">Check ✓</button><button id="show">Show answer</button></div>
+  <label class="toggle"><input type="checkbox" id="mix" ${S.mix?'checked':''}> Mix it up: sometimes give the past or participle instead</label>`;
+  const first=card.querySelector('input');first&&first.focus();
+  $('#chk').onclick=()=>checkType(false);$('#show').onclick=()=>checkType(true);
+  $('#mix').onchange=e=>{S.mix=e.target.checked;save();newRound()};
+  card.querySelectorAll('input[id^=in]').forEach(inp=>inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const ins=[...card.querySelectorAll('input[id^=in]')],n=ins.indexOf(inp);if(n<ins.length-1&&!ins[n+1].value)ins[n+1].focus();else checkType(false)}});
+}
+function checkType(reveal){
+  const q=S.deck[S.i],v=q.v;let all=true;
+  v.forEach((f,k)=>{if(k===q.g)return;const inp=$('#in'+k),p=$('#p'+k),good=!reveal&&correct(inp.value,f);
+    all=all&&good;p.className='pod '+(good?'ok':'no');inp.disabled=true;
+    if(!good)p.insertAdjacentHTML('beforeend',`<div class="fix">${esc(f)}</div>`)});
+  answered(all,v);
+  $('#msg').textContent=all?'Brilliant! 🎉':(reveal?'Here are the answers':'Not quite. Look at the answers');
+  card.querySelector('.acts').innerHTML='<button class="nx" id="nx">Next →</button>';
+  const nx=$('#nx');nx.focus();nx.onclick=next;
+}
+function answered(good,v){
+  if(good){S.score+=S.streak>=2?15:10;S.streak++}else{S.streak=0;S.missed.push(v)}stats();
+}
+function next(){S.i++;render()}
+function wrongs(v,k){
+  const b=v[0],right=alts(v[k]),c=new Set();
+  const add=x=>{if(x&&!right.includes(x))c.add(x)};
+  add(v[k===1?2:1].split('/')[0]);
+  add(b.endsWith('e')?b+'d':b.replace(/([^aeiou])y$/,'$1i')+'ed');
+  add(k===2?v[1].split('/')[0]+'en':b+'en');
+  add(b);
+  shuffle(DATA.AB).forEach(o=>{if(c.size<6&&o[0]!==b)add(o[k].split('/')[0])});
+  return [...c].slice(0,3);
+}
+function renderQuiz(){
+  const q=S.deck[S.i],v=q.v,k=q.ask,ans=v[k].split('/')[0];
+  const opts=shuffle([ans,...wrongs(v,k)]);
+  card.innerHTML=`<p class="prompt">What's the <b>${NAMES[k]}</b> of…</p>
+  <h2 class="verb big">${esc(v[0])}</h2>
+  <div class="opts">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+  <div class="msg" id="msg"></div><div class="acts" id="acts"></div>`;
+  card.querySelectorAll('.opts button').forEach(btn=>btn.onclick=()=>{
+    const good=alts(v[k]).includes(btn.dataset.o);
+    card.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(alts(v[k]).includes(x.dataset.o))x.classList.add('right');else x.classList.add('dim')});
+    answered(good,v);
+    $('#msg').textContent=(good?'Yes! ':'Oops! ')+v.join(' – ');
+    $('#acts').innerHTML='<button class="nx" id="nx">Next →</button>';$('#nx').focus();$('#nx').onclick=next;
+  });
+}
+function renderEnd(){
+  const n=10-S.missed.length;
+  if(!S.paid){S.paid=1;pqPay('Irregular Verbs '+(S.lvl==='AB'?'A2+B1':S.lvl),[{name:'You',score:S.score,coins:Math.max(1,Math.round(n/2))}])}
+  card.innerHTML=`<div class="end"><p class="prompt">Round finished!</p><div class="big">${n}/10</div>
+  <p style="font-weight:800;font-size:22px;margin:6px 0">${n===10?'Perfect round! 🏆':n>=7?'Great job! ⭐':n>=4?'Good effort, keep going! 💪':'Practice makes perfect! 📚'}</p>
+  <p style="font-weight:700">Score: ${S.score}</p>
+  ${S.missed.length?`<p style="font-weight:800;margin:14px 0 0">Verbs to practise:</p><div class="miss">${S.missed.map(v=>`<span>${esc(v.join(' – '))}</span>`).join('')}</div>`:''}
+  <div class="acts"><button class="go" id="again">Play again ↻</button>${S.missed.length?'<button id="redo">Practise these again</button>':''}</div></div>`;
+  $('#again').onclick=newRound;
+  const r=$('#redo');if(r)r.onclick=()=>{const m=S.missed;S.deck=shuffle(m.concat(shuffle(DATA[S.lvl]).filter(v=>!m.includes(v)).slice(0,10-m.length))).map(v=>({v,g:S.mix?Math.random()*3|0:0,ask:1+(Math.random()*2|0)}));S.i=0;S.score=0;S.streak=0;S.missed=[];S.paid=0;render()};
+  pop();
+}
+function renderList(){
+  const rows=DATA[S.lvl];
+  card.innerHTML=`<p class="lhint">${rows.length} verbs. Hide a column, then tap a box to reveal it.</p>
+  <div class="scroll"><table class="tbl"><thead><tr>${NAMES.map((n,k)=>`<th>${n}<button data-h="${k}">${S.hide[k]?'Show all':'Hide'}</button></th>`).join('')}</tr></thead>
+  <tbody>${rows.map(v=>`<tr>${v.map((f,k)=>`<td class="${S.hide[k]?'hid':''}"><span>${esc(f)}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  card.querySelectorAll('th button').forEach(b=>b.onclick=()=>{const k=+b.dataset.h;S.hide[k]=!S.hide[k];renderList()});
+  card.querySelectorAll('td').forEach(td=>td.onclick=()=>td.classList.toggle('hid'));
+}
+document.querySelectorAll('.lvl button').forEach(b=>b.onclick=()=>{S.lvl=b.dataset.l;save();newRound()});
+document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();if(S.mode==='list')render();else newRound()});
+newRound();
+}
+</script>
+</body>
+</html>
