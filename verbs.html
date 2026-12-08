@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Irregular Verbs · Twelve Tenses</title>
-<meta name="description" content="Free irregular verbs practice for A2 and B1: type the past simple and past participle, play a quiz or study the verb table.">
-<meta name="claude:search" content="An English irregular verbs practice game for A2 and B1 learners. Players type the past simple and past participle, answer multiple-choice questions, or study a verb table with hidden forms they can reveal. Bright, bold game-show look with scores, streaks and 10-question rounds, like a Kahoot or Blooket-style quiz.">
+<meta name="description" content="Free irregular verbs practice from A1 to C2: type the past simple and past participle, play a quiz or study the verb table.">
+<meta name="claude:search" content="An English irregular verbs practice game for every level from A1 to C2. Players type the past simple and past participle, answer multiple-choice questions, or study a verb table with hidden forms they can reveal. Bright, bold game-show look with scores, streaks and 10-question rounds, like a Kahoot or Blooket-style quiz.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -44,9 +44,13 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-o
 <header class="top">
   <h1>Irregular <span>Verbs</span></h1>
   <div class="seg lvl" role="group" aria-label="Level">
+    <button data-l="A1" aria-pressed="false">A1</button>
     <button data-l="A2" aria-pressed="true">A2</button>
     <button data-l="B1" aria-pressed="false">B1</button>
-    <button data-l="AB" aria-pressed="false">A2 + B1</button>
+    <button data-l="B2" aria-pressed="false">B2</button>
+    <button data-l="C1" aria-pressed="false">C1</button>
+    <button data-l="C2" aria-pressed="false">C2</button>
+    <button data-l="ALL" aria-pressed="false">All levels</button>
   </div>
 </header>
 <div class="bar">
@@ -105,6 +109,46 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-o
 </style>
 <script>
 {
+const A1=`be|was/were|been
+have|had|had
+do|did|done
+go|went|gone/been
+come|came|come
+get|got|got/gotten
+make|made|made
+take|took|taken
+give|gave|given
+see|saw|seen
+say|said|said
+tell|told|told
+know|knew|known
+think|thought|thought
+eat|ate|eaten
+drink|drank|drunk
+sleep|slept|slept
+swim|swam|swum
+run|ran|run
+write|wrote|written
+read|read|read
+sing|sang|sung
+buy|bought|bought
+find|found|found
+meet|met|met
+sit|sat|sat
+stand|stood|stood
+put|put|put
+wear|wore|worn
+ride|rode|ridden
+drive|drove|driven
+fly|flew|flown
+draw|drew|drawn
+speak|spoke|spoken
+leave|left|left
+begin|began|begun
+cost|cost|cost
+feel|felt|felt
+hear|heard|heard
+send|sent|sent`;
 const A2=`be|was/were|been
 become|became|become
 begin|began|begun
@@ -208,8 +252,128 @@ strike|struck|struck
 swing|swung|swung
 tear|tore|torn
 throw|threw|thrown`;
+const B2=`arise|arose|arisen
+awake|awoke|awoken
+bear|bore|borne
+bind|bound|bound
+bleed|bled|bled
+breed|bred|bred
+broadcast|broadcast|broadcast
+burst|burst|burst
+cast|cast|cast
+cling|clung|clung
+creep|crept|crept
+flee|fled|fled
+forbid|forbade|forbidden
+forecast|forecast|forecast
+foresee|foresaw|foreseen
+grind|ground|ground
+kneel|knelt/kneeled|knelt/kneeled
+lean|leant/leaned|leant/leaned
+leap|leapt/leaped|leapt/leaped
+mislead|misled|misled
+misunderstand|misunderstood|misunderstood
+overcome|overcame|overcome
+oversleep|overslept|overslept
+overtake|overtook|overtaken
+prove|proved|proven/proved
+quit|quit|quit
+seek|sought|sought
+sew|sewed|sewn/sewed
+shrink|shrank|shrunk
+slide|slid|slid
+speed|sped/speeded|sped/speeded
+spin|spun|spun
+spit|spat|spat
+split|split|split
+spread|spread|spread
+spring|sprang|sprung
+stink|stank|stunk
+sweep|swept|swept
+swear|swore|sworn
+swell|swelled|swollen/swelled
+undertake|undertook|undertaken
+undo|undid|undone
+unwind|unwound|unwound
+upset|upset|upset
+weep|wept|wept
+wind|wound|wound
+withdraw|withdrew|withdrawn
+mistake|mistook|mistaken
+overhear|overheard|overheard`;
+const C1=`bid|bid|bid
+dwell|dwelt/dwelled|dwelt/dwelled
+fling|flung|flung
+forgo|forwent|forgone
+forsake|forsook|forsaken
+foretell|foretold|foretold
+mow|mowed|mown/mowed
+outdo|outdid|outdone
+outgrow|outgrew|outgrown
+overdo|overdid|overdone
+override|overrode|overridden
+overrun|overran|overrun
+overthrow|overthrew|overthrown
+rid|rid|rid
+shed|shed|shed
+sling|slung|slung
+slit|slit|slit
+sow|sowed|sown/sowed
+spoil|spoilt/spoiled|spoilt/spoiled
+stride|strode|stridden
+strive|strove/strived|striven/strived
+thrust|thrust|thrust
+tread|trod|trodden
+undergo|underwent|undergone
+underlie|underlay|underlain
+uphold|upheld|upheld
+weave|wove|woven
+wed|wed/wedded|wed/wedded
+withhold|withheld|withheld
+withstand|withstood|withstood
+wring|wrung|wrung
+mislay|mislaid|mislaid
+misspell|misspelt/misspelled|misspelt/misspelled
+outrun|outran|outrun
+outshine|outshone|outshone
+inlay|inlaid|inlaid
+undersell|undersold|undersold
+befall|befell|befallen`;
+const C2=`abide|abode/abided|abode/abided
+behold|beheld|beheld
+beseech|besought/beseeched|besought/beseeched
+beset|beset|beset
+beget|begot/begat|begotten
+bestride|bestrode|bestridden
+browbeat|browbeat|browbeaten
+cleave|cleft/clove/cleaved|cleft/cloven/cleaved
+forbear|forbore|forborne
+forswear|forswore|forsworn
+gird|girded/girt|girded/girt
+hew|hewed|hewn/hewed
+heave|heaved/hove|heaved/hove
+outbid|outbid|outbid
+partake|partook|partaken
+rend|rent|rent
+shear|sheared|shorn/sheared
+slay|slew|slain
+slink|slunk|slunk
+smite|smote|smitten
+spellbind|spellbound|spellbound
+stave|stove/staved|stove/staved
+strew|strewed|strewn/strewed
+sunburn|sunburnt/sunburned|sunburnt/sunburned
+typeset|typeset|typeset
+unbend|unbent|unbent
+waylay|waylaid|waylaid
+wreak|wreaked/wrought|wreaked/wrought
+bespeak|bespoke|bespoken
+inbreed|inbred|inbred
+misdeal|misdealt|misdealt
+overlay|overlaid|overlaid`;
 const parse=t=>t.split('\n').map(l=>l.split('|'));
-const DATA={A2:parse(A2),B1:parse(B1)};DATA.AB=DATA.A2.concat(DATA.B1);
+const DATA={A1:parse(A1),A2:parse(A2),B1:parse(B1),B2:parse(B2),C1:parse(C1),C2:parse(C2)};
+{const seen=new Set();DATA.ALL=['A2','B1','B2','C1','C2','A1'].flatMap(k=>DATA[k]).filter(v=>!seen.has(v[0])&&seen.add(v[0]));}
 const NAMES=['base form','past simple','past participle'];
 const $=s=>document.querySelector(s),card=$('#card');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -272,7 +436,7 @@ function wrongs(v,k){
   add(b.endsWith('e')?b+'d':b.replace(/([^aeiou])y$/,'$1i')+'ed');
   add(k===2?v[1].split('/')[0]+'en':b+'en');
   add(b);
-  shuffle(DATA.AB).forEach(o=>{if(c.size<6&&o[0]!==b)add(o[k].split('/')[0])});
+  shuffle(DATA.ALL).forEach(o=>{if(c.size<6&&o[0]!==b)add(o[k].split('/')[0])});
   return [...c].slice(0,3);
 }
 function renderQuiz(){
@@ -292,7 +456,7 @@ function renderQuiz(){
 }
 function renderEnd(){
   const n=10-S.missed.length;
-  if(!S.paid){S.paid=1;pqPay('Irregular Verbs '+(S.lvl==='AB'?'A2+B1':S.lvl),[{name:'You',score:S.score,coins:Math.max(1,Math.round(n/2))}])}
+  if(!S.paid){S.paid=1;pqPay('Irregular Verbs '+(S.lvl==='ALL'?'all levels':S.lvl),[{name:'You',score:S.score,coins:Math.max(1,Math.round(n/2))}])}
   card.innerHTML=`<div class="end"><p class="prompt">Round finished!</p><div class="big">${n}/10</div>
   <p style="font-weight:800;font-size:22px;margin:6px 0">${n===10?'Perfect round! 🏆':n>=7?'Great job! ⭐':n>=4?'Good effort, keep going! 💪':'Practice makes perfect! 📚'}</p>
   <p style="font-weight:700">Score: ${S.score}</p>
