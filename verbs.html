@@ -51,6 +51,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-o
     <button data-l="C1" aria-pressed="false">C1</button>
     <button data-l="C2" aria-pressed="false">C2</button>
     <button data-l="ALL" aria-pressed="false">All levels</button>
+    <button data-l="JANEK" aria-pressed="false">⭐ Janek</button>
   </div>
 </header>
 <div class="bar">
@@ -371,8 +372,29 @@ bespeak|bespoke|bespoken
 inbreed|inbred|inbred
 misdeal|misdealt|misdealt
 overlay|overlaid|overlaid`;
+const JANEK=`learn|learnt/learned|learnt/learned
+leave|left|left
+lend|lent|lent
+let|let|let
+lose|lost|lost
+make|made|made
+meet|met|met
+pay|paid|paid
+put|put|put
+read|read|read
+ride|rode|ridden
+ring|rang|rung
+run|ran|run
+say|said|said
+see|saw|seen
+sell|sold|sold
+send|sent|sent
+set|set|set
+shake|shook|shaken
+shut|shut|shut
+show|showed|shown`;
 const parse=t=>t.split('\n').map(l=>l.split('|'));
-const DATA={A1:parse(A1),A2:parse(A2),B1:parse(B1),B2:parse(B2),C1:parse(C1),C2:parse(C2)};
+const DATA={A1:parse(A1),A2:parse(A2),B1:parse(B1),B2:parse(B2),C1:parse(C1),C2:parse(C2),JANEK:parse(JANEK)};
 {const seen=new Set();DATA.ALL=['A2','B1','B2','C1','C2','A1'].flatMap(k=>DATA[k]).filter(v=>!seen.has(v[0])&&seen.add(v[0]));}
 const NAMES=['base form','past simple','past participle'];
 const $=s=>document.querySelector(s),card=$('#card');
@@ -456,7 +478,7 @@ function renderQuiz(){
 }
 function renderEnd(){
   const n=10-S.missed.length;
-  if(!S.paid){S.paid=1;pqPay('Irregular Verbs '+(S.lvl==='ALL'?'all levels':S.lvl),[{name:'You',score:S.score,coins:Math.max(1,Math.round(n/2))}])}
+  if(!S.paid){S.paid=1;pqPay('Irregular Verbs '+(S.lvl==='ALL'?'all levels':S.lvl==='JANEK'?'(Janek)':S.lvl),[{name:'You',score:S.score,coins:Math.max(1,Math.round(n/2))}])}
   card.innerHTML=`<div class="end"><p class="prompt">Round finished!</p><div class="big">${n}/10</div>
   <p style="font-weight:800;font-size:22px;margin:6px 0">${n===10?'Perfect round! 🏆':n>=7?'Great job! ⭐':n>=4?'Good effort, keep going! 💪':'Practice makes perfect! 📚'}</p>
   <p style="font-weight:700">Score: ${S.score}</p>
