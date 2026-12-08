@@ -12,6 +12,15 @@
 <meta property="og:title" content="Twelve Tenses – Fun English Practice Games">
 <meta property="og:description" content="Free, fun English games to practise grammar, tenses and vocabulary. Collect cards, earn coins and get ready for IELTS and Cambridge exams.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://learn.twelvetenses.com/">
+<meta property="og:image" content="https://learn.twelvetenses.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://learn.twelvetenses.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#46178f">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--bg1:#050a2e;--bg2:#0b1a5c;--edge:#8fa3e8;--gold:#f5c542;--gold2:#ffdd7a;--orange:#f08a24;--green:#22b45a;--red:#d9363e;--muted:#aab6e6;--jblue:#0a1fc9;}
@@ -1558,12 +1567,13 @@ body{background:
 </style>
 </head>
 <body>
+<div id="tt-load" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(ellipse at 50% 0%,#6d2bd9,#46178f 60%,#2a0d57);color:#fff;font-family:Montserrat,system-ui,sans-serif;text-align:center"><div style="font-size:clamp(30px,7vw,48px);font-weight:900">Twelve Tenses</div><div style="font-size:16px;font-weight:700;opacity:.85">Loading the games…</div></div>
 <div class="wrap">
 
 <!-- ================= HOME ================= -->
 <section id="home" class="screen">
   <div class="hub-top">
-    <div class="hub-title" style="text-align:left;margin:0">English Pack Quest</div>
+    <div class="hub-title" style="text-align:left;margin:0">Twelve Tenses</div>
     <div class="chips"><span class="chips" id="who-chip"></span><button class="btn gold" id="homePacks">🎴 Packs &amp; cards</button><a class="pp-top" id="pp-top" href="https://preply.in/KEVIN6EN23134467102?ts=17966446" target="_blank" rel="noopener">📅 Book a lesson<span class="pp-on"> on Preply</span></a></div>
   </div>
   <div class="hello" id="hub-hello"></div>
@@ -15801,7 +15811,7 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".ho
 /* ---------- sign-in screen ---------- */
 function signinClose(){$("signin").classList.add("hidden");}
 function signinOpen(){const s=pqLoad()||{students:{},current:null};const st=s.students||{};const names=Object.keys(st).sort((a,b)=>a.localeCompare(b));
-  $("si-box").innerHTML=`<div class="si-logo">English Pack Quest</div><h2>Who's playing?</h2>
+  $("si-box").innerHTML=`<div class="si-logo">Twelve Tenses</div><h2>Who's playing?</h2>
    <div class="si-grid">${names.map(n=>`<button class="si-p" data-n="${esc(n)}"><span class="si-av" style="${avBg(st[n])}">${esc(st[n].av||"🙂")}</span><b>${esc(n)}</b><small>🪙 ${st[n].coins||0}${st[n].pin?" · 🔒":""}</small></button>`).join("")}
    <button class="si-p si-new" id="si-new"><span class="si-av">＋</span><b>New account</b><small>Takes 10 seconds</small></button></div>
    <div class="si-foot"><button class="btn" id="si-teacher">🧑‍🏫 I'm the teacher</button>${pqMode()?`<button class="btn" id="si-close">Cancel</button>`:""}</div>
@@ -15823,7 +15833,7 @@ function pinCheck(pin,title,ok){if(!pin)return ok();const good=typeof pin==="fun
   $("si-ok").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go();};inp.focus();$("si-back").onclick=signinOpen;}
 function signupForm(edit){const t0=pqLoad()||{students:{},current:null,v:1};const old=edit&&t0.students[edit];let av=old?old.av||AVS[0]:AVS[Math.floor(Math.random()*AVS.length)],avc=old&&old.avc||AV_BG[0],tone=old&&old.tone||"",base=old&&old.avb||av,set=AV_SETS.find(x=>x[2].includes(base))?AV_SETS.find(x=>x[2].includes(base))[0]:"animals",grp=old?old.grp||"":"";
   $("signin").classList.remove("hidden");
-  $("si-box").innerHTML=`<div class="si-logo">English Pack Quest</div><div class="si-form">
+  $("si-box").innerHTML=`<div class="si-logo">Twelve Tenses</div><div class="si-form">
    <h2>${old?"✏️ My account":"➕ New account"}</h2>
    <label>Your name</label><input id="su-name" maxlength="20" placeholder="e.g. Maria" value="${old?esc(edit):""}" ${old?"disabled":""}>
    <label>Make your picture</label><div class="su-pic"><span class="si-av su-prev" id="su-prev"></span><div style="flex:1;min-width:0"><div class="su-tabs" id="su-tabs"></div><div class="si-avs" id="su-avs"></div><div class="su-row" id="su-tones"></div><div class="su-row" id="su-bgs"></div></div></div>
@@ -15961,5 +15971,145 @@ gameEnd=function(){const r=_ppEnd.apply(this,arguments);
   return r;};
 if(CUR==="home")hubRender();
 </script>
+<style>
+/* ===== Twelve Tenses: welcome screen, languages, student view, phones ===== */
+.si-top{display:flex;justify-content:flex-end;margin:-24px 0 8px}
+.tt-lang{font:700 14px 'Montserrat',system-ui,sans-serif;color:#2a0d57;background:#fff;border:0;border-radius:30px;padding:7px 12px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.si-tag{font-size:clamp(17px,2.4vw,22px);font-weight:800;margin:4px 0 6px}
+.si-sub{font-size:15px;font-weight:600;opacity:.9;max-width:600px;margin:0 auto 18px;line-height:1.45}
+.si-feats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 26px}
+.si-feats span{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.3);border-radius:30px;padding:8px 14px;font-weight:800;font-size:14px}
+.si-grid{display:flex!important;flex-wrap:wrap;justify-content:center}
+.si-grid .si-p{width:160px}
+.si-guest{font-size:18px!important;padding:14px 26px!important}
+.si-links{margin-top:22px;font-size:13px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.si-links a{color:#ffe08a;font-weight:700}
+.tt-save{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 26px;padding:12px 16px;border-radius:16px;background:rgba(5,10,46,.45);border:2px dashed rgba(143,163,232,.45);color:#fff;font-weight:700;font-size:14px;text-align:center}
+.tt-hub-lang{margin-left:4px}
+#home.is-teacher .tt-hub-lang{display:none}
+@media (hover:none) and (pointer:coarse){.keys{display:none!important}}
+@media (max-width:600px){.si-top{margin:-28px 0 6px}.si-grid .si-p{width:calc(50% - 8px)}.si-feats span{font-size:13px;padding:6px 11px}}
+</style>
+<script>
+/* ================= TWELVE TENSES: welcome screen, languages, student view =================
+   Languages only change the menus (sign-in, sign-up, level picker, home buttons). Questions and games stay in English. */
+const TT_LANGS=[["en","🇬🇧 English"],["ru","🇷🇺 Русский"],["uk","🇺🇦 Українська"],["tr","🇹🇷 Türkçe"],["zh","🇨🇳 中文"]];
+let TT_L=(()=>{try{const v=localStorage.getItem("tt-lang");if(v)return v;}catch(e){}
+  const n=(navigator.language||"en").slice(0,2).toLowerCase();return TT_LANGS.some(x=>x[0]===n)?n:"en";})();
+const TT_I18N={
+ru:{"Free English games for kids, teens and adults":"Бесплатные игры на английском для детей, подростков и взрослых","Grammar, vocabulary and exam practice (IELTS, Cambridge, Duolingo English Test). No download, no payment.":"Грамматика, лексика и подготовка к экзаменам (IELTS, Cambridge, Duolingo English Test). Ничего не нужно скачивать или оплачивать.",
+ "games":"игр","lessons":"уроков","Exam practice":"Подготовка к экзаменам","Collect cards":"Собирай карточки","Who's playing?":"Кто играет?","New account":"Новый аккаунт","Takes 10 seconds":"Всего 10 секунд","Play as a guest":"Играть как гость","I'm the teacher":"Я учитель","Cancel":"Отмена",
+ "Your account, coins and progress are saved in this browser only.":"Аккаунт, монеты и прогресс сохраняются только в этом браузере.","Privacy":"Конфиденциальность","Book a lesson with Kevin":"Записаться на урок к Кевину",
+ "My account":"Мой аккаунт","Your name":"Твоё имя","e.g. Maria":"например, Мария","Make your picture":"Выбери аватар","What do you want to practise?":"Что ты хочешь тренировать?","Kids":"Дети","Picture words and fun games":"Слова в картинках и весёлые игры","Teens & adults":"Подростки и взрослые","Grammar, vocabulary and speaking":"Грамматика, лексика и разговорная речь","Exam preparation":"Подготовка к экзаменам","Cambridge, IELTS and the DET":"Cambridge, IELTS и DET","PIN":"PIN-код","optional: 4 numbers, so nobody else can use your account":"необязательно: 4 цифры, чтобы никто другой не зашёл в твой аккаунт","Create my account":"Создать аккаунт","Back":"Назад","Save":"Сохранить","Skin":"Кожа","Colour":"Цвет","People":"Люди","Faces":"Лица","Animals":"Животные","Fun":"Разное","Please type your name.":"Пожалуйста, введи своё имя.","Please choose what you want to practise.":"Пожалуйста, выбери, что хочешь тренировать.","Go":"Вперёд","That PIN isn't right. Try again.":"PIN-код неверный. Попробуй ещё раз.",
+ "What's your level?":"Какой у тебя уровень?","Choose your level and we'll show you the games, lessons and questions that suit you. You can change it any time.":"Выбери свой уровень, и мы покажем подходящие игры, уроки и вопросы. Его можно изменить в любой момент.","Easier":"Легче","Harder":"Сложнее","Beginner":"Начальный","Elementary":"Элементарный","Intermediate":"Средний","Upper-intermediate":"Выше среднего","Advanced":"Продвинутый","Proficiency":"Свободное владение","Exam prep":"Экзамены","Show everything":"Показать всё","All games and all levels":"Все игры и все уровни",
+ "Learn":"Учиться","Lessons with slides, then a quick game":"Уроки со слайдами и быстрая игра","Play games":"Играть","Game shows, board games, word games and puzzles":"Игровые шоу, настольные игры, игры со словами и головоломки","Exams":"Экзамены","Cambridge, IELTS and Duolingo English Test practice":"Подготовка к Cambridge, IELTS и Duolingo English Test","Packs & cards":"Наборы и карточки","Spend your coins and collect cards":"Трать монеты и собирай карточки",
+ "Your progress is saved in this browser only.":"Твой прогресс сохраняется только в этом браузере.","Save a backup":"Сохранить резервную копию","Sign in to save your coins and progress.":"Войди, чтобы сохранять монеты и прогресс.","Sign in":"Войти","Switch":"Сменить","Home":"Домой","change":"изменить","Book a lesson":"Записаться на урок","on Preply":"на Preply","Recently played":"Недавние игры","Picked for you":"Выбрано для тебя",
+ "Well done":"Отлично","correct":"правильно","Create a free account to keep your coins and collect cards.":"Создай бесплатный аккаунт, чтобы сохранять монеты и собирать карточки.","Create an account":"Создать аккаунт","Done":"Готово"},
+uk:{"Free English games for kids, teens and adults":"Безкоштовні ігри англійською для дітей, підлітків і дорослих","Grammar, vocabulary and exam practice (IELTS, Cambridge, Duolingo English Test). No download, no payment.":"Граматика, лексика та підготовка до іспитів (IELTS, Cambridge, Duolingo English Test). Нічого не треба завантажувати чи оплачувати.",
+ "games":"ігор","lessons":"уроків","Exam practice":"Підготовка до іспитів","Collect cards":"Збирай картки","Who's playing?":"Хто грає?","New account":"Новий акаунт","Takes 10 seconds":"Лише 10 секунд","Play as a guest":"Грати як гість","I'm the teacher":"Я вчитель","Cancel":"Скасувати",
+ "Your account, coins and progress are saved in this browser only.":"Акаунт, монети та прогрес зберігаються лише в цьому браузері.","Privacy":"Конфіденційність","Book a lesson with Kevin":"Записатися на урок до Кевіна",
+ "My account":"Мій акаунт","Your name":"Твоє ім'я","e.g. Maria":"наприклад, Марія","Make your picture":"Обери аватар","What do you want to practise?":"Що ти хочеш тренувати?","Kids":"Діти","Picture words and fun games":"Слова в картинках і веселі ігри","Teens & adults":"Підлітки та дорослі","Grammar, vocabulary and speaking":"Граматика, лексика та розмовна мова","Exam preparation":"Підготовка до іспитів","Cambridge, IELTS and the DET":"Cambridge, IELTS і DET","PIN":"PIN-код","optional: 4 numbers, so nobody else can use your account":"необов'язково: 4 цифри, щоб ніхто інший не зайшов у твій акаунт","Create my account":"Створити акаунт","Back":"Назад","Save":"Зберегти","Skin":"Шкіра","Colour":"Колір","People":"Люди","Faces":"Обличчя","Animals":"Тварини","Fun":"Різне","Please type your name.":"Будь ласка, введи своє ім'я.","Please choose what you want to practise.":"Будь ласка, обери, що хочеш тренувати.","Go":"Далі","That PIN isn't right. Try again.":"PIN-код неправильний. Спробуй ще раз.",
+ "What's your level?":"Який у тебе рівень?","Choose your level and we'll show you the games, lessons and questions that suit you. You can change it any time.":"Обери свій рівень, і ми покажемо відповідні ігри, уроки та запитання. Його можна змінити будь-коли.","Easier":"Легше","Harder":"Складніше","Beginner":"Початковий","Elementary":"Елементарний","Intermediate":"Середній","Upper-intermediate":"Вище середнього","Advanced":"Просунутий","Proficiency":"Вільне володіння","Exam prep":"Іспити","Show everything":"Показати все","All games and all levels":"Усі ігри та всі рівні",
+ "Learn":"Вчитися","Lessons with slides, then a quick game":"Уроки зі слайдами, а потім швидка гра","Play games":"Грати","Game shows, board games, word games and puzzles":"Ігрові шоу, настільні ігри, ігри зі словами та головоломки","Exams":"Іспити","Cambridge, IELTS and Duolingo English Test practice":"Підготовка до Cambridge, IELTS і Duolingo English Test","Packs & cards":"Набори та картки","Spend your coins and collect cards":"Витрачай монети й збирай картки",
+ "Your progress is saved in this browser only.":"Твій прогрес зберігається лише в цьому браузері.","Save a backup":"Зберегти резервну копію","Sign in to save your coins and progress.":"Увійди, щоб зберігати монети та прогрес.","Sign in":"Увійти","Switch":"Змінити","Home":"Додому","change":"змінити","Book a lesson":"Записатися на урок","on Preply":"на Preply","Recently played":"Нещодавні ігри","Picked for you":"Обрано для тебе",
+ "Well done":"Чудово","correct":"правильно","Create a free account to keep your coins and collect cards.":"Створи безкоштовний акаунт, щоб зберігати монети та збирати картки.","Create an account":"Створити акаунт","Done":"Готово"},
+tr:{"Free English games for kids, teens and adults":"Çocuklar, gençler ve yetişkinler için ücretsiz İngilizce oyunları","Grammar, vocabulary and exam practice (IELTS, Cambridge, Duolingo English Test). No download, no payment.":"Dilbilgisi, kelime ve sınav pratiği (IELTS, Cambridge, Duolingo English Test). İndirme yok, ödeme yok.",
+ "games":"oyun","lessons":"ders","Exam practice":"Sınav pratiği","Collect cards":"Kart topla","Who's playing?":"Kim oynuyor?","New account":"Yeni hesap","Takes 10 seconds":"Sadece 10 saniye","Play as a guest":"Misafir olarak oyna","I'm the teacher":"Ben öğretmenim","Cancel":"İptal",
+ "Your account, coins and progress are saved in this browser only.":"Hesabın, paraların ve ilerlemen yalnızca bu tarayıcıda kaydedilir.","Privacy":"Gizlilik","Book a lesson with Kevin":"Kevin'den ders al",
+ "My account":"Hesabım","Your name":"Adın","e.g. Maria":"örn. Maria","Make your picture":"Resmini oluştur","What do you want to practise?":"Neye çalışmak istiyorsun?","Kids":"Çocuklar","Picture words and fun games":"Resimli kelimeler ve eğlenceli oyunlar","Teens & adults":"Gençler ve yetişkinler","Grammar, vocabulary and speaking":"Dilbilgisi, kelime ve konuşma","Exam preparation":"Sınav hazırlığı","Cambridge, IELTS and the DET":"Cambridge, IELTS ve DET","PIN":"PIN","optional: 4 numbers, so nobody else can use your account":"isteğe bağlı: 4 rakam, böylece hesabını başkası kullanamaz","Create my account":"Hesabımı oluştur","Back":"Geri","Save":"Kaydet","Skin":"Ten rengi","Colour":"Renk","People":"İnsanlar","Faces":"Yüzler","Animals":"Hayvanlar","Fun":"Eğlence","Please type your name.":"Lütfen adını yaz.","Please choose what you want to practise.":"Lütfen neye çalışmak istediğini seç.","Go":"Devam","That PIN isn't right. Try again.":"PIN yanlış. Tekrar dene.",
+ "What's your level?":"Seviyen ne?","Choose your level and we'll show you the games, lessons and questions that suit you. You can change it any time.":"Seviyeni seç, sana uygun oyunları, dersleri ve soruları gösterelim. İstediğin zaman değiştirebilirsin.","Easier":"Daha kolay","Harder":"Daha zor","Beginner":"Başlangıç","Elementary":"Temel","Intermediate":"Orta","Upper-intermediate":"Orta üstü","Advanced":"İleri","Proficiency":"Uzman","Exam prep":"Sınav hazırlığı","Show everything":"Hepsini göster","All games and all levels":"Tüm oyunlar ve tüm seviyeler",
+ "Learn":"Öğren","Lessons with slides, then a quick game":"Slaytlı dersler, ardından kısa bir oyun","Play games":"Oyun oyna","Game shows, board games, word games and puzzles":"Yarışmalar, kutu oyunları, kelime oyunları ve bulmacalar","Exams":"Sınavlar","Cambridge, IELTS and Duolingo English Test practice":"Cambridge, IELTS ve Duolingo English Test pratiği","Packs & cards":"Paketler ve kartlar","Spend your coins and collect cards":"Paralarını harca, kart topla",
+ "Your progress is saved in this browser only.":"İlerlemen yalnızca bu tarayıcıda kaydedilir.","Save a backup":"Yedek al","Sign in to save your coins and progress.":"Paralarını ve ilerlemeni kaydetmek için giriş yap.","Sign in":"Giriş yap","Switch":"Değiştir","Home":"Ana sayfa","change":"değiştir","Book a lesson":"Ders al","on Preply":"Preply'da","Recently played":"Son oynananlar","Picked for you":"Senin için seçtiklerimiz",
+ "Well done":"Aferin","correct":"doğru","Create a free account to keep your coins and collect cards.":"Paralarını saklamak ve kart toplamak için ücretsiz bir hesap oluştur.","Create an account":"Hesap oluştur","Done":"Tamam"},
+zh:{"Free English games for kids, teens and adults":"面向儿童、青少年和成人的免费英语游戏","Grammar, vocabulary and exam practice (IELTS, Cambridge, Duolingo English Test). No download, no payment.":"语法、词汇和考试练习（雅思、剑桥、多邻国英语测试）。无需下载，无需付费。",
+ "games":"个游戏","lessons":"节课","Exam practice":"考试练习","Collect cards":"收集卡片","Who's playing?":"谁在玩？","New account":"新建账户","Takes 10 seconds":"只需10秒","Play as a guest":"以访客身份玩","I'm the teacher":"我是老师","Cancel":"取消",
+ "Your account, coins and progress are saved in this browser only.":"你的账户、金币和进度只保存在这个浏览器中。","Privacy":"隐私","Book a lesson with Kevin":"预约Kevin的课程",
+ "My account":"我的账户","Your name":"你的名字","e.g. Maria":"例如：Maria","Make your picture":"设置你的头像","What do you want to practise?":"你想练习什么？","Kids":"儿童","Picture words and fun games":"图片单词和趣味游戏","Teens & adults":"青少年和成人","Grammar, vocabulary and speaking":"语法、词汇和口语","Exam preparation":"备考","Cambridge, IELTS and the DET":"剑桥、雅思和多邻国","PIN":"PIN码","optional: 4 numbers, so nobody else can use your account":"可选：4位数字，这样别人就不能使用你的账户","Create my account":"创建我的账户","Back":"返回","Save":"保存","Skin":"肤色","Colour":"颜色","People":"人物","Faces":"表情","Animals":"动物","Fun":"趣味","Please type your name.":"请输入你的名字。","Please choose what you want to practise.":"请选择你想练习的内容。","Go":"进入","That PIN isn't right. Try again.":"PIN码不正确，请再试一次。",
+ "What's your level?":"你的英语水平是？","Choose your level and we'll show you the games, lessons and questions that suit you. You can change it any time.":"选择你的水平，我们会为你推荐合适的游戏、课程和题目。你可以随时更改。","Easier":"较易","Harder":"较难","Beginner":"入门","Elementary":"初级","Intermediate":"中级","Upper-intermediate":"中高级","Advanced":"高级","Proficiency":"精通","Exam prep":"备考","Show everything":"显示全部","All games and all levels":"所有游戏和所有级别",
+ "Learn":"学习","Lessons with slides, then a quick game":"带幻灯片的课程，然后玩个小游戏","Play games":"玩游戏","Game shows, board games, word games and puzzles":"游戏节目、棋盘游戏、单词游戏和谜题","Exams":"考试","Cambridge, IELTS and Duolingo English Test practice":"剑桥、雅思和多邻国英语测试练习","Packs & cards":"卡包和卡片","Spend your coins and collect cards":"花金币，收集卡片",
+ "Your progress is saved in this browser only.":"你的进度只保存在这个浏览器中。","Save a backup":"备份","Sign in to save your coins and progress.":"登录以保存你的金币和进度。","Sign in":"登录","Switch":"切换","Home":"主页","change":"更改","Book a lesson":"预约课程","on Preply":"（Preply）","Recently played":"最近玩过","Picked for you":"为你推荐",
+ "Well done":"太棒了","correct":"正确","Create a free account to keep your coins and collect cards.":"创建免费账户，保存金币并收集卡片。","Create an account":"创建账户","Done":"完成"}};
+const ttT=s=>(TT_L!=="en"&&TT_I18N[TT_L]&&TT_I18N[TT_L][s])||s;
+/* translate the text inside an element: keeps emoji, numbers and punctuation around each phrase */
+function ttTr(root){if(!root||TT_L==="en"||!TT_I18N[TT_L])return;const D=TT_I18N[TT_L];
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  const one=v=>{const tr=v.trim();if(D[tr])return v.replace(tr,D[tr]);const m=v.match(/^([^\p{L}]*)(.*?)([^\p{L}]*)$/su);if(!m||!m[2])return v;
+    const p=m[3].trim().charAt(0);if(p&&D[m[2]+p])return m[1]+D[m[2]+p]+m[3].trim().slice(1);const t=D[m[2]];return t?m[1]+t+m[3]:v;};
+  nodes.forEach(n=>{const v=n.nodeValue,t=one(v);if(t!==v)n.nodeValue=t;});
+  root.querySelectorAll("[placeholder]").forEach(el=>{const v=el.getAttribute("placeholder"),t=one(v);if(t!==v)el.setAttribute("placeholder",t);});}
+function ttLangSelect(cls){return `<select class="tt-lang ${cls||""}" aria-label="Language">${TT_LANGS.map(([k,n])=>`<option value="${k}"${k===TT_L?" selected":""}>${n}</option>`).join("")}</select>`;}
+function ttSetLang(v){TT_L=v;try{localStorage.setItem("tt-lang",v);}catch(e){}location.reload();}
+document.addEventListener("change",e=>{if(e.target.classList&&e.target.classList.contains("tt-lang"))ttSetLang(e.target.value);});
+
+/* ---------- welcome / sign-in screen ---------- */
+function ttCounts(){const home=$("home");if(!home)return {g:30,l:86};
+  const g=Math.floor(home.querySelectorAll('.hsec[data-door] .tile[data-g],.hsec[data-door] .tile[data-page]').length/5)*5;
+  const l=[...home.querySelectorAll('.hsec[data-door="learn"] .tag')].reduce((a,t)=>a+(+(t.textContent.match(/(\d+)\s*topics/)||[0,0])[1]),0);
+  return {g:g||30,l:l||86};}
+signinOpen=function(){const s=pqLoad()||{students:{},current:null};const st=s.students||{};const names=Object.keys(st).sort((a,b)=>a.localeCompare(b));const c=ttCounts();
+  $("si-box").innerHTML=`<div class="si-top">${ttLangSelect()}</div>
+   <div class="si-logo">Twelve Tenses</div>
+   <div class="si-tag">Free English games for kids, teens and adults</div>
+   <p class="si-sub">Grammar, vocabulary and exam practice (IELTS, Cambridge, Duolingo English Test). No download, no payment.</p>
+   <div class="si-feats"><span>🎮 ${c.g}+ <i style="font-style:normal">games</i></span><span>📘 ${c.l} <i style="font-style:normal">lessons</i></span><span>🎓 Exam practice</span><span>🎴 Collect cards</span></div>
+   <h2>Who's playing?</h2>
+   <div class="si-grid">${names.map(n=>`<button class="si-p" data-n="${esc(n)}"><span class="si-av" style="${avBg(st[n])}">${esc(st[n].av||"🙂")}</span><b>${esc(n)}</b><small>🪙 ${st[n].coins||0}${st[n].pin?" · 🔒":""}</small></button>`).join("")}
+   <button class="si-p si-new" id="si-new"><span class="si-av">＋</span><b>New account</b><small>Takes 10 seconds</small></button></div>
+   <div class="si-foot"><button class="btn gold si-guest" id="si-guest">▶ Play as a guest</button>${pqMode()?`<button class="btn" id="si-close">Cancel</button>`:""}</div>
+   <p class="si-note">Your account, coins and progress are saved in this browser only.</p>
+   <div class="si-links"><a href="privacy.html">Privacy</a><a href="${PP_URL}" target="_blank" rel="noopener">Book a lesson with Kevin</a><a href="#" id="si-teacher">🧑‍🏫 I'm the teacher</a></div>`;
+  ttTr($("si-box"));
+  $("signin").classList.remove("hidden");$("signin").scrollTop=0;
+  document.querySelectorAll("#si-box .si-p[data-n]").forEach(b=>b.onclick=()=>{const n=b.dataset.n;pinCheck(st[n].pin,`Hi ${n}! Enter your PIN.`,()=>signIn(n));});
+  $("si-new").onclick=()=>signupForm();
+  $("si-guest").onclick=()=>{const t=pqLoad();if(t){t.current=null;pqSave(t);}pqSetMode("student");VIEW="main";signinClose();pqChip();try{show("home");}catch(e){}};
+  $("si-teacher").onclick=e=>{e.preventDefault();pinCheck(tOk,"Enter the teacher PIN.",()=>{pqSetMode("teacher");VIEW="main";signinClose();pqChip();});};
+  if($("si-close"))$("si-close").onclick=signinClose;};
+/* translate the sign-up form, PIN box and error messages whenever they change */
+new MutationObserver(()=>{const b=$("si-box");if(b&&TT_L!=="en")ttTr(b);}).observe($("signin"),{childList:true,subtree:true,characterData:true});
+
+/* ---------- home: brand, language, students only see games they can play alone ---------- */
+(function(){
+  const title=document.querySelector("#home .hub-title");if(title)title.textContent="Twelve Tenses";
+  const chips=document.querySelector("#home .hub-top>.chips");
+  if(chips&&!chips.querySelector(".tt-lang"))chips.insertAdjacentHTML("beforeend",ttLangSelect("tt-hub-lang"));
+  /* games that need a teacher or a class (describing, bingo calling, speaking tasks, buzzing in) */
+  ["t","bi","sl","cp"].forEach(g=>{const t=document.querySelector(`#home .tile[data-g="${g}"]`);if(t)t.classList.add("teacher-only");});
+  /* "slides for screen sharing" only means something to the teacher */
+  document.querySelectorAll("#home .tile .tag").forEach(t=>{if(/screen sharing/.test(t.textContent)){t.dataset.full=t.textContent;t.dataset.short=t.textContent.replace(/\s*·\s*slides for screen sharing/,"");}});
+  const pm=document.getElementById("hub-main");
+  if(pm&&!$("tt-save"))pm.insertAdjacentHTML("beforeend",`<div class="tt-save hidden" id="tt-save"><span>💾 <span>Your progress is saved in this browser only.</span></span><button class="btn" id="tt-bk">💾 Save a backup</button></div>`);
+  if($("tt-bk"))$("tt-bk").onclick=()=>backupOpen();
+})();
+const _ttHub2=hubRender;
+hubRender=function(){_ttHub2.apply(this,arguments);const home=$("home");if(!home)return;const mode=pqMode(),s=pqLoad(),cur=s&&s.current&&s.students&&s.students[s.current];
+  home.classList.toggle("is-teacher",mode==="teacher");
+  home.querySelectorAll(".tile .tag[data-full]").forEach(t=>{t.textContent=mode==="teacher"?t.dataset.full:t.dataset.short;});
+  if($("tt-save"))$("tt-save").classList.toggle("hidden",mode==="teacher"||!cur);
+  if(mode!=="teacher")["hub-hello","hub-doors","lv-pick","lv-bar","who-chip","pp-top","tt-save","door-bar","hub-recent","hub-picks"].forEach(id=>ttTr($(id)));};
+const _ttChip=pqChip;
+pqChip=function(){_ttChip.apply(this,arguments);if(pqMode()!=="teacher")ttTr($("who-chip"));};
+if($("homeFab")&&pqMode()!=="teacher")ttTr($("homeFab"));
+
+/* ---------- guests: a simple "well done" instead of the teacher's game summary ---------- */
+const _ttEnd=gameEnd;
+gameEnd=function(){const r=_ttEnd.apply(this,arguments);
+  try{const s=pqLoad();if(pqMode()!=="teacher"&&!(s&&s.current&&s.students&&s.students[s.current])){const R=PAY&&PAY.R;
+    $("pay-box").innerHTML=`<h3>🎉 <span>Well done</span>!</h3>${R&&R.total?`<p style="font-size:20px;font-weight:800">${R.right} / ${R.total} <span>correct</span></p>`:""}
+      <p style="font-size:16px">Create a free account to keep your coins and collect cards.</p>
+      <div class="row" style="margin-top:14px;justify-content:center"><button class="btn gold big" id="tt-g-acc">➕ Create an account</button><button class="btn" id="pay-skip">Done</button></div>
+      <p class="pp-line">Want to improve faster? <a href="${PP_URL}" target="_blank" rel="noopener">Book a lesson with Kevin on Preply →</a></p>`;
+    ttTr($("pay-box"));
+    $("pay-skip").onclick=()=>payClose(false);
+    $("tt-g-acc").onclick=()=>{payClose(false);signupForm();};}}catch(e){}
+  return r;};
+
+/* ---------- start ---------- */
+if(!$("signin").classList.contains("hidden")&&$("si-new"))signinOpen();
+if(CUR==="home")hubRender();
+document.documentElement.classList.add("tt-ready");
+(function(){const l=document.getElementById("tt-load");if(l)l.remove();})();
+</script>
+
 </body>
 </html>
