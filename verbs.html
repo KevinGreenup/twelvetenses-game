@@ -66,24 +66,25 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-o
 <style>
 .stage{max-width:1100px;margin:22px auto 40px;padding:0 max(4vw,16px)}
 .card{background:var(--card);border:4px solid var(--line);border-radius:26px;box-shadow:0 10px 0 var(--line);padding:clamp(20px,4vw,40px)}
-.prompt{text-align:center;font-weight:800;font-size:18px;opacity:.8}
-.verb{text-align:center;font-size:clamp(56px,11vw,110px);color:var(--blue);margin:6px 0 4px;word-break:break-word}
+.prompt{text-align:center;font-weight:800;font-size:clamp(26px,4.2vw,42px);line-height:1.2;margin:0}
+.verb{text-align:center;font-size:clamp(64px,13vw,140px);color:var(--blue);margin:6px 0 4px;word-break:break-word}
 .pods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
 .pod{background:var(--soft);border:3px solid var(--line);border-radius:18px;padding:12px;text-align:center}
-.pod label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
-.pod input{width:100%;font-size:22px;font-weight:800;text-align:center;border:3px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}
-.pod .given{font-size:26px;font-weight:800;padding:8px;font-family:Fredoka,sans-serif}
+.pod label{display:block;font-weight:800;font-size:clamp(18px,2.4vw,24px);margin-bottom:8px}
+.pod input{width:100%;font-size:clamp(26px,3.6vw,36px);font-weight:800;text-align:center;border:3px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}
+.pod .given{font-size:clamp(28px,4vw,40px);font-weight:800;padding:8px;font-family:Fredoka,sans-serif}
 .pod.ok{background:#c8f5dc;color:#0d3d26}.pod.no{background:#ffd0d8;color:#4a0d1a}
 .pod.ok input,.pod.no input{background:#fff;color:#1d1a2f}
-.fix{font-weight:800;margin-top:6px;font-size:16px}
+.fix{font-weight:800;margin-top:8px;font-size:clamp(24px,3.2vw,32px)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.acts button{font-size:22px;padding:12px 24px}
 .acts .go{background:var(--coral);color:#fff}
 .acts .nx{background:var(--blue);color:#fff}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
-.opts button{font-size:clamp(22px,3.5vw,32px);padding:18px;color:#fff;font-family:Fredoka,sans-serif}
+.opts button{font-size:clamp(28px,4.5vw,44px);padding:20px;color:#fff;font-family:Fredoka,sans-serif}
 .opts button:nth-child(1){background:#ff4d6d}.opts button:nth-child(2){background:#2d7ff9}.opts button:nth-child(3){background:#f59e0b}.opts button:nth-child(4){background:#13a866}
 .opts button.dim{opacity:.35}.opts button.right{outline:6px solid var(--ink)}
-.msg{text-align:center;font-weight:800;font-size:22px;min-height:34px;margin-top:14px}
+.msg{text-align:center;font-weight:800;font-size:clamp(24px,3.4vw,34px);min-height:44px;margin-top:16px}
 .toggle{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:16px;font-weight:700;font-size:15px}
 .toggle input{width:22px;height:22px}
 @media(max-width:600px){.pods{grid-template-columns:1fr}.opts{grid-template-columns:1fr}}
@@ -98,15 +99,15 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-o
 
 <style>
 .tbl{width:100%;border-collapse:separate;border-spacing:0 8px}
-.tbl th{text-align:left;font-size:14px;padding:0 12px}
+.tbl th{text-align:left;font-size:18px;padding:0 12px}
 .tbl th button{padding:4px 10px;font-size:13px;min-height:34px;margin-left:6px;box-shadow:0 2px 0 var(--line)}
-.tbl td{background:var(--soft);padding:10px 12px;font-weight:800;font-size:19px;border-block:2px solid var(--line)}
+.tbl td{background:var(--soft);padding:12px 14px;font-weight:800;font-size:clamp(20px,2.8vw,28px);border-block:2px solid var(--line)}
 .tbl td:first-child{border-left:2px solid var(--line);border-radius:12px 0 0 12px;color:var(--blue)}
 .tbl td:last-child{border-right:2px solid var(--line);border-radius:0 12px 12px 0}
 .tbl td.hid{color:transparent;cursor:pointer;background:repeating-linear-gradient(45deg,var(--soft) 0 10px,var(--card) 10px 20px)}
 .tbl td.hid::after{content:"tap";color:var(--ink);opacity:.4;font-size:13px}
 .tbl td.hid span{display:none}
-.lhint{text-align:center;font-weight:700;opacity:.8;margin:0 0 8px}
+.lhint{text-align:center;font-weight:700;font-size:20px;opacity:.8;margin:0 0 8px}
 </style>
 <script>
 {
