@@ -430,6 +430,8 @@ table.cb tr.hl td{background:rgba(245,197,66,.18)}
 .xo-fb.good{border-color:#7ae582}.xo-fb.bad{border-color:#ff8fa3}
 .xo-fb .v{font-weight:900;font-size:20px;margin-bottom:4px}
 .xo-fb .e{color:#e6f7f7;font-size:15px;line-height:1.45}
+.why{font-size:16px;line-height:1.45;margin:6px 0 8px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.08);border-left:4px solid #ffb703;text-align:left}.why b{color:#ffd166}.why i{font-style:normal;font-weight:800;color:#ffd166}
+.ex-one .why,.p-card .why,.o-fb .why{background:#fff4d6;color:#14213d}.ex-one .why b,.p-card .why b,.o-fb .why b,.ex-one .why i,.p-card .why i,.o-fb .why i{color:#9a5b00}
 .xo-cpu{display:inline-flex;align-items:center;gap:8px;background:rgba(76,201,255,.18);border:2px solid #4cc9ff;border-radius:30px;padding:5px 14px;font-weight:800;font-size:14px;margin-bottom:10px}
 .xo-dots::after{content:"…";animation:xdots 1s infinite}
 @keyframes xdots{50%{opacity:.2}}
@@ -7954,6 +7956,237 @@ const DRILL_BY=Object.fromEntries(DRILLS.map(d=>[d.id,d]));
 DRILLS.forEach(d=>{QTYPE["d:"+d.id]=[d.ic,d.n,d.d];CAT["d:"+d.id]=d.n;});
 const qCatName=c=>CAT[c]||(QTYPE[c]?QTYPE[c][1]:"")||"Mixed";
 const QC={};
+/* ---- "Why is my answer wrong?" engine ---- */
+const WHY_G={
+"although":"<i>although</i> + subject + verb shows contrast (Although it was cold, we went out).",
+"even though":"<i>even though</i> + subject + verb shows a strong contrast.",
+"though":"<i>though</i> + subject + verb shows contrast.",
+"despite":"<i>despite</i> is followed by a noun or -ing, not a full clause (despite the rain).",
+"in spite of":"<i>in spite of</i> is followed by a noun or -ing, not a full clause.",
+"however":"<i>however</i> shows contrast and starts a new sentence or clause, with a comma.",
+"nevertheless":"<i>nevertheless</i> shows contrast: something surprising happens anyway.",
+"nonetheless":"<i>nonetheless</i> shows contrast: something surprising happens anyway.",
+"whereas":"<i>whereas</i> compares two different facts in one sentence (I like tea, whereas she likes coffee).",
+"while":"<i>while</i> = during the time that, or compares two different facts.",
+"moreover":"<i>moreover</i> adds another point. It doesn't show a result or a contrast.",
+"furthermore":"<i>furthermore</i> adds another point. It doesn't show a result or a contrast.",
+"in addition":"<i>in addition</i> adds another point. It doesn't show a result or a contrast.",
+"in addition to":"<i>in addition to</i> + noun / -ing adds another point.",
+"besides":"<i>besides</i> adds another point.",
+"what's more":"<i>what's more</i> adds another point.",
+"also":"<i>also</i> adds information.",
+"therefore":"<i>therefore</i> shows a result or a logical conclusion.",
+"consequently":"<i>consequently</i> shows a result (cause → effect).",
+"as a result":"<i>as a result</i> shows a result (cause → effect).",
+"thus":"<i>thus</i> shows a result.",
+"hence":"<i>hence</i> shows a result.",
+"so":"<i>so</i> shows a result, or makes an adjective stronger (so tired).",
+"because":"<i>because</i> + subject + verb gives a reason.",
+"because of":"<i>because of</i> + noun gives a reason.",
+"due to":"<i>due to</i> + noun gives a reason.",
+"owing to":"<i>owing to</i> + noun gives a reason.",
+"since":"<i>since</i> = from a point in time (since 2010), or gives a reason.",
+"as":"<i>as</i> gives a reason, compares (as tall as), or means 'in the role of'.",
+"so that":"<i>so that</i> + subject + verb shows purpose.",
+"in order to":"<i>in order to</i> + verb shows purpose.",
+"so as to":"<i>so as to</i> + verb shows purpose.",
+"otherwise":"<i>otherwise</i> means 'if not'.",
+"unless":"<i>unless</i> means 'if not'.",
+"as long as":"<i>as long as</i> means 'only if'.",
+"provided that":"<i>provided that</i> means 'only if'.",
+"in case":"<i>in case</i> means 'because it might happen' (take an umbrella in case it rains).",
+"if":"<i>if</i> introduces a condition.",
+"for example":"<i>for example</i> introduces an example.",
+"for instance":"<i>for instance</i> introduces an example.",
+"such as":"<i>such as</i> + noun introduces examples.",
+"similarly":"<i>similarly</i> shows that two things are alike, not different.",
+"likewise":"<i>likewise</i> shows that two things are alike.",
+"in contrast":"<i>in contrast</i> compares two different things.",
+"on the other hand":"<i>on the other hand</i> introduces the opposite side.",
+"on the contrary":"<i>on the contrary</i> says the opposite is true.",
+"in conclusion":"<i>in conclusion</i> starts the final summary.",
+"to sum up":"<i>to sum up</i> starts the final summary.",
+"but":"<i>but</i> joins two contrasting ideas.",
+"yet":"<i>yet</i> = but (contrast), or 'until now' in questions and negatives.",
+"and":"<i>and</i> simply adds information.",
+"or":"<i>or</i> gives a choice.",
+"in":"<i>in</i> is for months, years, seasons and parts of the day (in May, in the morning), or inside places.",
+"on":"<i>on</i> is for days and dates (on Monday, on 5 May), or on a surface.",
+"at":"<i>at</i> is for clock times, night and the weekend (at 7 o'clock), or a point/place.",
+"for":"<i>for</i> + a period of time (for two years).",
+"ago":"<i>ago</i> goes after a time period with the past simple (two days ago).",
+"during":"<i>during</i> + noun (during the film).",
+"by":"<i>by</i> = not later than, or who did something (in the passive).",
+"until":"<i>until</i> = up to a time.",
+"a":"<i>a</i> goes before a consonant sound (a dog, a university).",
+"an":"<i>an</i> goes before a vowel sound (an apple, an hour).",
+"the":"<i>the</i> is for a specific thing we both know, or something unique.",
+"–":"No article is used for general plurals and uncountable nouns in general.",
+"much":"<i>much</i> goes with uncountable nouns (much water).",
+"many":"<i>many</i> goes with plural countable nouns (many books).",
+"a few":"<i>a few</i> goes with plural countable nouns (a few friends).",
+"a little":"<i>a little</i> goes with uncountable nouns (a little milk).",
+"few":"<i>few</i> = not many (a negative idea), with plural nouns.",
+"little":"<i>little</i> = not much (a negative idea), with uncountable nouns.",
+"some":"<i>some</i> is mostly used in positive sentences and offers.",
+"any":"<i>any</i> is mostly used in questions and negative sentences.",
+"a lot of":"<i>a lot of</i> works with plural and uncountable nouns.",
+"too":"<i>too</i> + adjective = more than is good (too hot).",
+"enough":"<i>enough</i> goes after an adjective (old enough) but before a noun (enough money).",
+"too much":"<i>too much</i> + uncountable noun.",
+"too many":"<i>too many</i> + plural noun.",
+"very":"<i>very</i> makes an adjective stronger.",
+"such":"<i>such</i> goes with a noun (such a nice day).",
+"such a":"<i>such a</i> + (adjective) + singular noun.",
+"who":"<i>who</i> is for people.",
+"which":"<i>which</i> is for things and animals (and can't be used after a comma for people).",
+"that":"<i>that</i> is for people or things, but not after a comma.",
+"where":"<i>where</i> is for places.",
+"when":"<i>when</i> is for times.",
+"whose":"<i>whose</i> shows possession (the man whose car…).",
+"whom":"<i>whom</i> is a formal object form for people.",
+"what":"<i>what</i> = the thing(s) that. It isn't used after a noun.",
+"why":"<i>why</i> asks for a reason.",
+"how":"<i>how</i> asks about the way or condition.",
+"how many":"<i>how many</i> asks about countable things.",
+"how much":"<i>how much</i> asks about uncountable things or prices.",
+"how often":"<i>how often</i> asks about frequency.",
+"how long":"<i>how long</i> asks about time or length.",
+"must":"<i>must</i> = it is necessary (or I'm sure, for deduction).",
+"have to":"<i>have to</i> = it is necessary (a rule).",
+"has to":"<i>has to</i> = it is necessary (a rule).",
+"mustn't":"<i>mustn't</i> = it is not allowed.",
+"don't have to":"<i>don't have to</i> = it isn't necessary.",
+"doesn't have to":"<i>doesn't have to</i> = it isn't necessary.",
+"needn't":"<i>needn't</i> = it isn't necessary.",
+"should":"<i>should</i> gives advice.",
+"shouldn't":"<i>shouldn't</i> gives negative advice.",
+"can":"<i>can</i> = ability or permission.",
+"can't":"<i>can't</i> = not able / not allowed, or I'm sure it isn't true.",
+"could":"<i>could</i> = past ability, polite requests, or possibility.",
+"might":"<i>might</i> = maybe (possibility).",
+"may":"<i>may</i> = maybe, or polite permission.",
+"would":"<i>would</i> is for imagined situations and polite requests.",
+"will":"<i>will</i> is for the future: predictions, promises and quick decisions.",
+"won't":"<i>won't</i> = will not.",
+"than":"<i>than</i> is used after comparatives (bigger than).",
+"then":"<i>then</i> = after that / at that time.",
+"more":"<i>more</i> + long adjective makes a comparative (more expensive).",
+"most":"<i>the most</i> + long adjective makes a superlative.",
+"the most":"<i>the most</i> + long adjective makes a superlative.",
+"its":"<i>its</i> = belonging to it (no apostrophe).",
+"it's":"<i>it's</i> = it is / it has.",
+"there":"<i>there</i> = in that place (there is/are).",
+"their":"<i>their</i> = belonging to them.",
+"they're":"<i>they're</i> = they are.",
+"your":"<i>your</i> = belonging to you.",
+"you're":"<i>you're</i> = you are.",
+"mine":"<i>mine</i> is used without a noun (It's mine).",
+"my":"<i>my</i> is used before a noun (my bag).",
+"yours":"<i>yours</i> is used without a noun.",
+"hers":"<i>hers</i> is used without a noun.",
+"ours":"<i>ours</i> is used without a noun.",
+"theirs":"<i>theirs</i> is used without a noun.",
+"am":"<i>am</i> only goes with I.",
+"is":"<i>is</i> goes with he / she / it or one thing.",
+"are":"<i>are</i> goes with you / we / they or plurals.",
+"was":"<i>was</i> goes with I / he / she / it or one thing.",
+"were":"<i>were</i> goes with you / we / they or plurals (and 'if I were').",
+"has":"<i>has</i> goes with he / she / it or one thing.",
+"have":"<i>have</i> goes with I / you / we / they or plurals.",
+"does":"<i>does</i> goes with he / she / it.",
+"do":"<i>do</i> goes with I / you / we / they.",
+"doesn't":"<i>doesn't</i> goes with he / she / it.",
+"don't":"<i>don't</i> goes with I / you / we / they.",
+"isn't":"<i>isn't</i> goes with he / she / it or one thing.",
+"aren't":"<i>aren't</i> goes with you / we / they or plurals.",
+"wasn't":"<i>wasn't</i> goes with I / he / she / it.",
+"weren't":"<i>weren't</i> goes with you / we / they.",
+"hasn't":"<i>hasn't</i> goes with he / she / it.",
+"haven't":"<i>haven't</i> goes with I / you / we / they.",
+"gone":"<i>has/have gone</i> = went and is still there now.",
+"been":"<i>has/have been</i> = went and came back (a visit or experience).",
+"said":"<i>say</i> has no person after it (said that…), or 'said to me'.",
+"told":"<i>tell</i> needs a person after it (told me that…).",
+"say":"<i>say</i> has no person after it.",
+"tell":"<i>tell</i> needs a person after it (tell me).",
+"make":"<i>make</i> is for creating or producing something (make a cake, make a decision).",
+"rise":"<i>rise</i> has no object (prices rise).",
+"raise":"<i>raise</i> needs an object (raise awareness).",
+"arise":"<i>arise</i> = appear (problems arise).",
+"lie":"<i>lie</i> has no object (lie on the bed).",
+"lay":"<i>lay</i> needs an object (lay the table).",
+};
+const WHY_AUX=/^(do|does|did|don't|doesn't|didn't|can|can't|cannot|could|couldn't|will|won't|would|wouldn't|should|shouldn't|must|mustn't|might|may|shall|'ll|'d)$/i;
+const WHY_BE=/^(am|is|are|was|were|be|been|being|'m|'re|isn't|aren't|wasn't|weren't)$/i;
+const WHY_HAVE=/^(have|has|had|'ve|haven't|hasn't|hadn't)$/i;
+const WHY_AGREE=[["is","are","am"],["was","were"],["has","have"],["does","do"],["doesn't","don't"],["isn't","aren't"],["wasn't","weren't"],["hasn't","haven't"],["a","an"],["much","many"],["few","little"],["a few","a little"],["too much","too many"]];
+const WHY_X={
+ c3:{n:"Would have + past participle",u:"an imagined past result (third conditional): it didn't really happen."},
+ c2:{n:"Would + verb",u:"an imagined present or future situation (second conditional)."},
+ pass:{n:"Passive",u:"something is done TO the subject (be + past participle)."},
+ ps:null,pas:null};
+const WHY_T=[
+ [/\b(would|'d|could|might)( not)? have (been )?\w+/i,"c3"],[/\b(would|wouldn't)( not)? (?!have\b)\w+/i,"c2"],
+ [/\bwill have been \w+ing\b/i,"fpc"],[/\bwill have \w+/i,"fp"],[/\bwill be \w+ing\b/i,"fc"],
+ [/\bhad been \w+ing\b/i,"papc"],[/\b(have|has|'ve|haven't|hasn't) been \w+ing\b/i,"ppc"],
+ [/\b(am|is|are|'m|'re|was|were) going to\b/i,"gt"],[/\bused to\b/i,"ut"],
+ [/\b(am|is|are|was|were|be|been|being|isn't|aren't|wasn't|weren't) (not )?\w+(ed|en|wn|ne|ught|ld|old|ung|ost|ade|id|ut|ent|ept|ound)\b/i,"pass"],
+ [/\b(had|hadn't) (not )?(already |just |never )?\w+/i,"pap"],
+ [/\b(have|has|'ve|haven't|hasn't) (not )?(never |ever |just |already )?\w+/i,"pp"],
+ [/\b(am|is|are|'m|'re|isn't|aren't) (not )?\w{2,}ing\b/i,"pc"],[/\b(was|were|wasn't|weren't) (not )?\w{2,}ing\b/i,"pac"],
+ [/\b(will|'ll|won't) (not )?\w+\b/i,"fs"],
+ [/\b(did|didn't)\b/i,"pas"],[/\b(do|does|don't|doesn't)\b/i,"ps"],
+];
+function whyNorm(s){return String(s||"").replace(/<[^>]+>/g,"").replace(/[.,!?;:"“”()…]/g,"").replace(/[’‘]/g,"'").replace(/\s+/g," ").trim().toLowerCase();}
+function whyLev(a,b){if(Math.abs(a.length-b.length)>3)return 9;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t;}}return d[b.length];}
+function whyTense(s){const x=" "+whyNorm(s)+" ";for(const [re,id] of WHY_T){if(!re.test(x))continue;if(WHY_X[id])return WHY_X[id];const t=typeof TB_ADULT!=="undefined"&&TB_ADULT.find(z=>z.id===id);if(t)return t;}
+  const w=x.trim();if(/^[a-z]+$/.test(w)){const id=/ed$/.test(w)?"pas":/ing$/.test(w)?"":"ps";const t=id&&typeof TB_ADULT!=="undefined"&&TB_ADULT.find(z=>z.id===id);if(t)return t;}return null;}
+const whySame=(a,b)=>a.length>1&&b.length>1&&(a.slice(0,2)===b.slice(0,2)&&whyLev(a,b)<=4||b.startsWith(a.replace(/ie$/,'y'))||a.startsWith(b.replace(/ie$/,'y')));
+const WHY_VB=/^(make|rise|raise|arise|lie|lay|say|tell|said|told|have|has|do|does|am|is|are|was|were|will|can|could|must|should|might|may|would)$/;
+const WHY_PRON=/^(i|you|he|she|it|we|they|there|this|that)$/;
+function whyText(q){
+  if(!q||q.ok!==false||q.your==null||q.your==="")return "";
+  const W=whyNorm(q.your),R=whyNorm(q.o&&q.o[0]);if(!W||!R||W===R)return "";
+  const we=x=>String(x).replace(/<[^>]+>/g,"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),nz=x=>x==="–"||x==="-"?"no article":x,sw=nz(we(q.your)),sr=nz(we((q.o||[])[0]));
+  const lead=`Why not “${sw}”? `,G=k=>WHY_G[k],gR=k=>G(k);
+  const wa=W.split(" "),ra=R.split(" ");
+  // 1. a known word or phrase (linkers, prepositions, articles …)
+  if(G(W)&&!WHY_VB.test(W)&&!WHY_BE.test(W)&&!WHY_HAVE.test(W)&&!WHY_AUX.test(W)||G(W)&&G(R)){let t=lead+G(W);if(G(R))t+=` Here we need “${sr}”. `+gR(R);return t;}
+  // 2. broken verb forms
+  for(let i=0;i<wa.length-1;i++){const a=wa[i];let j=i+1;if(WHY_PRON.test(wa[j]||"")&&j<wa.length-1)j++;if(wa[j]==="not")j++;const v=wa[j];if(!v)continue;const ex=`“${a} ${v}”`;
+    if(WHY_AUX.test(a)&&/(ing|ed|[^s]s)$/.test(v)&&!/^(has|is|was|does|this|its|us|always|less|unless|across|yes)$/.test(v))return lead+`After “${a}” we use the base verb (no -s, -ed or -ing), so ${ex} is not correct.`;
+    if(WHY_BE.test(a)&&a!=="being"&&!/(ing|ed|en|wn|ne|t)$/.test(v)&&!R.includes(a+" "+v)&&ra.some(r=>whySame(r,v)))return lead+`After “${a}” a verb needs -ing or a past participle, so ${ex} is not correct.`;
+    if(WHY_HAVE.test(a)&&ra.includes(a)&&ra[ra.indexOf(a)+1]&&ra[ra.indexOf(a)+1]!==v&&whySame(ra[ra.indexOf(a)+1],v))return lead+`After “${a}” we need the past participle: “${a} ${ra[ra.indexOf(a)+1]}”, not ${ex}.`;}
+  if(/\buse to\b/.test(W)&&!/\b(did|didn't|not)\b/.test(W)&&/\bused to\b/.test(R))return lead+`In positive sentences we write “used to” (with -d). “use to” only comes after did / didn't.`;
+  if(/^(am|is|are|was|were)$/.test(wa[0])&&/^(do|does|did)$/.test(ra[0]))return lead+`Questions with a normal verb use do / does / did, not “${wa[0]}”.`;
+  // 3. one word is different
+  if(wa.length===ra.length){const dif=wa.map((w,i)=>w!==ra[i]?i:-1).filter(i=>i>=0);
+    if(dif.length===1){const w=wa[dif[0]],r=ra[dif[0]];
+      if(WHY_AGREE.some(g=>g.includes(w)&&g.includes(r)))return lead+G(w)+(G(r)?` Here we need “${r}”. `+gR(r):"");
+      if(r===w+"s"||r===w+"es"||r===w.replace(/y$/,"ies"))return lead+`With he / she / it (or one thing) the present simple verb adds -s: “${r}”.`;
+      if(w===r+"s"||w===r+"es"||w===r.replace(/y$/,"ies"))return lead+`There's no -s here: the subject is I / you / we / they or plural, or the verb comes after another verb. We need “${r}”.`;
+      if(/ing$/.test(r)&&!/ing$/.test(w)&&w[0]===r[0])return lead+`We need the -ing form here: “${r}”.`;
+      if(/ing$/.test(w)&&!/ing$/.test(r)&&w[0]===r[0]&&wa.length>1)return lead+`We don't need the -ing form here: it's “${r}”.`;
+      if(/ed$/.test(w)&&!/ed$/.test(r)&&w[0]===r[0])return lead+`This verb is irregular: we say “${r}”, not “${w}”.`;
+      if(/ing$/.test(w)&&!/ing$/.test(r)&&whySame(w,r)&&wa.length===1)return lead+`The -ing form on its own doesn't work here. We need “${r}”.`;
+      if(G(w)&&!WHY_BE.test(w)&&!WHY_HAVE.test(w))return lead+G(w)+(G(r)?` Here we need “${r}”. `+gR(r):"");
+      if(whyLev(w,r)<=2&&whySame(w,r)&&![w,r].some(x=>WHY_VB.test(x)||WHY_BE.test(x)||WHY_HAVE.test(x)||WHY_AUX.test(x)))return lead+`Check the spelling: it's “${r}”, not “${w}”.`;
+    }}
+  // 4. a missing or extra word
+  if(Math.abs(wa.length-ra.length)===1){const lg=wa.length>ra.length,a=lg?wa:ra,b=lg?ra:wa;
+    for(let i=0;i<a.length;i++){if(a.slice(0,i).concat(a.slice(i+1)).join(" ")===b.join(" ")){const x=a[i],gx=G(x)&&!WHY_BE.test(x)&&!WHY_HAVE.test(x)?" "+G(x):"";
+      return lead+(lg?`“${x}” shouldn't be there.`:`It's missing “${x}”.`)+gx;}}}
+  // 5. a different tense or structure
+  const tw=whyTense(q.your),tr=whyTense(q.o[0]);
+  if(tw&&tw!==tr){let t=lead+`That's the ${tw.n.toLowerCase()}: ${String(tw.u||"").replace(/<[^>]+>/g,"").replace(/^./,c=>c.toLowerCase())}`;if(tr)t+=` Here we need the ${tr.n.toLowerCase()}.`;return t.replace(/the would/g,"“would").replace(/(“would[^:]*?): /,"$1” = ").replace(/the passive/g,"the passive");}
+  // 6. a known word only the wrong answer has
+  for(let i=0;i<wa.length-1;i++){const p=wa[i]+" "+wa[i+1];if(G(p)&&!R.includes(p))return lead+G(p);}
+  for(const w of wa.filter(w=>!ra.includes(w)))if(G(w)&&!WHY_VB.test(w)&&!WHY_BE.test(w)&&!WHY_HAVE.test(w)&&!WHY_AUX.test(w)&&w.length>1)return lead+G(w);
+  if(q.p||q.say||q.listen)return "";return lead+`It doesn't fit here. The right answer is “${sr}”.`;
+}
+function whyHtml(q){const t=whyText(q);return t?`<div class="why">${t.replace(/^(Why not “.*?”\?)/,"<b>$1</b>")}</div>`:"";}
+function whySet(q,ok,your){if(q&&q.o)q._why=ok?"":whyHtml({ok:false,your,o:q.o,p:q.p,say:q.say,listen:q.listen});}
 const qIt=(q,o,e,c,d,p,x)=>Object.assign({q:String(q),o:o.map(String),e:e?String(e):"",c:c||"",d:d==null?1:d,p:p||""},x||{});
 const qStrip=h=>String(h||"").replace(/<[^>]+>/g,"");
 function qTiers(tiers,extra){const out=[];(tiers||[]).forEach((t,d)=>t.forEach(x=>out.push(qIt(x[1],x[2],x[3],x[0],d))));return out;}
@@ -9349,7 +9582,7 @@ function qQuizModal(x,title,cb){
     sayQ(x.q,ord.map(i=>x.o[i]),x.say);
     const pick=k=>{if(bs[0].disabled)return;const ok=ord[k]===0;qLog(x,ok,x.o[ord[k]]);bs.forEach((b,j)=>{b.disabled=true;if(ord[j]===0)b.classList.add("right");});if(!ok)bs[k].classList.add("wrong");
       ok?sfx.correct():sfx.wrong();
-      $("qz-fb").innerHTML=`<div class="xo-fb ${ok?"good":"bad"}" style="margin-top:12px"><div class="v">${ok?"✔ Correct!":"✘ The answer is: "+esc(x.o[0])}</div>${x.e?`<div class="e">${esc(qStrip(x.e))}</div>`:""}</div><div class="row" style="margin-top:12px"><button class="btn gold big" id="qz-go">Continue ▶</button></div>`;
+      $("qz-fb").innerHTML=`<div class="xo-fb ${ok?"good":"bad"}" style="margin-top:12px"><div class="v">${ok?"✔ Correct!":"✘ The answer is: "+esc(x.o[0])}</div>${!ok&&x._why?x._why:""}${x.e?`<div class="e">${esc(qStrip(x.e))}</div>`:""}</div><div class="row" style="margin-top:12px"><button class="btn gold big" id="qz-go">Continue ▶</button></div>`;
       $("qz-go").onclick=()=>{hideModal();cb(ok);};QZ_KEY=e=>{if(e.key==="Enter"){$("qz-go").click();}};};
     bs.forEach((b,k)=>b.onclick=()=>pick(k));
     QZ_KEY=e=>{const k="ABCD".indexOf(e.key.toUpperCase());if(k>=0&&k<bs.length)pick(k);};
@@ -9746,7 +9979,7 @@ function mReveal(){
     fb.innerHTML=`<div class="feedback good"><div><div class="verdict">✔ Correct! ${last?"":"You have "+fmtM(LADDER[M.qi])+"."}</div><div class="expl">${esc(q[3])}</div></div><button class="btn gold" id="next">${last?"See result":"Next question →"}</button></div>`;
     $("next").onclick=()=>{if(last)mEnd(LADDER[14],"million");else{M.qi++;mShowQ();}};
   }else{sfx.wrong();const keep=M.qi>=10?LADDER[9]:M.qi>=5?LADDER[4]:0;
-    fb.innerHTML=`<div class="feedback bad"><div><div class="verdict">✘ Wrong! The answer was ${"ABCD"[cp]}: ${esc(q[2][0])}</div><div class="expl">${esc(q[3])}</div></div><button class="btn gold" id="next">Continue</button></div>`;
+    fb.innerHTML=`<div class="feedback bad"><div><div class="verdict">✘ Wrong! The answer was ${"ABCD"[cp]}: ${esc(q[2][0])}</div>${M.sel!=null?whyHtml({ok:false,your:q[2][M.order[M.sel]],o:q[2],p:q[4]}):""}<div class="expl">${esc(q[3])}</div></div><button class="btn gold" id="next">Continue</button></div>`;
     $("next").onclick=()=>mEnd(keep,"wrong");}
 }
 function mWalk(){const amt=LADDER[M.qi-1];
@@ -10920,7 +11153,7 @@ function xFb(){
   const q=XO.q,p=xP(),who=p.cpu?"The computer":XO.solo?"You":p.name,ans=q.o[0];
   let v=q.ok?`✔ Correct! ${who} ${who==="You"?"take":"takes"} square ${q.cell+1}.`:`✘ Wrong! The answer is: ${ans}`;
   if(XO.win) v+=XO.win.m==="draw"?(XO.win.blocked?" Nobody can get "+XO.K+" in a row now – it's a draw!":" It's a draw!"):` ${XO.K} IN A ROW! 🎉`;
-  return `<div class="xo-fb ${q.ok?'good':'bad'}"><div class="v">${esc(v)}</div>${q.e?`<div class="e">${esc(q.e)}</div>`:""}</div>
+  return `<div class="xo-fb ${q.ok?'good':'bad'}"><div class="v">${esc(v)}</div>${q.ok===false&&q._why?q._why:""}${q.e?`<div class="e">${esc(q.e)}</div>`:""}</div>
     <div class="row" style="margin-top:14px"><button class="btn gold big" id="x-next">${XO.win?"See result ▶":"Continue ▶"}</button></div>`;
 }
 function xDraw(cell){
@@ -10933,7 +11166,7 @@ function xPick(i){
 }
 function xAnswer(k){
   const q=XO&&XO.q; if(!q||q.ok!==undefined||XO.phase!=="q") return;
-  q.sel=k; q.ok=q.order[k]===0; if(!xP().cpu)qLog(q,q.ok,q.o[q.order[k]]);
+  q.sel=k; q.ok=q.order[k]===0; whySet(q,q.ok,q.o[q.order[k]]); if(!xP().cpu)qLog(q,q.ok,q.o[q.order[k]]);
   if(q.ok){XO.board[q.cell]=xP().mark;XO.newCell=q.cell;sfx.correct();}else sfx.wrong();
   XO.win=xWinner(XO.board);
   if(XO.win&&XO.win.m!=="draw") setTimeout(()=>sfx.win(),500);
@@ -11088,7 +11321,7 @@ function c4Fb(){
   const q=C4.q,p=c4P(),who=p.cpu?"The computer":C4.solo?"You":p.name;
   let v=q.ok?`✔ Correct! ${who} ${who==="You"?"drop":"drops"} a disc in column ${q.col+1}.`:`✘ Wrong! The answer is: ${q.o[0]}`;
   if(C4.win) v+=C4.win.m==="draw"?" The board is full – it's a draw!":" FOUR IN A ROW! 🎉";
-  return `<div class="xo-fb ${q.ok?'good':'bad'}"><div class="v">${esc(v)}</div>${q.e?`<div class="e">${esc(q.e)}</div>`:""}</div>
+  return `<div class="xo-fb ${q.ok?'good':'bad'}"><div class="v">${esc(v)}</div>${q.ok===false&&q._why?q._why:""}${q.e?`<div class="e">${esc(q.e)}</div>`:""}</div>
     <div class="row" style="margin-top:14px"><button class="btn gold big" id="c4-next">${C4.win?"See result ▶":"Continue ▶"}</button></div>`;
 }
 function c4Draw(col){
@@ -11101,7 +11334,7 @@ function c4Pick(c){
 }
 function c4Answer(k){
   const q=C4&&C4.q; if(!q||q.ok!==undefined||C4.phase!=="q") return;
-  q.sel=k; q.ok=q.order[k]===0; if(!c4P().cpu)qLog(q,q.ok,q.o[q.order[k]]);
+  q.sel=k; q.ok=q.order[k]===0; whySet(q,q.ok,q.o[q.order[k]]); if(!c4P().cpu)qLog(q,q.ok,q.o[q.order[k]]);
   if(q.ok){const r=c4Low(C4.b,q.col);C4.b[r][q.col]=c4P().c;C4.nw=[r,q.col];sfx.correct();}else{C4.nw=null;sfx.wrong();}
   C4.win=c4Win(C4.b);
   if(C4.win&&C4.win.m!=="draw") setTimeout(()=>sfx.win(),500);
@@ -11334,7 +11567,7 @@ function chFb(){
   if(q.ok&&q.cap)v+=` ${CH_N[q.cap.toLowerCase()]} captured!`;
   if(CH.win)v+=" "+CH.win.why;
   else if(q.ok&&chCheck(CH.st,chOpp(p.s)))v+=" Check!";
-  return `<div class="xo-fb ${q.ok?'good':'bad'}"><div class="v">${esc(v)}</div>${q.e?`<div class="e">${esc(q.e)}</div>`:""}</div>
+  return `<div class="xo-fb ${q.ok?'good':'bad'}"><div class="v">${esc(v)}</div>${q.ok===false&&q._why?q._why:""}${q.e?`<div class="e">${esc(q.e)}</div>`:""}</div>
     <div class="row" style="margin-top:14px"><button class="btn gold big" id="ch-next">${CH.win?"See result ▶":"Continue ▶"}</button></div>`;
 }
 function chClick(i){
@@ -11351,7 +11584,7 @@ function chChoose(m){
 function chChange(){if(!CH||!CH.q||CH.q.ok!==undefined||chP().cpu)return;CH.sel=CH.q.m.f;CH.q=null;CH.phase="pick";chRender();}
 function chAnswer(k){
   const q=CH&&CH.q; if(!q||q.ok!==undefined||CH.phase!=="q") return;
-  q.sel=k; q.ok=q.order[k]===0; if(!chP().cpu)qLog(q,q.ok,q.o[q.order[k]]);
+  q.sel=k; q.ok=q.order[k]===0; whySet(q,q.ok,q.o[q.order[k]]); if(!chP().cpu)qLog(q,q.ok,q.o[q.order[k]]);
   const s=chP().s;
   if(q.ok){const n=chMake(CH.st,q.m);q.cap=n.cap;if(n.cap)CH.capt[s].push(n.cap);CH.st={b:n.b,cs:n.cs,ep:n.ep};CH.last=q.m;CH.nw=q.m.t;sfx.correct();
     if(chKing(n.b,chOpp(s))<0)CH.win={w:s,why:"The king is captured!"};
@@ -11590,8 +11823,8 @@ function ngQHtml(q,o){
   <div class="xo-opts">${q.order.map((oi,k)=>`<button class="xo-opt ${q.sel===k&&q.ok===undefined?'sel':''} ${q.ok!==undefined&&oi===0?'right':''} ${q.ok===false&&q.sel===k?'wrong':''}" data-k="${k}" ${(o.cpu||q.ok!==undefined)?"disabled":""}><b>${"ABCD"[k]}</b>${esc(q.o[oi])}</button>`).join("")}</div>
   <div>${o.fb||""}</div>`;
 }
-function ngFb(q,v,nextId,nextLabel){return `<div class="xo-fb ${q.ok?'good':'bad'}"><div class="v">${esc(v)}</div>${q.e?`<div class="e">${esc(q.e)}</div>`:""}</div><div class="row" style="margin-top:14px"><button class="btn gold big" id="${nextId}">${nextLabel}</button></div>`;}
-function ngMark(q,k,log){q.sel=k;q.ok=q.order[k]===0;if(log)qLog(q,q.ok,q.o[q.order[k]]);return q.ok;}
+function ngFb(q,v,nextId,nextLabel){return `<div class="xo-fb ${q.ok?'good':'bad'}"><div class="v">${esc(v)}</div>${q.ok===false&&q._why?q._why:""}${q.e?`<div class="e">${esc(q.e)}</div>`:""}</div><div class="row" style="margin-top:14px"><button class="btn gold big" id="${nextId}">${nextLabel}</button></div>`;}
+function ngMark(q,k,log){q.sel=k;q.ok=q.order[k]===0;whySet(q,q.ok,q.o[q.order[k]]);if(log)qLog(q,q.ok,q.o[q.order[k]]);return q.ok;}
 function ngCpu(get,tok,q,diff,done){
   const later=(ms,f)=>setTimeout(()=>{const g=get();if(g&&g.tok===tok)f();},ms);
   const right=Math.random()<XO_ACC[diff||"medium"],k=right?q.order.indexOf(0):shuffle(q.order.map((_,i)=>i).filter(i=>q.order[i]!==0))[0];
@@ -14013,7 +14246,7 @@ function oAnswer(i){
   if(ok){OW.right++;OW.streak++;OW.best=Math.max(OW.best,OW.streak);OW.score+=10*oMult();oOwl("🦉✨",OW_CHEER[rnd(OW_CHEER.length)]);sfx.correct();}
   else{bs[i].classList.add("wrong");OW.streak=0;OW.wrong.push({x,choice:x.o[OW.order[i]]});if(OW.mode==="classic")OW.lives--;if(OW.mode==="sprint")OW.time=Math.max(0,OW.time-3);oOwl("🦉💤",OW_OOPS[rnd(OW_OOPS.length)]);sfx.wrong();}
   const g=document.querySelector(".o-gap");if(g)g.textContent=x.o[0];
-  $("o-fb").className="o-fb "+(ok?"ok":"no");$("o-fb").innerHTML=`<b>${ok?"Correct! +"+(10*(ok?Math.min(4,1+Math.floor((OW.streak-1)/3)):0)):"Answer: "+esc(x.o[0])}</b>${x.e?`<p>${esc(qStrip(x.e))}</p>`:""}`;
+  $("o-fb").className="o-fb "+(ok?"ok":"no");$("o-fb").innerHTML=`<b>${ok?"Correct! +"+(10*(ok?Math.min(4,1+Math.floor((OW.streak-1)/3)):0)):"Answer: "+esc(x.o[0])}</b>${!ok&&x._why?x._why:""}${x.e?`<p>${esc(qStrip(x.e))}</p>`:""}`;
   oHud();
   const over=(OW.mode==="classic"&&OW.lives<=0)||(OW.mode==="practice"&&OW.done>=OW.limit);
   if(OW.mode==="sprint"){if(OW.time<=0){clearInterval(owTimer);setTimeout(oEnd,700);return;}setTimeout(()=>{if(OW&&CUR==="o-game"&&OW.locked)oAsk();},ok?650:1700);return;}
@@ -14066,7 +14299,7 @@ function pResult(ok,your){const x=PR.qs[PR.i];PR.done=true; qLog(x,ok,your);
   if(ok){PR.ok++;PR.streak++;PR.best=Math.max(PR.best,PR.streak);sfx.correct();}else{PR.streak=0;PR.missed.push({q:x.q,your,ans:x.o[0]});sfx.wrong();}
   $("p-card").classList.add(ok?"ok":"bad");
   const also=x.a&&x.a.length>1?` <span class="muted">(also: ${x.a.slice(1).map(esc).join(", ")})</span>`:"";
-  $("p-fb").innerHTML=`<div class="xo-fb ${ok?"good":"bad"}" style="margin-top:14px"><div class="v">${ok?["Correct!","Spot on!","Nice one!","Well done!"][rnd(4)]:"Answer: "+esc(x.o[0])}${ok?"":also}</div>${x.e?`<div class="e">${esc(qStrip(x.e))}</div>`:""}</div>
+  $("p-fb").innerHTML=`<div class="xo-fb ${ok?"good":"bad"}" style="margin-top:14px"><div class="v">${ok?["Correct!","Spot on!","Nice one!","Well done!"][rnd(4)]:"Answer: "+esc(x.o[0])}${ok?"":also}</div>${!ok&&x._why?x._why:""}${x.e?`<div class="e">${esc(qStrip(x.e))}</div>`:""}</div>
     <div class="row" style="margin-top:12px"><button class="btn gold big" id="p-next">${PR.i+1>=PR.qs.length?"See results":"Next ▶"}</button></div>`;
   $("p-next").onclick=pNext;$("p-next").focus();
 }
@@ -14155,7 +14388,7 @@ repNew();
 const qId=x=>(x.q+"|"+x.o[0]).toLowerCase();
 /* every graded answer comes through here */
 function qLog(x,ok,your){
-  if(!x||!x.o)return;REP.total++;
+  if(!x||!x.o)return;whySet(x,ok,your);REP.total++;
   if(x.c){const k=x.c;(REP.cats[k]=REP.cats[k]||[0,0])[1]++;if(ok)REP.cats[k][0]++;}
   if(ok){REP.right++;if(qSpec().aud==="review")REP.fixed.push(qId(x));}
   else REP.wrong.push({q:x.say?`🎧 “${x.say}”`:x.q,ans:x.o[0],your:your==null?"":String(your),item:Object.assign({q:x.q,o:x.o.slice(0,4),e:x.e||"",c:x.c||"",p:x.p||""},x.say?{say:x.say,listen:1}:{})});
@@ -15351,7 +15584,7 @@ function lRender(){
       h=`<h2 class="l-h">✏️ Quick quiz</h2><p class="l-sub">Question ${LS.qi+1} of ${LS.quiz.length} · ${LS.score} correct</p>
         <div class="l-ccq" data-say="${esc(x.q)}">${x.p?x.p+" ":""}${esc(x.q).replace(/_{3,}/,'<span class="o-gap">'+(a!==undefined?esc(x.o[0]):"?")+'</span>')}</div>
         <div class="l-opts four">${ord.map((oi,k)=>`<button class="l-opt ${a!==undefined?(oi===0?"right":a===k?"wrong":""):""}" data-k="${k}" ${a!==undefined?"disabled":""}><b>${"ABCD"[k]}</b> ${esc(x.o[oi])}</button>`).join("")}</div>
-        ${a!==undefined?`<div class="l-fb ${ord[a]===0?"ok":"no"}">${ord[a]===0?"✔ Correct!":"✘ The answer is: "+esc(x.o[0])}</div>`:""}`;
+        ${a!==undefined?`<div class="l-fb ${ord[a]===0?"ok":"no"}">${ord[a]===0?"✔ Correct!":"✘ The answer is: "+esc(x.o[0])+whyHtml({ok:false,your:x.o[ord[a]],o:x.o,p:x.p,say:x.say})}</div>`:""}`;
       if(a===undefined)sayQ(x.q,ord.map(i=>x.o[i]),x.say);}
   }else{
     const n=LS.quiz.length;
