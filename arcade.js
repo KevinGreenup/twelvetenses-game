@@ -41,6 +41,7 @@ const now=()=>performance.now();
 const mult=()=>Math.min(4,1+Math.floor(AR.streak/3));
 const later=(ms,f)=>{const t=AR&&AR.tok;setTimeout(()=>{if(AR&&AR.tok===t&&!AR.over)f();},ms);};
 function arStart(g){
+  NG_QUIT.forEach(f=>{try{f();}catch(e){}});
   cancelAnimationFrame(arRaf);
   AR={g,tok:Date.now(),P:qMC(),sp:SPD[S.arSpeed||"normal"]??1,lives:+S.arLives||3,max:+S.arLives||3,score:0,streak:0,best:0,right:0,done:0,wrong:[],
     q:null,lock:false,hold:0,paused:false,over:false,keys:{},last:now(),t:0,parts:[]};

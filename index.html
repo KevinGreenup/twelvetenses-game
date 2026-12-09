@@ -1525,7 +1525,7 @@ body{background:
 .ar-pad.pad-at [data-d=gas],.ar-pad.pad-at [data-d=brake]{display:block}
 @media (pointer:coarse){.ar-pad.pad-at{display:grid}}
 @media (max-width:520px){.tr-opts{grid-template-columns:minmax(0,1fr)}.tr-opt{font-size:15px;min-height:44px}.tr-card{padding:14px}}
-.tile.t-ar5{--ac:#e63946}
+.tile.t-ar5{--ac:#e63946}.tile.t-ar6{--ac:#ffb347}
 
 @media (max-width:600px){.ar-legend{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.ar-op{font-size:14px;padding-right:8px}.ar-q{padding:12px 14px}.ar-qt{font-size:18px}.ar-hud{font-size:16px}}
 @keyframes arShake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
@@ -1719,6 +1719,7 @@ body{background:
     <button class="tile t-ar3" data-g="an"><span class="tag">Any questions · keys or swipe</span><div class="ic">🐍</div><h3>Snake</h3><p>Steer the snake to the right answer and grow longer. Don't hit your tail!</p></button>
     <button class="tile t-ar4" data-g="aw"><span class="tag">Any questions · click or tap</span><div class="ic">🔨</div><h3>Whack-a-Mole</h3><p>Moles pop up holding answers. Whack the right one, fast!</p></button>
     <button class="tile t-ar5" data-g="at"><span class="tag">5 levels · keys or touch buttons</span><div class="ic">🏍️</div><h3>Trial Bike</h3><p>Balance your motorbike over hills, ramps and jumps. Answer a question to open each gate!</p></button>
+    <button class="tile t-ar6" data-g="ab"><span class="tag">6 levels · drag or keys</span><div class="ic">🍔</div><h3>Burger Blast</h3><p>Answer to earn a burger, then throw it to topple the towers and knock out the kitchen rats!</p></button>
   </div></div>
 
   <div class="hsec hidden" data-door="games"><h2>⚡ Quick practice <small>one student</small></h2><div class="tiles4">
@@ -16725,8 +16726,9 @@ if(CUR==="home")hubRender();
 document.documentElement.classList.add("tt-ready");
 (function(){const l=document.getElementById("tt-load");if(l)l.remove();})();
 </script>
-<script src="arcade.js?v=2"></script>
-<script src="trials.js?v=1"></script>
+<script src="arcade.js?v=3"></script>
+<script src="trials.js?v=2"></script>
+<script src="burger.js?v=1"></script>
 
 </body>
 </html>

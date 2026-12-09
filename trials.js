@@ -133,6 +133,7 @@ function answer(k){
 
 /* ---------- start, level select, finish ---------- */
 function trStart(){
+  NG_QUIT.forEach(f=>{try{f();}catch(e){}});
   cancelAnimationFrame(raf);
   TR={tok:Date.now(),P:qMC(),lv:null,state:"menu",keys:{},parts:[]};
   $("ar-chip").textContent=TR.P.label;$("ar-gchip").textContent="🏍️ Trial Bike";

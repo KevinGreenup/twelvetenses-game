@@ -9,6 +9,7 @@ Hosted on Cloudflare Pages; every push to `main` goes live.
 - `verbs.html` – Irregular Verbs (A1 to C2, all three forms)
 - `arcade.js` – Arcade games (Space Shooter, Maze Chase, Snake, Whack-a-Mole) using the normal question picker; loaded at the end of index.html
 - `trials.js` – Trial Bike: 5-level motorbike game with question gates (uses the Arcade screen)
+- `burger.js` – Burger Blast: physics throwing game (chef, burgers, kitchen rats) with a question before each throw; uses `lib/planck.min.js` (planck.js, MIT, see `lib/planck-LICENSE.txt`)
 - `spider.html` – Spider Board: branching conversation map for live speaking lessons (Teachers door, teacher mode only)
 - `privacy.html` – privacy page
 - `fonts/` – self-hosted fonts (SIL Open Font License)
