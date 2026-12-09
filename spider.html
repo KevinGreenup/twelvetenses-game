@@ -58,6 +58,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .q{font-size:clamp(24px,2.6vw,32px);line-height:1.2;margin:4px 0 14px}
 .fu{font-family:Fredoka,sans-serif;font-size:20px;color:var(--cor);margin:-6px 0 14px}
 .lab{font-size:14px;font-weight:800;color:var(--mute);margin:14px 0 6px}
+.more{margin:-4px 0 4px;background:var(--board);border:2px dashed var(--line)}
+.more small{font-weight:600;color:var(--mute);margin-left:6px;font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{min-height:36px;padding:4px 12px;font-size:15px;font-weight:600;border-radius:99px}
 .chips button.on{background:var(--cor);color:#fff}
@@ -106,7 +108,7 @@ input{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border-radius:1
 </style>
 <div class="board">
   <div class="fig"><svg id="web" role="img" aria-label="Conversation web for the current topic"></svg></div>
-  <div class="legend"><span><i style="background:var(--cor)"></i>Now</span><span><i style="background:var(--sun)"></i>Talked about</span><span><i style="border:2px dashed var(--mute)"></i>Not yet</span><span><i style="border:2px dashed var(--cor)"></i>Your own branch</span><span>Keys: 1–9 choose · ← back · N notes</span></div>
+  <div class="legend"><span><i style="background:var(--cor)"></i>Now</span><span><i style="background:var(--sun)"></i>Talked about</span><span><i style="border:2px dashed var(--mute)"></i>Not yet</span><span><i style="border:2px dashed var(--cor)"></i>Your own branch</span><span>Keys: 1–9 choose · A another question · ← back · N notes</span></div>
 </div>
 </main>
 
@@ -252,6 +254,118 @@ const D=[
   ['A funny answer','Funniest day','Tell me about the funniest thing that has ever happened to you.'],
   ['A serious answer','Fair rules','Which school or home rule would you change, and what would you replace it with?']]]]]]
 ];
+const X={
+"football":["Who's the best footballer in the world right now? Why do you think so?","Would you rather watch a match at the stadium or at home with friends? Why?"],
+"football.0":["Tell me about your team's best ever win. Were you watching?","If you could sign any player for your team, who would it be and why?"],
+"football.0.0":["What do you think a professional footballer's normal day is like?","Should famous footballers be role models for young people? Why?"],
+"football.0.1":["Who's the most important player in a team: the striker, the goalkeeper or the captain? Why?","What makes a good captain?"],
+"football.1":["Which footballer do you try to copy when you play? What do you copy?","What's harder: scoring goals or stopping them? Why?"],
+"football.1.0":["How do you feel just before an important match? What do you do to get ready?","Tell me about a time your team lost. How did everyone feel afterwards?"],
+"football.1.1":["Who helps you most to improve: a coach, friends or YouTube videos?","Describe the perfect training session."],
+"football.2":["Which World Cup moment do you remember best?","Why do you think football is the most popular sport in the world?"],
+"football.2.0":["Which country would you love to visit for a World Cup? Why?","What do fans do to support their country during a big tournament?"],
+"football.2.1":["Should women footballers be paid the same as men? Why or why not?","How would you spend your money if you were a famous footballer?"],
+"tech":["What's the oldest piece of technology in your home? Does anyone still use it?","Which invention would you like to see in the next ten years?"],
+"tech.0":["What do you use your phone for most: messages, games, videos or school?","Describe your phone's home screen. What does it say about you?"],
+"tech.0.0":["Which app do you think is a waste of time? Why?","If you could design a new app, what would it do?"],
+"tech.0.1":["What do you think people did in their free time before smartphones?","Do phones bring friends closer together or keep them apart?"],
+"tech.1":["Do you prefer playing games on a computer, a console or a phone? Why?","Have you ever fixed something that was broken? How?"],
+"tech.1.0":["Which famous tech inventor do you admire? Why?","Tell me about a gadget you'd love to have but don't."],
+"tech.1.1":["Is coding a bit like learning a language? Why or why not?","Which subjects should schools teach more of because of technology?"],
+"tech.2":["Do you think AI will make life better or worse? Why?","If you had your own AI helper, what would you ask it to do every day?"],
+"tech.2.0":["How can teachers tell if a student used AI to write their homework?","Is it cheating to use AI to check your grammar? Where's the difference?"],
+"tech.2.1":["Would you trust a robot doctor? Why or why not?","Which job would you never want a robot to do?"],
+"culture":["What makes your city different from other cities?","What's something visitors often find surprising about your city?"],
+"culture.0":["Which food do you love that visitors might find strange?","What do people in your family usually eat for breakfast?"],
+"culture.0.0":["Who's the best cook in your family? What do they make?","Can you cook anything? Explain how to make it, step by step."],
+"culture.0.1":["Which food would you never try? Why not?","If you opened a restaurant, what kind of food would it sell?"],
+"culture.1":["How do people in your city celebrate New Year?","Which festival from another country would you like to see? Why?"],
+"culture.1.0":["Do young people care about traditions as much as older people? Why?","What do you know about a festival your grandparents celebrated when they were young?"],
+"culture.1.1":["What's the best birthday you've ever had? What made it special?","Are birthday parties for teenagers too expensive these days?"],
+"culture.2":["Where do teenagers in your city like to meet their friends?","Describe your favourite view of your city. What can you see?"],
+"culture.2.0":["Which old building in your city would you like to know more about?","Should cities keep old shops and markets, even if fewer people use them?"],
+"culture.2.1":["Will people still use cars in your city in 20 years? What might replace them?","What one thing would you change about your city today?"],
+"news":["Do you think young people should follow the news? Why?","What kind of news do you find most interesting: science, sport, technology or something else?"],
+"news.0":["What's a scientific discovery you'd love scientists to make?","Explain a recent invention to me as if I'm ten years old."],
+"news.0.0":["Tell me about something kind that someone did, in the news or in real life.","Would you read a newspaper that only had good news? Why?"],
+"news.0.1":["Who should solve big problems: governments, scientists or ordinary people?","What's one small thing teenagers can do to help with a big problem?"],
+"news.1":["Which sports story this year surprised you most?","Should sports stars talk about things outside sport? Why?"],
+"news.1.0":["What makes a good sports commentator?","Describe the last goal or point you saw, as if you're on the radio."],
+"news.1.1":["Should football use more video technology, like VAR? Why?","Tell me about a time a referee or teacher made a decision you thought was unfair."],
+"news.2":["How often do you check the news? Where?","Do you trust news more from TV, newspapers or the internet? Why?"],
+"news.2.0":["Have you ever believed something online that wasn't true? What happened?","Why do you think people make fake news?"],
+"news.2.1":["What news story would you like to read about yourself in ten years' time?","If you were a journalist, what would you like to report on?"],
+"history":["Which period of history do you find most interesting? Why?","If you could change one thing in history, what would it be?"],
+"history.0":["Would you rather be a king or queen, a soldier or a farmer in the past? Why?","What job did people do in the past that doesn't exist now?"],
+"history.0.0":["Which historical person do you think is most overrated? Why?","If you could interview someone from history, what three questions would you ask?"],
+"history.0.1":["Was life better in the past in any way? How?","Which invention changed people's lives most: electricity, cars, the internet or something else?"],
+"history.1":["What will people in the future find funny about life today?","What objects from today should go in a museum in 100 years?"],
+"history.1.0":["What will schools be like in 100 years?","Do you think people will live on other planets one day? Would you go?"],
+"history.1.1":["What will people in the future be angry that we didn't do?","How could your generation be remembered in history books?"],
+"history.2":["Who's your favourite person from history? What did they do?","Do you prefer history lessons about your country or about the world? Why?"],
+"history.2.0":["Which historical event would make a great film? Who would be in it?","Why do you think this event happened? Could it have been stopped?"],
+"history.2.1":["Would you like to visit a museum or a historical place on a school trip? Which one?","Is history useful for jobs in the future? How?"],
+"games":["What's the first game you remember playing?","Do you prefer games that are relaxing or games that are a challenge? Why?"],
+"games.0":["What's the hardest level or boss you've ever beaten? How did you do it?","Which game character would you like to be for a day? Why?"],
+"games.0.0":["How do you communicate with your team when you play online?","Have you ever made a friend through a game? Tell me about it."],
+"games.0.1":["What makes a game's story really good?","If you designed your own game, what would it be about?"],
+"games.1":["How do you know when you've played games for too long?","Can video games be good for your brain? How?"],
+"games.1.0":["Which rule at home would you change if you could?","What rules will you have for your own children one day?"],
+"games.1.1":["What's something your parents trust you to do on your own?","How do you balance homework, games and free time?"],
+"games.2":["What game did you play a lot when you were younger?","Teach me the rules of a card or board game you know."],
+"games.2.0":["Is it more fun to play to win or to play just for fun?","What do you say to someone who loses a game? And who wins?"],
+"games.2.1":["Which sport would you like to try that you've never done?","Should computer gaming be an Olympic sport? Why or why not?"],
+"school":["What's the best thing about your school?","If you were the head teacher for a day, what would you change?"],
+"school.0":["Which subject do you find hardest? What makes it difficult?","Who's the best teacher you've ever had? What made them good?"],
+"school.0.0":["Which job uses the most maths? Which uses the most science?","What's something you learned at school that surprised you?"],
+"school.0.1":["Do you prefer writing stories or writing about facts? Why?","Tell me about a school project you worked on with other students."],
+"school.1":["How much homework do you get each day? Is it too much?","How do you feel the night before a big test?"],
+"school.1.0":["Do you study better alone or with friends? Why?","What's the worst way to study for a test?"],
+"school.1.1":["What do you do to relax after a long school day?","Should school start later in the morning? Why?"],
+"school.2":["What do you and your friends do at the weekend?","Do you have a friend from another school or another country? How did you meet?"],
+"school.2.0":["Have you ever had an argument with a friend? How did you fix it?","Is it better to have lots of friends or a few close ones? Why?"],
+"school.2.1":["How did you feel on your first day at secondary school?","What clubs or activities should a new student join?"],
+"science":["Which science do you like most: biology, chemistry or physics? Why?","Tell me about an experiment you did at school. What happened?"],
+"science.0":["Do you think there's life on other planets? Why?","What would you miss most about Earth if you lived on a spaceship?"],
+"science.0.0":["What would you need to grow food on Mars?","Would you go on a one-way trip to Mars? Why or why not?"],
+"science.0.1":["Should we spend money fixing problems on Earth before exploring space?","Should private companies or governments run space travel?"],
+"science.1":["If you could have any animal as a pet, what would it be?","Which animal is the most intelligent, do you think? Why?"],
+"science.1.0":["Should zoos exist? Why or why not?","How much plastic do you think your family uses every week? How could you use less?"],
+"science.1.1":["Which dinosaur would you most like to see in real life?","If scientists could make a new animal, what should it look like?"],
+"science.2":["What's the most useful invention in your home?","Which invention do you think was a bad idea?"],
+"science.2.0":["Could you do your homework without the internet? How?","What would you learn if you had no internet for a week?"],
+"science.2.1":["Would you like a robot pet? Why or why not?","Should robots have rights one day? Why?"],
+"hobbies":["What hobby would you like to try in the future?","How much free time do you have during the week?"],
+"hobbies.0":["How do you feel after doing sport or exercise?","Which sport or activity is the most dangerous, do you think? Would you try it?"],
+"hobbies.0.0":["What's the best thing your team or club has ever done together?","Do you prefer winning or just taking part? Why?"],
+"hobbies.0.1":["How long does it take to get really good at your hobby?","Who's someone famous who does your hobby very well?"],
+"hobbies.1":["Do you show your work to other people, or keep it private? Why?","Which famous artist, musician or maker do you admire?"],
+"hobbies.1.0":["Do you get more ideas when you're alone or with other people?","What do you do when you can't think of any ideas?"],
+"hobbies.1.1":["What's something you tried to make that went wrong? What did you learn?","Teach me how to do something simple from your hobby."],
+"hobbies.2":["What's your perfect lazy Sunday?","Do you prefer relaxing alone or with friends and family?"],
+"hobbies.2.0":["Which YouTuber or streamer do you watch most? What do they do?","Is watching videos a hobby, or just passing time?"],
+"hobbies.2.1":["What kind of music do you listen to when you're happy? And when you're sad?","Which book or film character are you most like?"],
+"future":["What did you want to be when you were younger? Why did that change?","Which jobs do you think will be most important in the future?"],
+"future.0":["What's the best and the worst thing about that job?","Do you know anyone who does that job? What do they say about it?"],
+"future.0.0":["Is it better to go to university or start working early? Why?","Which skills do you think school doesn't teach but should?"],
+"future.0.1":["If you were famous for one day, what would you do?","Which famous person would you swap lives with for a week?"],
+"future.1":["What's something you're better at now than a year ago?","What would your best friend say you're good at?"],
+"future.1.0":["Would you like to run your own business one day? What would it be?","Which is more important in a job: money or enjoying it?"],
+"future.1.1":["Would you prefer a job that's the same every day or different every day?","Would you like to work from home or in an office? Why?"],
+"future.2":["Which language would you like to learn next? Why?","What would you find hardest about living in another country?"],
+"future.2.0":["Which big city in the world would you like to visit first?","What do you love most about the city where you live now?"],
+"future.2.1":["Would you like to live in the countryside one day? Why?","Describe your dream home in 20 years. Where is it?"],
+"whatif":["What if you could talk to animals? Which animal would you talk to first?","What if you could be invisible for one day? What would you do?"],
+"whatif.0":["What if you could teleport anywhere right now? Where would you go?","What if cars could fly? How would cities be different?"],
+"whatif.0.0":["What if you could live anywhere in the world for a year? Where?","What if you had a free ticket to anywhere? Who would you take and why?"],
+"whatif.0.1":["What if everyone had a superpower? Would the world be better or worse?","What makes someone a real hero in everyday life?"],
+"whatif.1":["What if you could hear everyone's thoughts for a day? Would you want to?","What if you could read your teacher's mind during a test?"],
+"whatif.1.0":["What if you found a friend's diary? What would you do?","What if you could keep one secret forever? Would it be hard?"],
+"whatif.1.1":["What if all your messages became public? How would you feel?","What if your parents could see everything you do online?"],
+"whatif.2":["What if you could go back in time one day and change one thing?","What if there were no rules at school for a day? What would happen?"],
+"whatif.2.0":["What if you could relive one day of your life? Which day?","What's the funniest thing you've seen online recently?"],
+"whatif.2.1":["What if students could choose all their own subjects?","What if you were in charge of your city for a week? What would you change?"]
+};
 const PUSH=['Why?','Can you give an example?','How did you feel?','Tell me more.','What would you do differently?','Do your friends agree?'];
 const START=['I think…','In my opinion…','The main reason is…','For example…','On the other hand…','If I could…, I would…','It reminds me of…'];
 const $=s=>document.querySelector(s);
@@ -259,27 +373,27 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let cust=load('sb-custom',{}),notes=load('sb-notes',[]);
-let tk='games',root,byId={},cur,fu=null,showStart=false;const visited={};
+let tk='games',root,byId={},cur,fu=null,showStart=false,qi=0;const visited={};
 
 function mk(arr,id,d,p){const n={id,a:arr[0],l:arr[1],q:arr[2],d,p,c:[],custom:false,uid:null};
   n.c=(arr[3]||[]).map((x,i)=>mk(x,id+'.'+i,d+1,n));
   ((cust[tk]||{})[id]||[]).forEach(x=>{const ch=mk([x.a,x.l,x.q],id+'.u'+x.uid,d+1,n);ch.custom=true;ch.uid=x.uid;n.c.push(ch)});
   byId[id]=n;return n}
 function build(){byId={};root=mk(D.find(t=>t[0]===tk)[2],tk,0,null)}
-function go(id){cur=byId[id]||root;fu=null;(visited[tk]??=new Set).add(cur.id);render()}
+function go(id){cur=byId[id]||root;fu=null;qi=0;(visited[tk]??=new Set).add(cur.id);render()}
 function topic(k,keepId){tk=k;build();go(keepId&&byId[keepId]?keepId:root.id)}
 
 function renderTopics(){$('#topics').innerHTML=D.map(t=>`<button data-t="${t[0]}" class="${t[0]===tk?'on':''}">${esc(t[1])}</button>`).join('')+'<button class="rnd" data-t="?">Surprise me</button>'}
 
 function anc(n){const a=[];while(n){a.unshift(n);n=n.p}return a}
 function renderCard(){
-  const seen=visited[tk]||new Set,path=anc(cur);
+  const seen=visited[tk]||new Set,path=anc(cur),qs=[cur.q,...(X[cur.id]||[])],qn=qi%qs.length;
   const kids=cur.c.map((c,i)=>`<button data-go="${esc(c.id)}" class="${seen.has(c.id)?'seen':''}"><span class="k">${i+1}</span><span>If the answer is: <b>${esc(c.a)}</b><small>Next: ${esc(c.l)}</small></span></button>`).join('');
   const unvisited=Object.values(byId).find(n=>!seen.has(n.id)&&n.p);
   $('#card').innerHTML=`
   <div class="tools"><button data-act="back" ${cur.p?'':'disabled'}>← Back</button><button data-act="restart">Restart topic</button><button data-act="start" aria-pressed="${showStart}">Sentence starters</button><button class="note" data-act="notes">Notes (${notes.length})</button></div>
   <div class="crumbs">${path.map((n,i)=>`${i?'<span>›</span>':''}<button data-go="${esc(n.id)}">${esc(n.l)}</button>`).join('')}</div>
-  <h2 class="q">${esc(cur.q)}</h2>${fu?`<p class="fu">${esc(fu)}</p>`:''}
+  <h2 class="q">${esc(qs[qn])}</h2>${fu?`<p class="fu">${esc(fu)}</p>`:''}${qs.length>1?`<button class="more" data-act="more">\u{1F504} Another question <small>${qn+1} of ${qs.length}</small></button>`:''}
   <div class="lab">Push further</div><div class="chips">${PUSH.map(p=>`<button data-fu="${esc(p)}" class="${p===fu?'on':''}">${esc(p)}</button>`).join('')}</div>
   ${showStart?`<div class="starters">${START.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}
   <div class="lab">${kids?'Where next? Follow the answer':'End of this thread'}</div>
@@ -320,6 +434,7 @@ function act(a){
   if(a==='restart'){visited[tk]=new Set;go(root.id)}
   if(a==='start'){showStart=!showStart;renderCard()}
   if(a==='notes')openNotes(true);
+  if(a==='more'){qi++;fu=null;renderCard()}
   if(a==='next'){const i=D.findIndex(t=>t[0]===tk);topic(D[(i+1)%D.length][0])}
   if(a==='rm'){const p=cur.p.id,list=(cust[tk]||{})[p]||[];cust[tk][p]=list.filter(x=>x.uid!==cur.uid);save('sb-custom',cust);build();go(p)}
 }
@@ -343,6 +458,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&$('#notes').classList.contains('open'))return openNotes(false);
   if(/^[1-9]$/.test(e.key)&&cur.c[+e.key-1])go(cur.c[+e.key-1].id);
   else if(e.key==='ArrowLeft'||e.key==='Backspace'){if(cur.p){e.preventDefault();go(cur.p.id)}}
+  else if(e.key.toLowerCase()==='a')act('more');
   else if(e.key.toLowerCase()==='n')openNotes(!$('#notes').classList.contains('open'));
 });
 function openNotes(on){$('#notes').classList.toggle('open',on);if(on){renderNotes();$('#ns').focus()}}
