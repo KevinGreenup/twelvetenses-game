@@ -1023,6 +1023,8 @@ table.cb tr.hl td{background:rgba(245,197,66,.18)}
 .o-say{background:#fff;color:#1b5e20;border-radius:18px;padding:12px 18px;font-weight:800;font-size:18px;position:relative}
 .o-card,.p-card{background:rgba(255,255,255,.95);color:#13240f;border-radius:22px;padding:24px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .o-cat,.p-cat{font-size:13px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#2b9348;margin-bottom:8px}
+.clue-btn{font-family:inherit!important;font-weight:800!important;font-size:15px!important;letter-spacing:inherit!important;text-transform:none!important;color:inherit!important;background:rgba(255,200,40,.22)!important;border:2px dashed currentColor!important;border-radius:999px!important;padding:3px 12px!important;margin:0!important;min-height:0!important;box-shadow:none!important;cursor:pointer;line-height:1.4;width:auto!important}
+.clue-btn:hover{background:rgba(255,200,40,.4)!important}
 .o-q,.p-q{font-size:clamp(22px,2.6vw,32px);font-weight:700;line-height:1.4;margin-bottom:18px}
 .o-pic{font-size:64px;text-align:center}
 .o-gap{display:inline-block;min-width:80px;border-bottom:4px solid #2b9348;color:#2b9348;text-align:center;padding:0 6px}
@@ -7963,6 +7965,9 @@ const QORDER=["mix","G","V","C","P","I","W","S","R","E","K","test"];
 const DRILL_BY=Object.fromEntries(DRILLS.map(d=>[d.id,d]));
 DRILLS.forEach(d=>{QTYPE["d:"+d.id]=[d.ic,d.n,d.d];CAT["d:"+d.id]=d.n;});
 const qCatName=c=>CAT[c]||(QTYPE[c]?QTYPE[c][1]:"")||"Mixed";
+/* grammar topic name is a hidden clue: the student (or teacher) taps to reveal it */
+const qCatHTML=c=>{const n=qCatName(c),h=String(n).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));return String(c).startsWith("T:")?`<button type="button" class="clue-btn" data-clue="${h}" title="Show the grammar topic">💡 Clue</button>`:h;};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".clue-btn");if(!b)return;e.preventDefault();e.stopPropagation();const sp=document.createElement("span");sp.className="clue-on";sp.textContent=b.dataset.clue;b.replaceWith(sp);},true);
 const QC={};
 /* ---- "Why is my answer wrong?" engine ---- */
 const WHY_G={
@@ -10240,7 +10245,7 @@ function mLadder(){let h="";for(let i=14;i>=0;i--){const c=["rung"];if(SAFE.incl
   h+=`<div class="${c.join(" ")}"><span class="n">${i+1}</span><span class="v">${i<M.qi?"✔ ":i===M.qi?"▶ ":SAFE.includes(i)?"🚩 ":""}${fmtM(LADDER[i])}</span></div>`;}$("ladder").innerHTML=h;}
 function mShowQ(){
   const q=M.qs[M.qi]; M.order=shuffle(q[2].map((_,i)=>i)); M.sel=null; M.locked=false; M.hidden=[];
-  $("qmeta").textContent=`Question ${M.qi+1} · for ${fmtM(LADDER[M.qi])} · ${qCatName(q[0])}${M.qi>=9?" · 🔥 Hard":""}`;
+  $("qmeta").innerHTML=`Question ${M.qi+1} · for ${fmtM(LADDER[M.qi])} · ${qCatHTML(q[0])}${M.qi>=9?" · 🔥 Hard":""}`;
   $("qtext").textContent=(q[4]?q[4]+"  ":"")+q[1];
   $("answers").innerHTML=M.order.map((oi,p)=>`<button class="ans" data-pos="${p}"><div class="hex-inner"><span class="letter">${"ABCD"[p]}:</span><span>${esc(q[2][oi])}</span></div></button>`).join("");
   document.querySelectorAll(".ans").forEach(b=>b.onclick=()=>mChoose(+b.dataset.pos));
@@ -13841,7 +13846,7 @@ function slPanel(){
   if(SL.phase==="task"&&SL.task.quiz){
     const t=SL.task,x=t.quiz,kind=SL.kind;
     const banner=kind==="lad"?`<div class="sl-banner lad">🪜 LADDER! Answer correctly to climb up to square ${SL.B.lad[p.pos]}!</div>`:kind==="sn"?`<div class="sl-banner sn">🐍 SNAKE! Answer correctly to escape, or slide down to square ${SL.B.sn[p.pos]}!</div>`:kind==="end"?`<div class="sl-banner end">🏁 FINAL QUESTION! Get it right to win!</div>`:"";
-    el.innerHTML=`${banner}<div class="sl-card"><div class="sl-type">❓ ${esc(qCatName(x.c))}</div>${x.p?`<div class="sl-pic">${x.p}</div>`:""}<div class="sl-text">${esc(x.q)}</div>
+    el.innerHTML=`${banner}<div class="sl-card"><div class="sl-type">❓ ${qCatHTML(x.c)}</div>${x.p?`<div class="sl-pic">${x.p}</div>`:""}<div class="sl-text">${esc(x.q)}</div>
       <div class="sl-qo">${t.ord.map((oi,k)=>`<button class="dq-opt" data-k="${k}" ${t.res!==undefined?"disabled":""} class="">${"ABCD"[k]}: ${esc(x.o[oi])}</button>`).join("")}</div>
       <div id="sl-qfb" class="dq-fb"></div></div>`;
     document.querySelectorAll(".sl-qo .dq-opt").forEach(b=>b.onclick=()=>slQuizAnswer(+b.dataset.k));
@@ -14517,7 +14522,7 @@ function oHud(){
 }
 function oAsk(){
   const x=qDraw(OW.P,1,"|owl")[0];OW.cur=x;OW.locked=false;OW.order=shuffle(x.o.map((_,i)=>i));
-  $("o-cat").textContent=qCatName(x.c);
+  $("o-cat").innerHTML=qCatHTML(x.c);
   $("o-q").innerHTML=(x.p?`<div class="o-pic">${x.p}</div>`:"")+esc(x.q).replace(/_{3,}/,'<span class="o-gap">?</span>');
   $("o-opts").innerHTML=OW.order.map((oi,i)=>`<button class="o-opt" data-i="${i}"><kbd>${i+1}</kbd><span>${esc(x.o[oi])}</span></button>`).join("");
   document.querySelectorAll(".o-opt").forEach(b=>b.onclick=()=>oAnswer(+b.dataset.i));
@@ -14574,7 +14579,7 @@ function pQ(){
     body+=`<div class="row" style="margin-top:16px"><button class="btn" id="p-give">Show answer</button><button class="btn gold big" id="p-check">Check ✓</button></div>`;}
   else{PR.order=shuffle(x.o.map((_,i)=>i));
     body=`${x.p?`<div class="o-pic">${x.p}</div>`:""}<div class="p-q">${esc(x.q).replace(/\n/g,"<br>")}</div><div class="p-opts">${PR.order.map((oi,k)=>`<button class="xo-opt" data-k="${k}"><b>${"ABCD"[k]}</b>${esc(x.o[oi])}</button>`).join("")}</div>`;}
-  $("p-card").className="p-card";$("p-card").innerHTML=`<div class="p-cat">${esc(qCatName(x.c))}</div>${body}${rule}<div id="p-fb"></div>`;
+  $("p-card").className="p-card";$("p-card").innerHTML=`<div class="p-cat">${qCatHTML(x.c)}</div>${body}${rule}<div id="p-fb"></div>`;
   if(typed){const inp=$("p-in");inp.focus();inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();PR.done?pNext():pCheck(false);}};$("p-check").onclick=()=>pCheck(false);$("p-give").onclick=()=>pCheck(true);}
   else document.querySelectorAll("#p-card .xo-opt").forEach(b=>b.onclick=()=>pChoose(+b.dataset.k));
   if(typed)say(x.q);else sayQ(x.q,PR.order.map(i=>x.o[i]),x.say);
