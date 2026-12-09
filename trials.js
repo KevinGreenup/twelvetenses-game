@@ -16,7 +16,7 @@ const LEVELS=[
  {n:"Volcano",e:"🌋",sky:["#3a0d12","#c2410c"],hill:"#5a1a14",gr:"#3b2a26",top:"#1f1513",dirt:"#2a1c19",grip:1,lava:true,
   ops:[["f",420],["h",500,80],["g"],["rj",260,50],["p",60,90],["f",320],["g"],["b",400,4,22],["f",260],["rj",280,55],["p",66,100],["f",320],["g"],["h",600,130],["f",260],["wl",36],["f",160],["st",-72],["f",140],["g"],["f",200],["rj",300,62],["p",76,110],["f",320],["g"],["s",500,-130],["s",500,130],["g"],["f",200],["e"]]}];
 const G=1150,R=17,WB=68,ACC=950,VMAX=560,DT=1/120;
-let TR=null,raf=0;const TUNE={g0:1300,g1:1.5,gc:1.6,b0:1800,bc:1.4,dm:.03,gf:.35,lb:820};
+let TR=null,raf=0;const TUNE={lean:20,gas:8,brk:8,air:24,wAir:4.6,wGr:2.2,dm:.05};
 {const st=document.createElement("style");st.textContent=`.tr-cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:8px;margin:8px 0}.tr-ctl h3{margin:0}.tr-ctl .tr-note{margin:6px 0 10px}.tr-crow{display:flex;align-items:center;gap:12px;background:#f3f6fb;border-radius:14px;padding:8px 12px}
 .tr-key{flex:none;width:58px;height:58px;border-radius:12px;background:var(--k);color:#14213d;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,.25)}.tr-key b{font:900 30px/1 system-ui,sans-serif}.tr-key small{font-size:12px;font-weight:800;opacity:.75}
 .tr-cdo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}.tr-cdo svg{flex:none}.tr-cdo span{font-size:15px;line-height:1.3}
@@ -26,10 +26,10 @@ NG_QUIT.push(()=>{TR=null;cancelAnimationFrame(raf);ui(null);});
 
 GAMES.at={name:"Trial Bike",icon:"🏍️",aud:true,bg:"ar-bg",solo:true,start:()=>trStart()};
 HOWTO.at={icon:"🏍️",title:"How to play: Trial Bike",steps:[
-  ["⬆️","<b>↑</b> or <b>W</b> = accelerate. Pressing gas makes the <b>front wheel lift up</b> (a wheelie)."],
-  ["⬇️","<b>↓</b> or <b>S</b> = brake. Braking hard makes the <b>back of the bike lift up</b> in the air. Keep holding it when you have stopped to <b>go backwards</b>."],
-  ["⚖️","<b>←</b> or <b>A</b> = lean back. <b>→</b> or <b>D</b> = lean forward. Lean to balance and land on your wheels!"],
-  ["🔥","Use a <b>wheelie</b> to get over big <b>logs</b> and <b>walls</b> (look for the yellow <b>WHEELIE!</b> signs)."],
+  ["⬆️","<b>↑</b> or <b>W</b> = accelerate."],
+  ["⬇️","<b>↓</b> or <b>S</b> = brake. Keep holding it when you have stopped to <b>go backwards</b>."],
+  ["⚖️","<b>←</b> or <b>A</b> = lean back (front wheel goes up). <b>→</b> or <b>D</b> = lean forward. Leaning is how you balance, jump and land!"],
+  ["🔥","<b>Wheelie:</b> hold <b>↑</b> and <b>←</b> together. Use it to get over <b>logs</b> and <b>walls</b> (look for the yellow <b>WHEELIE!</b> signs), then lean forward <b>→</b> on top."],
   ["🚧","At each <b>gate</b>, answer the question to open it (or press <b>1–4</b>). A wrong answer adds <b>5 seconds</b>."],
   ["💥","Hit your head and it's a <b>fault</b>: you go back to the last gate. Press <b>R</b> to restart from the gate."],
   ["⭐","Finish with no faults and every gate right first time for <b>3 stars</b>. Stars unlock the next level!"]]};
@@ -82,17 +82,32 @@ function step(){
   /* how far the bike is tipped compared with the ground under the back wheel: negative = front up, positive = back up */
   const gA=Math.atan2(t.tan[0][1],t.tan[0][0]),rel=Math.atan2(Math.sin(ang-gA),Math.cos(ang-gA));
   const vb=((t.r.x-t.r.px)*t.tan[0][0]+(t.r.y-t.r.py)*t.tan[0][1])/DT,vf=((t.f.x-t.f.px)*t.tan[1][0]+(t.f.y-t.f.py)*t.tan[1][1])/DT;
-  /* accelerate: the engine pulls the front wheel up (stronger when slow, eases off near vertical) */
-  const lift=(K.gas&&t.gr[0]&&!K.brake&&vb<VMAX)?-(TUNE.g0*Math.max(TUNE.gf,1-vb/380)+Math.max(0,300-vb)*TUNE.g1)*Math.max(.12,1+rel/TUNE.gc):0;
-  /* brake: the front wheel bites and the back of the bike swings up (stronger at speed) */
-  const nose=(K.brake&&t.gr[1]&&!K.gas&&vf>40)?Math.min(1,vf/260)*TUNE.b0*Math.max(.12,1-rel/TUNE.bc):0;
-  const la=((air||(lean<0&&t.gr[0]))?1500:(lean>0&&!t.gr[1])?1300:820)*lean*DT*DT;
-  /* lean back (-1): front up, rear down */
-  t.f.x+=px*la;t.f.y+=py*la;t.r.x-=px*la;t.r.y-=py*la;
-  /* gas pivots the bike on the back wheel (front lifts); braking pivots it on the front wheel (back lifts) */
-  t.free=[nose>500,-lift>900];const lf=lift*DT*DT,lr=nose*DT*DT;t.f.x+=px*lf;t.f.y+=py*lf;t.h.x+=px*lf*.4;t.h.y+=py*lf*.4;t.r.x-=px*lr;t.r.y-=py*lr;t.h.x-=px*lr*.4;t.h.y-=py*lr*.4;
+  /* Classic trials controls: the arrows LEAN the rider and that is what tips the bike.
+     Gas only gives a small kick to the front, so gas + lean back = wheelie, gas alone = ride.
+     w = how fast the bike is turning (rad/s, + = front going down). */
+  const w=((t.f.x-t.f.px-(t.r.x-t.r.px))*px+(t.f.y-t.f.py-(t.r.y-t.r.py))*py)/DT/WB;
+  let al=0;
+  if(air)al=lean*TUNE.air;
+  else{
+    if(lean<0&&t.gr[0])al=-TUNE.lean;            /* lean back: lift the front on the back wheel */
+    if(lean>0&&t.gr[1])al=TUNE.lean*.9;          /* lean forward: lift the back on the front wheel */
+    if(lean>0&&!t.gr[1])al=TUNE.lean*1.1;        /* front up: bring it down */
+    if(lean<0&&!t.gr[0])al=-TUNE.lean*1.1;       /* back up: bring it down */
+    if(K.gas&&t.gr[0]&&!K.brake&&vb<VMAX)al-=TUNE.gas*Math.max(0,Math.min(1,1+rel/.4));
+    if(K.brake&&t.gr[1]&&!K.gas&&vf>120)al+=TUNE.brk*Math.min(1,vf/400);
+  }
+  const wMax=air?TUNE.wAir:TUNE.wGr;
+  if(al<0&&w<-wMax)al=0;if(al>0&&w>wMax)al=0;
+  if(al){const dw=al*DT*WB*DT; /* change of speed (px per step) */
+    if(air){t.f.px-=px*dw/2;t.f.py-=py*dw/2;t.r.px+=px*dw/2;t.r.py+=py*dw/2;}
+    else if(al<0&&t.gr[0]){t.f.px-=px*dw;t.f.py-=py*dw;t.h.px-=px*dw*.4;t.h.py-=py*dw*.4;}
+    else if(al>0&&t.gr[1]){t.r.px+=px*dw;t.r.py+=py*dw;t.h.px+=px*dw*.4;t.h.py+=py*dw*.4;}
+    else{t.f.px-=px*dw/2;t.f.py-=py*dw/2;t.r.px+=px*dw/2;t.r.py+=py*dw/2;}}
+  t.free=[al>0&&t.gr[1],al<0&&t.gr[0]];
+  /* the rider shifts his body back / forward when you lean */
+  t.sh=(t.sh||0)+((lean*14)-(t.sh||0))*.15;{const u=WB*.42+t.sh;t.L.rh=Math.hypot(u,64);t.L.fh=Math.hypot(WB-u,64);}
   /* on one wheel: damp the spin a little so wheelies and stoppies can be balanced */
-  if(t.gr[0]!==t.gr[1]){const pv=t.gr[0]?t.r:t.f,o=t.gr[0]?t.f:t.r,rp=((o.x-o.px)-(pv.x-pv.px))*px+((o.y-o.py)-(pv.y-pv.py))*py;o.px+=px*rp*TUNE.dm;o.py+=py*rp*TUNE.dm;}
+  if(t.gr[0]!==t.gr[1]){const pv=t.gr[0]?t.r:t.f,o=t.gr[0]?t.f:t.r,rp=((o.x-o.px)-(pv.x-pv.px))*px+((o.y-o.py)-(pv.y-pv.py))*py;const dm=lean?TUNE.dm:TUNE.dm*3;o.px+=px*rp*dm;o.py+=py*rp*dm;}
   [t.r,t.f,t.h].forEach(p=>{const vx=(p.x-p.px)*.9995,vy=(p.y-p.py)*.9995;p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+G*DT*DT;});
   for(let k=0;k<6;k++){con(t.r,t.f,t.L.rf,1);con(t.r,t.h,t.L.rh,.55);con(t.f,t.h,t.L.fh,.55);
     wheel(t.r,0);wheel(t.f,1);}
@@ -161,7 +176,7 @@ function trStart(){
   TR={tok:Date.now(),P:qMC(),lv:null,state:"menu",keys:{},parts:[]};
   $("ar-chip").textContent=TR.P.label;$("ar-gchip").textContent="🏍️ Trial Bike";
   $("ar-stage").className="ar-stage ar-at";$("ar-pad").className="ar-pad pad-at";$("ar-tbar").style.display="none";$("ar-q").style.display="none";
-  $("ar-keys").textContent="Keyboard: ↑ accelerate (front up) · ↓ brake (back up) / reverse · ← → lean · R restart from gate · P pause";
+  $("ar-keys").textContent="Keyboard: ↑ accelerate · ↓ brake / reverse · ← → lean (↑+← = wheelie) · R restart from gate · P pause";
   show("ar-game");$("ar-msg").classList.add("hidden");
   $("ar-hud").innerHTML=`<span id="tr-h1"></span><span id="tr-h2"></span><span id="tr-h3"></span>`;
   size();controls(true);raf=requestAnimationFrame(loop);
@@ -172,9 +187,9 @@ function controls(first){
   const row=(k,txt,pic)=>`<div class="tr-crow">${k}<div class="tr-cdo">${pic}<span>${txt}</span></div></div>`;
   ui(`<div class="tr-card tr-ctl"><h3>🎮 Controls</h3>
     <div class="tr-cgrid">
-      ${row(key("↑","W","#06d6a0"),"<b>Accelerate.</b> The front wheel lifts up.",bikeSVG(-18))}
-      ${row(key("↓","S","#ff4d6d"),"<b>Brake.</b> The back of the bike lifts up. Hold it when stopped to go backwards.",bikeSVG(18))}
-      ${row(key("←","A","#3a86ff"),"<b>Lean back.</b> Lift the front to land on your back wheel.",bikeSVG(-8))}
+      ${row(key("↑","W","#06d6a0"),"<b>Accelerate.</b> Hold it with ← for a wheelie.",bikeSVG(0))}
+      ${row(key("↓","S","#ff4d6d"),"<b>Brake.</b> Hold it when stopped to go backwards.",bikeSVG(0))}
+      ${row(key("←","A","#3a86ff"),"<b>Lean back.</b> The front wheel lifts up. Use it to jump logs and land on your back wheel.",bikeSVG(-18))}
       ${row(key("→","D","#ffbe0b"),"<b>Lean forward.</b> Bring the front down so you don't flip over.",bikeSVG(8))}
     </div>
     <p class="tr-note">🚧 Answer the question at each gate to open it. 💥 Head on the ground = a fault. <b>R</b> restart from gate · <b>P</b> pause · on a tablet, use the buttons under the game.</p>
