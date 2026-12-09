@@ -1,5 +1,5 @@
 /* ================= ARCADE: TRIAL BIKE =================
-   Ride a motorbike over 8 levels of hills, jumps and obstacles (logs, rocks, tyres, crates, barrels, cars, ledges) that get harder each level. Gates stop the bike:
+   Ride a trials bike through 8 indoor arena courses (wooden pillars, log and plank ramps, giant tyres, barrels, scaffolding), in the style of the old Trial Bike Pro. Gates stop the bike:
    answer the question to open them. Crashes send you back to the last gate (a "fault").
    Uses the Arcade screen (#ar-game) from index.html and the helpers from the main scripts. */
 (function(){
@@ -25,6 +25,10 @@ const JUNK={
   scrap:[["rk",0,0,60,22],["ty",50,0,18,6],["car",80,0,"#7f8c8d",1],["rk",196,0,70,26]],
   tower:[["ts",0,0,1],["ts",44,0,1],["ts",88,0,2],["ts",132,0,2],["car",270,0,"#c0392b",1],["pl",176,28,340,72],["car",326,46,"#f39c12"],["dr",452,0],["dr",452,40],["dr",484,0]]};
 function junkH(it,x){const[k]=it;
+  if(k==="bl"||k==="sc"){const[,x0,hb,w,h]=it;return x>=x0&&x<=x0+w?hb+h:null;}
+  if(k==="pk"||k==="lg"||k==="pp"){const[,x0,h0,x1,h1]=it;return x>=x0&&x<=x1?h0+(h1-h0)*(x-x0)/(x1-x0):null;}
+  if(k==="tt"){const[,x0,hb,n]=it,w=96;if(x<x0||x>x0+w)return null;const e=Math.min(x-x0,x0+w-x);return hb+n*30-(e<8?(8-e)*.6:0);}
+  if(k==="br"){const[,x0,hb,r]=it,d=x-(x0+r);if(Math.abs(d)>r)return null;return hb+r+Math.sqrt(r*r-d*d);}
   if(k==="car"){const[,x0,hb,,flip]=it;let u=x-x0;if(u<0||u>124)return null;if(flip)u=124-u;for(let i=1;i<CARP.length;i++){const[a0,b0]=CARP[i-1],[a1,b1]=CARP[i];if(u>=a0&&u<=a1){return hb+(a1===a0?Math.max(b0,b1):b0+(b1-b0)*(u-a0)/(a1-a0));}}return null;}
   if(k==="ty"){const[,x0,hb,r,sk]=it,d=x-(x0+r);if(Math.abs(d)>r)return null;return hb+r-sk+Math.sqrt(r*r-d*d);}
   if(k==="ts"){const[,x0,hb,n]=it;return x>=x0&&x<=x0+44?hb+n*14:null;}
@@ -32,24 +36,25 @@ function junkH(it,x){const[k]=it;
   if(k==="pl"){const[,x0,h0,x1,h1]=it;return x>=x0&&x<=x1?h0+(h1-h0)*(x-x0)/(x1-x0)+3:null;}
   if(k==="rk"){const[,x0,hb,w,h]=it,d=(x-(x0+w/2))/(w/2);return Math.abs(d)<=1?hb+h*Math.sqrt(1-d*d):null;}
   return null;}
-function junkW(it){const[k,x0]=it;return k==="car"?x0+124:k==="ty"?x0+2*it[3]:k==="ts"?x0+44:k==="dr"?x0+30:k==="pl"?it[3]:k==="rk"?x0+it[3]:x0;}
+function junkW(it){const[k,x0]=it;return k==="bl"||k==="sc"?x0+it[3]:k==="pk"||k==="lg"||k==="pp"?it[3]:k==="tt"?x0+96:k==="br"?x0+2*it[3]:k==="car"?x0+124:k==="ty"?x0+2*it[3]:k==="ts"?x0+44:k==="dr"?x0+30:k==="pl"?it[3]:k==="rk"?x0+it[3]:x0;}
+const AP={"E1":[["tt",0,0,1]],"E2":[["tt",0,0,1],["tt",96,0,2],["tt",192,0,1]],"E3":[["br",0,0,17],["br",34,0,17],["br",68,0,17]],"E4":[["lg",0,0,130,40],["bl",126,0,130,40],["pk",256,40,370,0]],"E5":[["pk",0,0,90,40],["sc",86,0,140,40],["pk",226,40,316,0]],"E6":[["pk",0,0,80,40],["dr",76,0],["dr",106,0],["dr",136,0],["pk",166,40,246,0]],"M1":[["lg",0,0,170,70],["bl",166,0,110,70],["pk",276,70,400,0]],"M2":[["lg",0,0,170,70],["bl",166,0,90,70],["pk",256,70,356,70],["bl",352,0,90,70],["lg",442,70,600,0]],"M3":[["bl",0,0,120,40],["bl",120,0,120,80],["bl",240,0,120,40]],"M4":[["tt",0,0,1],["tt",96,0,2],["tt",192,0,3],["tt",288,0,2],["tt",384,0,1]],"M5":[["lg",0,0,110,50],["ty",104,0,40,4],["tt",180,0,1]],"M6":[["sc",0,0,120,30],["sc",120,0,120,60],["sc",240,0,120,90],["pk",360,90,480,0]],"M7":[["pp",0,0,160,60],["bl",156,0,60,60],["pp",216,60,300,96],["bl",296,0,90,96],["pk",386,96,520,0]],"M8":[["bl",0,0,100,60]],"H1":[["bl",0,0,120,40],["bl",120,0,120,80],["bl",240,0,120,120],["pk",360,120,520,0]],"H2":[["lg",0,0,200,80],["bl",196,0,200,80],["bl",456,0,120,80],["lg",576,80,740,0]],"H3":[["tt",0,0,1],["ty",96,0,44,4],["tt",180,0,2]],"H4":[["pk",0,0,80,40],["dr",76,0],["dr",106,0],["dr",136,0],["dr",166,0],["dr",196,0],["dr",136,40],["dr",166,40],["pk",196,80,300,0],["br",310,0,17]],"H5":[["sc",0,0,130,40],["sc",130,0,130,80],["sc",260,0,130,40]],"H6":[["bl",0,0,115,42],["bl",115,0,105,84],["bl",220,0,115,42]]};
 const LEVELS=[
- {n:"Grassland",e:"🌳",sky:["#7cc7ff","#e3f5ff"],hill:"#9ed57a",gr:"#5fa83f",top:"#3f8a2a",dirt:"#7a5230",grip:1,skin:"crate",
-  ops:[["f",420],["h",500,50],["g"],["f",240],["af",30],["f",260],["tbl",30,140],["f",480],["jump",30,70],["f",260],["f",200],["log",18],["f",240],["tyre",3],["f",240],["log",26],["f",220],["g"],["b",360,3,14],["f",200],["junk","tyres5"],["f",260],["h",600,80],["g"],["f",260],["kick",30],["f",300],["af",36],["f",260],["s",400,-90],["f",220],["junk","tsteps"],["f",220],["s",400,90],["f",200],["log",34],["f",260],["g"],["f",200],["e"]]},
- {n:"Desert",e:"🌵",sky:["#ffb35c","#fff1cf"],hill:"#f2c98b",gr:"#e3b26a",top:"#c98f3e",dirt:"#a8743a",grip:.95,skin:"barrel",
-  ops:[["f",420],["rock",24],["f",240],["h",600,100],["g"],["f",240],["af",40],["f",260],["tbl",40,140],["f",260],["f",200],["rock",34],["f",240],["junk","drums"],["f",260],["r",260,50],["f",300],["g"],["f",200],["junk","carRamp"],["f",260],["b",500,5,20],["rock",42],["f",240],["g"],["f",480],["jump",40,80],["f",260],["kick",40],["f",300],["s",500,-110],["f",220],["up",30,"rock"],["f",240],["dn",30],["f",240],["junk","scrap"],["f",240],["s",500,110],["g"],["f",200],["e"]]},
- {n:"City",ramp:"metal",e:"🏙️",sky:["#5b6cff","#c9d3ff"],hill:"#7b84b8",gr:"#5c6270",top:"#3a3f4a",dirt:"#4a4f5c",grip:1,skin:"block",
-  ops:[["f",420],["up",20],["f",180],["dn",20],["f",220],["junk","tyres5"],["f",260],["g"],["f",240],["dk",40,140],["f",260],["tbl",50,140],["f",260],["f",200],["stk",[1,2,1]],["f",260],["r",240,45],["f",300],["g"],["f",220],["up",30],["f",170],["up",30],["f",240],["dn",60],["f",240],["junk","carRamp"],["f",240],["junk","carSteps"],["f",260],["g"],["f",480],["jump",40,110],["f",260],["af",50],["f",260],["f",220],["stk",[1,2,3,2,1]],["f",260],["up",42],["f",220],["dn",42],["f",260],["g"],["f",200],["e"]]},
- {n:"Snow",e:"❄️",sky:["#9fc6e8","#f2f8ff"],hill:"#dbe8f5",gr:"#eef5fb",top:"#b9d3ea",dirt:"#8fa9c2",grip:.82,skin:"ice",
-  ops:[["f",420],["log",26],["f",240],["h",600,110],["g"],["f",240],["af",50],["f",260],["tbl",50,150],["f",260],["f",220],["junk","tyres"],["f",260],["s",500,-120],["f",200],["log",42],["f",240],["s",500,120],["g"],["f",220],["stk",[1,2,3,2,1],"ice"],["f",260],["h",700,110],["g"],["f",500],["jump",50,110],["f",280],["f",220],["junk","carSteps"],["f",240],["up",42,"ice"],["f",220],["dn",42],["f",260],["r",280,60],["f",320],["g"],["f",200],["e"]]},
- {n:"Volcano",e:"🌋",sky:["#3a0d12","#c2410c"],hill:"#5a1a14",gr:"#3b2a26",top:"#1f1513",dirt:"#2a1c19",grip:1,lava:true,skin:"rock",noSigns:true,
-  ops:[["f",420],["rock",36],["f",240],["h",500,80],["g"],["f",240],["tbl",60,150],["f",260],["af",60],["f",260],["rj",260,50],["p",60,90],["f",320],["rock",48],["f",260],["g"],["f",220],["up",42,"rock"],["f",200],["dn",42],["f",260],["rj",280,55],["p",66,100],["f",320],["g"],["f",500],["jump",50,120],["f",280],["kick",50],["f",320],["f",220],["junk","drums2"],["f",260],["up",46,"rock"],["f",220],["dn",46],["f",260],["g"],["rj",300,62],["p",76,110],["f",320],["junk","scrap"],["f",260],["g"],["f",200],["e"]]},
- {n:"Junkyard",ramp:"metal",e:"🚗",sky:["#6d597a","#f4c9a8"],hill:"#8d7b68",gr:"#6b5a4a",top:"#4a3d31",dirt:"#3d3229",grip:1,skin:"crate",noSigns:true,
-  ops:[["f",420],["junk","tyres5"],["f",240],["junk","car"],["f",260],["g"],["f",240],["dk",60,140],["f",260],["af",60],["f",260],["f",220],["junk","drums2"],["f",260],["junk","tsteps3"],["f",260],["g"],["f",220],["junk","carSteps"],["f",240],["junk","bigTyre"],["f",260],["junk","pile2"],["f",260],["g"],["f",500],["jump",50,120],["f",260],["tbl",70,150],["f",260],["f",220],["junk","scrap"],["f",260],["junk","carRamp"],["f",220],["junk","tower"],["f",280],["g"],["f",200],["e"]]},
- {n:"Mountain",e:"⛰️",sky:["#4f7cac","#d6e6f2"],hill:"#7a8b99",gr:"#7d6b5d",top:"#5b4b3f",dirt:"#4a3c31",grip:.95,skin:"rock",noSigns:true,
-  ops:[["f",420],["rock",48],["f",240],["h",600,120],["g"],["f",240],["af",80,160],["f",260],["tbl",70,150],["f",260],["f",220],["up",46],["f",240],["up",42],["f",260],["rock",55],["f",260],["g"],["f",220],["dn",50],["f",200],["rj",280,55],["p",70,100],["f",320],["up",46],["f",260],["dn",46],["f",260],["g"],["f",520],["jump",60,150],["f",260],["dk",80,120],["f",260],["f",220],["stk",[1,2,3,4,3,2,1],"rock"],["f",260],["junk","pile2"],["f",280],["s",500,-120],["g"],["f",220],["up",46],["f",200],["dn",60],["f",260],["g"],["f",200],["e"]]},
- {n:"Trials Arena",ramp:"metal",e:"🏆",sky:["#0b1033","#3a2d6b"],hill:"#2b2f5a",gr:"#3d405b",top:"#1f2140",dirt:"#2a2c48",grip:1,skin:"crate",noSigns:true,
-  ops:[["f",420],["box",2,"crate",90],["f",260],["g"],["f",240],["tbl",90,150,180],["f",260],["af",80],["f",260],["f",220],["junk","tsteps3"],["f",280],["junk","tower"],["f",260],["g"],["f",220],["up",46,"block"],["f",220],["junk","pile2"],["f",260],["g"],["f",520],["jump",60,150],["f",260],["dk",80,120],["f",240],["kick",70],["f",320],["f",220],["stk",[2,1],"crate"],["f",240],["junk","drums2"],["f",260],["rj",300,62],["p",80,110],["f",320],["g"],["f",220],["stk",[1,2,3,4,3,2,1],"block"],["f",260],["junk","bigTyre"],["f",260],["stk",[1,3,1],"barrel"],["f",280],["g"],["f",200],["e"]]}];
+ {n:"Warm-up",e:"🏁",arena:true,noSigns:true,sky:["#1b2a6b", "#2b3f8f"],hill:"#222",gr:"#2b3f8f",top:"#5b6472",dirt:"#8d96a3",grip:1,
+  ops:[["f",420],["f",60],["hint","\u2191 go \u00b7 \u2190 lean back \u00b7 \u2192 lean forward"],["f",120],["junk","E1"],["f",260],["f",60],["hint","Lean back \u2190 and press \u2191|to ride up the log"],["f",120],["junk","E4"],["f",260],["f",200],["g"],["f",220],["junk","E3"],["f",260],["f",60],["hint","On top? Lean forward \u2192|so you don't flip"],["f",120],["junk","E5"],["f",260],["f",200],["g"],["f",220],["junk","E2"],["f",260],["junk","E6"],["f",260],["f",200],["g"],["f",220],["junk","E4"],["f",260],["f",200],["g"],["f",220],["f",120],["e"]]},
+ {n:"Logs & Barrels",e:"🪵",arena:true,noSigns:true,sky:["#3b1f0e", "#8b5a2b"],hill:"#222",gr:"#8b5a2b",top:"#5b6472",dirt:"#8d96a3",grip:1,
+  ops:[["f",420],["junk","E3"],["f",260],["junk","M1"],["f",260],["f",200],["g"],["f",220],["junk","E6"],["f",260],["junk","M2"],["f",260],["f",200],["g"],["f",220],["junk","E2"],["f",260],["junk","M5"],["f",260],["f",200],["g"],["f",220],["junk","E4"],["f",260],["junk","M3"],["f",260],["f",200],["g"],["f",220],["f",120],["e"]]},
+ {n:"Tyre Mountain",e:"🛞",arena:true,noSigns:true,sky:["#1d1d1d", "#555"],hill:"#222",gr:"#555",top:"#5b6472",dirt:"#8d96a3",grip:1,
+  ops:[["f",420],["junk","M4"],["f",260],["junk","M5"],["f",260],["f",200],["g"],["f",220],["junk","E2"],["f",260],["junk","M3"],["f",260],["f",200],["g"],["f",220],["junk","M6"],["f",260],["junk","M4"],["f",260],["f",200],["g"],["f",220],["junk","M1"],["f",260],["junk","M7"],["f",260],["f",200],["g"],["f",220],["f",120],["e"]]},
+ {n:"Plank Bridges",e:"🌉",arena:true,noSigns:true,sky:["#2a1a4a", "#7a4a24"],hill:"#222",gr:"#7a4a24",top:"#5b6472",dirt:"#8d96a3",grip:1,
+  ops:[["f",420],["junk","M2"],["f",260],["junk","M1"],["f",260],["f",200],["g"],["f",220],["junk","M7"],["f",260],["junk","M3"],["f",260],["f",200],["g"],["f",220],["f",300],["junk","H2"],["f",260],["junk","M2"],["f",260],["f",200],["g"],["f",220],["junk","M6"],["f",260],["junk","M8"],["f",260],["f",200],["g"],["f",220],["f",120],["e"]]},
+ {n:"Scaffolding",e:"🏗️",arena:true,noSigns:true,sky:["#5a0f0f", "#c0392b"],hill:"#222",gr:"#c0392b",top:"#5b6472",dirt:"#8d96a3",grip:1,
+  ops:[["f",420],["junk","M6"],["f",260],["junk","H5"],["f",260],["f",200],["g"],["f",220],["junk","M3"],["f",260],["junk","M8"],["f",260],["f",200],["g"],["f",220],["junk","H1"],["f",260],["junk","M2"],["f",260],["f",200],["g"],["f",220],["f",300],["junk","H2"],["f",260],["junk","M7"],["f",260],["f",200],["g"],["f",220],["f",120],["e"]]},
+ {n:"Barrel Yard",e:"🛢️",arena:true,noSigns:true,sky:["#3d2a14", "#e9c46a"],hill:"#222",gr:"#e9c46a",top:"#5b6472",dirt:"#8d96a3",grip:1,
+  ops:[["f",420],["junk","H4"],["f",260],["junk","M5"],["f",260],["f",200],["g"],["f",220],["junk","H3"],["f",260],["junk","M4"],["f",260],["f",200],["g"],["f",220],["junk","M8"],["f",260],["junk","H4"],["f",260],["f",200],["g"],["f",220],["junk","H1"],["f",260],["f",300],["junk","H2"],["f",260],["f",200],["g"],["f",220],["f",120],["e"]]},
+ {n:"Giant Tyres",e:"🚜",arena:true,noSigns:true,sky:["#101010", "#3a86ff"],hill:"#222",gr:"#3a86ff",top:"#5b6472",dirt:"#8d96a3",grip:1,
+  ops:[["f",420],["junk","H3"],["f",260],["junk","H5"],["f",260],["f",200],["g"],["f",220],["junk","H6"],["f",260],["junk","H4"],["f",260],["f",200],["g"],["f",220],["junk","H1"],["f",260],["junk","H3"],["f",260],["f",200],["g"],["f",220],["f",300],["junk","H2"],["f",260],["junk","M8"],["f",260],["f",200],["g"],["f",220],["f",120],["e"]]},
+ {n:"Pro Arena",e:"🏆",arena:true,noSigns:true,sky:["#0b1033", "#ffbe0b"],hill:"#222",gr:"#ffbe0b",top:"#5b6472",dirt:"#8d96a3",grip:1,
+  ops:[["f",420],["junk","H6"],["f",260],["junk","H1"],["f",260],["f",200],["g"],["f",220],["junk","H5"],["f",260],["junk","H3"],["f",260],["f",200],["g"],["f",220],["junk","H4"],["f",260],["junk","H6"],["f",260],["f",200],["g"],["f",220],["f",300],["junk","H2"],["f",260],["junk","H1"],["f",260],["f",200],["g"],["f",220],["junk","H5"],["f",260],["junk","H6"],["f",260],["f",200],["g"],["f",220],["f",120],["e"]]}];
 const G=1150,R=17,WB=68,ACC=950,VMAX=560,DT=1/120,CRATE=30;
 let TR=null,raf=0;const TUNE={lean:20,gas:8,brk:8,air:24,wAir:4.6,wGr:2.2,dm:.05};
 {const st=document.createElement("style");st.textContent=`.tr-cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:8px;margin:8px 0}.tr-ctl h3{margin:0}.tr-ctl .tr-note{margin:6px 0 10px}.tr-crow{display:flex;align-items:center;gap:12px;background:#f3f6fb;border-radius:14px;padding:8px 12px}
@@ -61,16 +66,13 @@ NG_QUIT.push(()=>{TR=null;cancelAnimationFrame(raf);ui(null);});
 
 GAMES.at={name:"Trial Bike",icon:"🏍️",aud:true,bg:"ar-bg",solo:true,start:()=>trStart()};
 HOWTO.at={icon:"🏍️",title:"How to play: Trial Bike",steps:[
-  ["⬆️","<b>↑</b> or <b>W</b> = accelerate."],
-  ["⬇️","<b>↓</b> or <b>S</b> = brake. Keep holding it when you have stopped to <b>go backwards</b>."],
-  ["⚖️","<b>←</b> or <b>A</b> = lean back (front wheel goes up). <b>→</b> or <b>D</b> = lean forward. Leaning is how you balance, jump and land!"],
-  ["🔥","<b>Wheelie:</b> hold <b>↑</b> and <b>←</b> together to lift the front onto <b>logs, rocks, crates, cars</b> and <b>walls</b>. When the front wheel is on top, lean forward <b>→</b> so the back wheel can climb up too."],
-  ["🚗","<b>Junk piles:</b> ride up planks onto old <b>cars</b>, climb <b>tyre</b> stacks and <b>oil drums</b>. Lean back when you drop off the other side!"],
-  ["🏁","<b>Agility ramps:</b> ride up A-frames and tables, and go <b>fast</b> at a jump ramp to fly over the gap. Lean to land on both wheels!"],
-  ["📈","8 levels, from easy to very hard. Early levels have yellow <b>WHEELIE!</b> signs. Stuck? Hold <b>↓</b> to roll back and try again with more speed."],
+  ["⬆️","<b>↑</b> or <b>W</b> = accelerate. <b>↓</b> or <b>S</b> = brake (hold it when stopped to roll back)."],
+  ["⚖️","<b>←</b> or <b>A</b> = lean back (front wheel goes up). <b>→</b> or <b>D</b> = lean forward. Leaning is how you balance, climb and land!"],
+  ["🪵","Ride the <b>indoor arena</b>: logs and planks are ramps up onto wooden <b>pillars</b>, <b>tyres</b>, <b>barrels</b> and <b>scaffolding</b>."],
+  ["🔥","<b>Wheelie:</b> hold <b>↑</b> and <b>←</b> to lift the front onto a step. When the front wheel is on top, lean forward <b>→</b> so the back wheel climbs up too. Lean back when you drop off."],
   ["🚧","At each <b>gate</b>, answer the question to open it (or press <b>1–4</b>). A wrong answer adds <b>5 seconds</b>."],
   ["💥","Hit your head and it's a <b>fault</b>: you go back to the last gate. Press <b>R</b> to restart from the gate."],
-  ["⭐","Finish with no faults and every gate right first time for <b>3 stars</b>. Stars unlock the next level!"]]};
+  ["⭐","8 arenas, from easy to very hard. Finish with no faults and every gate right first time for <b>3 stars</b>. Stars unlock the next arena!"]]};
 
 /* ---------- progress ---------- */
 const prog=()=>store.get("tr-prog",{open:1,best:{}});
@@ -78,7 +80,7 @@ const saveProg=p=>store.set("tr-prog",p);
 
 /* ---------- terrain ---------- */
 function build(L){
-  const pts=[[-400,0]],gates=[],pits=[],signs=[],obs=[];let x=0,y=0,end=0;
+  const pts=[[-400,0]],gates=[],pits=[],signs=[],obs=[],hints=[];let x=0,y=0,end=0;
   const sign=h=>{if(!L.noSigns&&h>=22)signs.push(x-170);};
   /* a round thing (log, rock, tyre) sticking h out of the ground, radius r */
   const arc=(h,r)=>{const c=Math.sqrt(r*r-(r-h)*(r-h));seg(2*c,t=>{const d=(t*2-1)*c;return -(Math.sqrt(Math.max(0,r*r-d*d))-(r-h));});return c;};
@@ -122,15 +124,16 @@ function build(L){
       else if(k==="tbl"||k==="dk"){const l=(k==="tbl"?c:c)||a*2.4;seg(l,t=>-a*t);seg(b,()=>0);if(k==="tbl")seg(l,t=>a*t);cut();if(k==="dk")seg(6,t=>a*t);}
       else{const l=c||a*3,top=y-a;seg(l,t=>-a*t*t);cut();const d=a+90;seg(6,t=>d*t);const gx=x;seg(b,()=>0);pits.push({x0:gx-6,x1:x+6,top:top+a});seg(6,t=>-d*t);i0=pts.length-1;seg(36,()=>0);seg(l*1.3,t=>a*t*t*(3-2*t)*0+a*t);cut();}
       obs.push({k:"ramp",y:y0,parts,af:k==="af",skin:L.ramp||"wood"});}
-    else if(k==="junk"){const items=JUNK[a],w=Math.max(...items.map(junkW)),x0=x,y0=y;let top=0;
+    else if(k==="junk"){const items=Array.isArray(a)?a:(AP[a]||JUNK[a]),w=Math.max(...items.map(junkW)),x0=x,y0=y;let top=0;
       const H=u=>{let h=0;items.forEach(it=>{const v=junkH(it,u);if(v!=null&&v>h)h=v;});return h;};
       for(let u=0;u<=w;u+=4)top=Math.max(top,H(u));sign(top);
       pts.push([x0+.5,y0-H(.5)]);for(let u=4;u<w;u+=4)pts.push([x0+u,y0-H(u)]);pts.push([x0+w-.5,y0-H(w-.5)]);pts.push([x0+w,y0]);x=x0+w;
       obs.push({k:"junk",x0,x1:x,y:y0,items,H});}
+    else if(k==="hint")hints.push({x,t:a});
     else if(k==="g"){seg(110,()=>0);gates.push({x,y,open:false,lift:0});seg(150,()=>0);}
     else if(k==="e"){seg(200,()=>0);end=x;seg(700,()=>0);}
   });
-  return {pts,gates,pits,signs,obs,end,maxY:Math.max(...pts.map(p=>p[1]))};
+  return {pts,gates,pits,signs,obs,hints,end,maxY:Math.max(...pts.map(p=>p[1]))};
 }
 function idx(x){const P=TR.T.pts;let lo=0,hi=P.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(P[m][0]<=x)lo=m;else hi=m;}return lo;}
 function groundY(x){const P=TR.T.pts,i=idx(x),a=P[i],b=P[Math.min(i+1,P.length-1)];const t=b[0]===a[0]?0:(x-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*Math.max(0,Math.min(1,t));}
@@ -325,27 +328,37 @@ function loop(){
 }
 function draw(dt){
   const t=TR;if(!t.lv){cx.fillStyle="#0b1033";cx.fillRect(0,0,W,H);return;}
-  const L=t.lv,vw=W/SC,vh=H/SC;
-  const bx=(t.r.x+t.f.x)/2,by=(t.r.y+t.f.y)/2;t.cam.x+=(bx-vw*.33-t.cam.x)*Math.min(1,dt*5);t.cam.y+=(by-vh*.6-t.cam.y)*Math.min(1,dt*4);
+  const L=t.lv,ZS=SC*(L.arena?1.3:1),vw=W/ZS,vh=H/ZS;
+  const bx=(t.r.x+t.f.x)/2,by=(t.r.y+t.f.y)/2;t.cam.x+=(bx-vw*.33-t.cam.x)*Math.min(1,dt*5);t.cam.y+=(by-vh*(L.arena?.66:.6)-t.cam.y)*Math.min(1,dt*4);
   const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,L.sky[0]);g.addColorStop(1,L.sky[1]);cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  if(L.arena)arenaBG(t,L);else{
   /* parallax hills */
   cx.fillStyle=L.hill;cx.globalAlpha=.55;cx.beginPath();cx.moveTo(0,H);
   for(let x=0;x<=W;x+=12){const wx=x/SC+t.cam.x*.35;cx.lineTo(x,H*.62+Math.sin(wx/170)*28+Math.sin(wx/63)*10);}cx.lineTo(W,H);cx.fill();cx.globalAlpha=1;
   if(L.n==="Trials Arena"){for(let i=0;i<6;i++){const lx=((i*230-t.cam.x*.2)%1380+1380)%1380-100;cx.fillStyle="rgba(255,240,180,.08)";cx.beginPath();cx.moveTo(lx,0);cx.lineTo(lx-120,H);cx.lineTo(lx+120,H);cx.fill();cx.fillStyle="#fff7d6";cx.beginPath();cx.arc(lx,18,8,0,6.283);cx.fill();}}
   if(L.n==="Mountain"){cx.fillStyle="rgba(255,255,255,.35)";for(let i=-1;i<8;i++){const mx=i*260-((t.cam.x*.2)%260);cx.beginPath();cx.moveTo(mx,H*.66);cx.lineTo(mx+130,H*.28);cx.lineTo(mx+260,H*.66);cx.fill();}}
   if(L.n==="City"){cx.fillStyle="rgba(40,46,80,.35)";for(let i=-1;i<12;i++){const wx=i*130-((t.cam.x*.5)%130);const h=80+((i*53+Math.floor(t.cam.x*.5/130)*37)%7)*22;cx.fillRect(wx,H*.7-h,90,h+H);}}
-  cx.save();cx.scale(SC,SC);cx.translate(-t.cam.x,-t.cam.y);
+  }
+  cx.save();cx.scale(ZS,ZS);cx.translate(-t.cam.x,-t.cam.y);
   const P=t.T.pts,i0=Math.max(0,idx(t.cam.x-40)),i1=Math.min(P.length-1,idx(t.cam.x+vw+40)+1);
   /* pits glow */
   if(L.lava)t.T.pits.forEach(p=>{if(p.x1<t.cam.x||p.x0>t.cam.x+vw)return;const gg=cx.createLinearGradient(0,p.top+40,0,p.top+130);gg.addColorStop(0,"#ffb703");gg.addColorStop(1,"#d00000");cx.fillStyle=gg;cx.fillRect(p.x0,p.top+50+Math.sin(t.time*3)*3,p.x1-p.x0,200);});
+  if(L.arena){/* flat arena floor; objects are drawn on top and the track follows their tops */
+    const fg=cx.createLinearGradient(0,0,0,140);fg.addColorStop(0,"#d9dee6");fg.addColorStop(1,"#8d96a3");cx.fillStyle=fg;cx.fillRect(t.cam.x-50,0,vw+100,t.cam.y+vh+80);
+    cx.fillStyle="#5b6472";cx.fillRect(t.cam.x-50,0,vw+100,3);cx.fillStyle="rgba(255,255,255,.5)";for(let x=Math.floor(t.cam.x/90)*90;x<t.cam.x+vw+90;x+=90){cx.fillRect(x+((x/90)%3)*20,14+((x/90)%2)*12,36,2);}
+  }else{
   cx.beginPath();cx.moveTo(P[i0][0],P[i0][1]);for(let i=i0+1;i<=i1;i++)cx.lineTo(P[i][0],P[i][1]);
   cx.lineTo(P[i1][0],t.cam.y+vh+60);cx.lineTo(P[i0][0],t.cam.y+vh+60);cx.closePath();cx.fillStyle=L.gr;cx.fill();
   cx.strokeStyle=L.top;cx.lineWidth=7;cx.lineJoin="round";cx.beginPath();cx.moveTo(P[i0][0],P[i0][1]);for(let i=i0+1;i<=i1;i++)cx.lineTo(P[i][0],P[i][1]);cx.stroke();
-  cx.strokeStyle=L.dirt;cx.globalAlpha=.25;cx.lineWidth=2;for(let i=i0;i<=i1;i+=6){cx.beginPath();cx.moveTo(P[i][0],P[i][1]+16);cx.lineTo(P[i][0]+10,P[i][1]+24);cx.stroke();}cx.globalAlpha=1;
+  cx.strokeStyle=L.dirt;cx.globalAlpha=.25;cx.lineWidth=2;for(let i=i0;i<=i1;i+=6){cx.beginPath();cx.moveTo(P[i][0],P[i][1]+16);cx.lineTo(P[i][0]+10,P[i][1]+24);cx.stroke();}cx.globalAlpha=1;}
   /* gaps (holes you must jump) */
   if(!L.lava)t.T.pits.forEach(p=>{if(p.x1<t.cam.x||p.x0>t.cam.x+vw)return;const gg=cx.createLinearGradient(0,p.top,0,p.top+110);gg.addColorStop(0,"#2b2b2b");gg.addColorStop(1,"#050505");cx.fillStyle=gg;cx.fillRect(p.x0+6,p.top+4,p.x1-p.x0-12,108);});
   /* obstacles */
   t.T.obs.forEach(o=>{if(o.x1<t.cam.x-80||o.x0>t.cam.x+vw+80)return;drawOb(o);});
+  /* hint boards (like the old game's tutorial signs) */
+  t.T.hints.forEach(h=>{if(h.x<t.cam.x-200||h.x>t.cam.x+vw+200)return;cx.font="800 12px Montserrat,sans-serif";const lines=h.t.split("|"),w=Math.max(...lines.map(l=>cx.measureText(l).width))+20,hh=lines.length*16+12,y=groundY(h.x)-150;
+    cx.fillStyle="#333";cx.fillRect(h.x-2,y+hh,4,150-hh);cx.fillStyle="rgba(10,14,40,.85)";rr(h.x-w/2,y,w,hh,8);cx.fill();cx.strokeStyle="#ffbe0b";cx.lineWidth=2;cx.stroke();
+    cx.fillStyle="#fff";cx.textAlign="center";cx.textBaseline="middle";lines.forEach((l,i)=>cx.fillText(l,h.x,y+14+i*16));});
   /* wheelie warning signs */
   t.T.signs.forEach(sx=>{if(sx<t.cam.x-60||sx>t.cam.x+vw+60)return;const sy=groundY(sx);cx.fillStyle="#5c4033";cx.fillRect(sx-3,sy-70,6,70);
     cx.save();cx.translate(sx,sy-92);cx.rotate(Math.PI/4);cx.fillStyle="#ffbe0b";cx.fillRect(-24,-24,48,48);cx.strokeStyle="#2a1d00";cx.lineWidth=3;cx.strokeRect(-24,-24,48,48);cx.restore();
@@ -366,6 +379,22 @@ function draw(dt){
   cx.restore();
   if(t.state==="ride"&&t.T.gates[t.gi]){const d=Math.max(0,Math.round((t.T.gates[t.gi].x-t.f.x)/10));cx.fillStyle="rgba(0,0,0,.45)";rr(10,10,150,32,10);cx.fill();cx.fillStyle="#fff";cx.font="800 15px Montserrat,sans-serif";cx.textAlign="left";cx.textBaseline="middle";cx.fillText(`🚧 Gate ${t.gi+1}: ${d} m`,22,27);}
 }
+/* ---------- indoor arena background (night show, crowd, neon, scaffolding) ---------- */
+function arenaBG(t,L){
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#03040c");g.addColorStop(.55,"#0b1030");g.addColorStop(1,"#121a3f");cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  /* crowd stands */
+  const off=t.cam.x*.15;for(let row=0;row<5;row++){const y=14+row*13;for(let i=-1;i<W/9+2;i++){const wx=i*9-(off%9)+(row%2)*4,seed=Math.abs(Math.floor((i+Math.floor(off/9))*7.3+row*13))%11;
+      cx.fillStyle=seed<2?"#3a3f6b":seed<4?"#5a2a3a":seed<5?"#6b5a2a":"#1b1f3d";cx.beginPath();cx.arc(wx,y,4,0,6.283);cx.fill();}}
+  cx.fillStyle="#0a0d22";cx.fillRect(0,76,W,10);
+  /* camera flashes */for(let i=0;i<3;i++){const fx=((i*397+Math.floor(t.time*1.3)*173)%W),fy=14+((i*29+Math.floor(t.time*1.3)*11)%52);if((Math.floor(t.time*3)+i)%5===0){cx.fillStyle="rgba(255,255,255,.9)";cx.beginPath();cx.arc(fx,fy,2.5,0,6.283);cx.fill();}}
+  /* spotlights */for(let i=0;i<4;i++){const lx=((i*340-t.cam.x*.1)%1360+1360)%1360-120;const gr=cx.createRadialGradient(lx,96,2,lx,96,60);gr.addColorStop(0,"rgba(120,150,255,.6)");gr.addColorStop(1,"rgba(120,150,255,0)");cx.fillStyle=gr;cx.beginPath();cx.arc(lx,96,60,0,6.283);cx.fill();}
+  /* neon sign */{const nx=((W*.55-t.cam.x*.12)%(W*1.6)+W*1.6)%(W*1.6)-W*.2;cx.save();cx.font="italic 700 34px 'Brush Script MT','Segoe Script',cursive";cx.textAlign="left";cx.textBaseline="middle";
+    cx.shadowColor="#3a86ff";cx.shadowBlur=18;cx.fillStyle="#7fb2ff";cx.fillText("Twelve Tenses",nx,112);cx.shadowBlur=6;cx.fillStyle="#d6e6ff";cx.fillText("Twelve Tenses",nx,112);cx.restore();}
+  /* background scaffolding and wooden posts */
+  const o2=t.cam.x*.45;for(let i=-1;i<W/180+2;i++){const k=i+Math.floor(o2/180),x=i*180-(o2%180),hh=90+(Math.abs(k*37)%5)*22,base=H*.86;
+    if(Math.abs(k)%3===0){cx.strokeStyle="rgba(170,40,40,.55)";cx.lineWidth=3;cx.strokeRect(x,base-hh,70,hh);for(let y=base-hh+22;y<base;y+=22){cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+70,y);cx.stroke();}}
+    else if(Math.abs(k)%3===1){cx.fillStyle="rgba(90,60,35,.6)";cx.fillRect(x+20,base-hh-30,16,hh+30);cx.save();cx.translate(x+28,base-hh-30);cx.rotate(-.5);cx.fillRect(-6,-8,110,14);cx.restore();}}
+}
 /* ---------- obstacle pictures (the ground shape is already in the track; these just paint it) ---------- */
 function drawOb(o){
   const L=TR.lv;cx.save();cx.lineJoin="round";
@@ -384,7 +413,7 @@ function drawOb(o){
       cx.fillStyle="#555";cx.beginPath();cx.arc(ccx,ccy,6,0,6.283);cx.fill();cx.strokeStyle="#333";cx.lineWidth=2;cx.beginPath();cx.arc(ccx,ccy,11,0,6.283);cx.stroke();}}
   else if(o.k==="junk"){const y0=o.y;
     /* dark scrap behind and under the pile */
-    cx.fillStyle="#3b3530";cx.beginPath();cx.moveTo(o.x0,y0);for(let u=0;u<=o.x1-o.x0;u+=4)cx.lineTo(o.x0+u,y0-o.H(u)+3);cx.lineTo(o.x1,y0);cx.closePath();cx.fill();
+    if(!TR.lv.arena){cx.fillStyle="#3b3530";cx.beginPath();cx.moveTo(o.x0,y0);for(let u=0;u<=o.x1-o.x0;u+=4)cx.lineTo(o.x0+u,y0-o.H(u)+3);cx.lineTo(o.x1,y0);cx.closePath();cx.fill();}
     clipUp(o.x0,o.x1,y0+1);
     o.items.forEach(it=>junkPic(it,o.x0,y0));}
   else if(o.k==="ramp"){const P=TR.T.pts;o.parts.forEach(([i0,i1])=>{
@@ -408,6 +437,30 @@ function drawOb(o){
   cx.restore();
 }
 function junkPic(it,X,Y){const[k]=it;
+  if(k==="bl"){const[,x0,hb,w,h]=it,x=X+x0,y=Y-hb-h;cx.fillStyle="#7a4a24";cx.fillRect(x,y,w,h);
+    for(let xx=x+2,i=0;xx<x+w-2;xx+=11,i++){cx.fillStyle=i%2?"#8d5a2e":"#9b6534";cx.fillRect(xx,y+3,9,h-3);}
+    cx.strokeStyle="rgba(40,20,5,.55)";cx.lineWidth=1.5;for(let xx=x+2;xx<x+w;xx+=11){cx.beginPath();cx.moveTo(xx+3,y+8);cx.quadraticCurveTo(xx+6,y+h*.5,xx+3,y+h-6);cx.stroke();}
+    cx.fillStyle="#b07a45";cx.fillRect(x-2,y,w+4,5);cx.strokeStyle="#4a2a10";cx.lineWidth=2;cx.strokeRect(x,y,w,h);return;}
+  if(k==="sc"){const[,x0,hb,w,h]=it,x=X+x0,y=Y-hb-h;cx.strokeStyle="#c0392b";cx.lineWidth=4;cx.lineCap="round";
+    const cols=Math.max(1,Math.round(w/60));for(let i=0;i<=cols;i++){const xx=x+3+(w-6)*i/cols;cx.beginPath();cx.moveTo(xx,y+4);cx.lineTo(xx,Y-hb);cx.stroke();}
+    for(let yy=y+4+22;yy<Y-hb-4;yy+=22){cx.beginPath();cx.moveTo(x+3,yy);cx.lineTo(x+w-3,yy);cx.stroke();}
+    cx.lineWidth=2;for(let i=0;i<cols;i++){const a0=x+3+(w-6)*i/cols,a1=x+3+(w-6)*(i+1)/cols;cx.beginPath();cx.moveTo(a0,y+4);cx.lineTo(a1,Y-hb);cx.stroke();}
+    cx.fillStyle="#6d6f75";cx.fillRect(x-3,y,w+6,6);cx.fillStyle="#9a9ca5";cx.fillRect(x-3,y,w+6,2);return;}
+  if(k==="pk"){const[,x0,h0,x1,h1]=it;cx.save();cx.lineCap="butt";cx.strokeStyle="#5e3a1a";cx.lineWidth=10;cx.beginPath();cx.moveTo(X+x0,Y-h0+5);cx.lineTo(X+x1,Y-h1+5);cx.stroke();
+    cx.strokeStyle="#a8743a";cx.lineWidth=7;cx.beginPath();cx.moveTo(X+x0,Y-h0+4);cx.lineTo(X+x1,Y-h1+4);cx.stroke();cx.strokeStyle="#c9945a";cx.lineWidth=2;cx.beginPath();cx.moveTo(X+x0,Y-h0+2);cx.lineTo(X+x1,Y-h1+2);cx.stroke();cx.restore();return;}
+  if(k==="lg"||k==="pp"){const[,x0,h0,x1,h1,r0]=it,r=r0||(k==="lg"?11:12),a=Math.atan2(-(h1-h0),x1-x0),nx=-Math.sin(a)*r,ny=Math.cos(a)*r;
+    const ax=X+x0+nx,ay=Y-h0+ny,bx=X+x1+nx,by=Y-h1+ny;cx.save();cx.lineCap="butt";
+    cx.strokeStyle=k==="lg"?"#6b4423":"#8c8f94";cx.lineWidth=2*r;cx.beginPath();cx.moveTo(ax,ay);cx.lineTo(bx,by);cx.stroke();
+    cx.strokeStyle=k==="lg"?"#8b5a2b":"#a9adb3";cx.lineWidth=r;cx.beginPath();cx.moveTo(ax-nx*.35,ay-ny*.35);cx.lineTo(bx-nx*.35,by-ny*.35);cx.stroke();
+    if(k==="lg"){cx.strokeStyle="rgba(40,20,5,.5)";cx.lineWidth=1.5;const L=Math.hypot(bx-ax,by-ay);for(let d=10;d<L-6;d+=17){const px=ax+(bx-ax)*d/L,py=ay+(by-ay)*d/L;cx.beginPath();cx.moveTo(px-nx*.8,py-ny*.8);cx.lineTo(px+(bx-ax)/L*9-nx*.2,py+(by-ay)/L*9-ny*.2);cx.stroke();}}
+    [[ax,ay],[bx,by]].forEach(([ex,ey],i)=>{cx.fillStyle=k==="lg"?"#d9a066":"#c4c7cc";cx.beginPath();cx.ellipse(ex,ey,r*.45,r,a,0,6.283);cx.fill();cx.strokeStyle=k==="lg"?"#8b5a2b":"#7a7d82";cx.lineWidth=1.5;cx.beginPath();cx.ellipse(ex,ey,r*.25,r*.55,a,0,6.283);cx.stroke();});
+    cx.restore();return;}
+  if(k==="tt"){const[,x0,hb,n]=it;for(let i=0;i<n;i++){const x=X+x0,y=Y-hb-(i+1)*30;cx.fillStyle="#151515";rr(x,y,96,30,12);cx.fill();
+      cx.fillStyle="#2a2a2a";for(let tx=x+6;tx<x+90;tx+=9){cx.beginPath();cx.moveTo(tx,y+3);cx.lineTo(tx+5,y+3);cx.lineTo(tx+2,y+11);cx.closePath();cx.fill();cx.beginPath();cx.moveTo(tx,y+27);cx.lineTo(tx+5,y+27);cx.lineTo(tx+2,y+19);cx.closePath();cx.fill();}
+      cx.fillStyle="#3b3b3b";cx.fillRect(x+10,y+13,76,4);}return;}
+  if(k==="br"){const[,x0,hb,r]=it,ccx=X+x0+r,ccy=Y-hb-r;cx.fillStyle="#5c3a1e";cx.beginPath();cx.arc(ccx,ccy,r,0,6.283);cx.fill();
+    cx.fillStyle="#8b5a2b";cx.beginPath();cx.arc(ccx,ccy,r*.78,0,6.283);cx.fill();cx.strokeStyle="#e9c46a";cx.lineWidth=3;cx.beginPath();cx.arc(ccx,ccy,r-2,0,6.283);cx.stroke();
+    cx.strokeStyle="#5c3a1e";cx.lineWidth=1.5;for(let a=0;a<3.14;a+=.8){cx.beginPath();cx.moveTo(ccx+Math.cos(a)*r*.75,ccy+Math.sin(a)*r*.75);cx.lineTo(ccx-Math.cos(a)*r*.75,ccy-Math.sin(a)*r*.75);cx.stroke();}return;}
   if(k==="car"){const[,x0,hb,col,flip]=it,bx=X+x0,by=Y-hb,P=u=>flip?bx+124-u:bx+u;
     cx.fillStyle=col;cx.beginPath();CARP.forEach(([u,v],i)=>{i?cx.lineTo(P(u),by-v):cx.moveTo(P(u),by-v);});cx.closePath();cx.fill();
     cx.strokeStyle="rgba(0,0,0,.45)";cx.lineWidth=2;cx.stroke();
@@ -418,9 +471,14 @@ function junkPic(it,X,Y){const[k]=it;
     cx.strokeStyle="rgba(0,0,0,.3)";cx.lineWidth=2;cx.beginPath();cx.moveTo(P(4),by-16);cx.lineTo(P(120),by-16);cx.moveTo(P(62),by-28);cx.lineTo(P(62),by-6);cx.stroke();
     /* flat wheels */[24,100].forEach(u=>{cx.fillStyle="#1d1d1d";cx.beginPath();cx.ellipse(P(u),by-9,12,10,0,0,6.283);cx.fill();cx.fillStyle="#6d6d6d";cx.beginPath();cx.arc(P(u),by-9,4,0,6.283);cx.fill();});}
   else if(k==="ty"){const[,x0,hb,r,sk]=it,ccx=X+x0+r,ccy=Y-hb-r+sk;cx.fillStyle="#1d1d1d";cx.beginPath();cx.arc(ccx,ccy,r,0,6.283);cx.fill();
+    if(r>24){cx.fillStyle="#111";for(let a=0;a<6.28;a+=.32){cx.save();cx.translate(ccx+Math.cos(a)*(r-3),ccy+Math.sin(a)*(r-3));cx.rotate(a);cx.fillRect(-3,-5,7,10);cx.restore();}
+      cx.strokeStyle="#333";cx.lineWidth=2;cx.beginPath();cx.arc(ccx,ccy,r*.72,0,6.283);cx.stroke();}
     cx.strokeStyle="#3a3a3a";cx.lineWidth=3;for(let a=0;a<6.28;a+=.45){cx.beginPath();cx.moveTo(ccx+Math.cos(a)*(r-1),ccy+Math.sin(a)*(r-1));cx.lineTo(ccx+Math.cos(a)*(r-5),ccy+Math.sin(a)*(r-5));cx.stroke();}
     cx.fillStyle="#555";cx.beginPath();cx.arc(ccx,ccy,r*.45,0,6.283);cx.fill();cx.fillStyle="#2b2b2b";cx.beginPath();cx.arc(ccx,ccy,r*.2,0,6.283);cx.fill();}
   else if(k==="ts"){const[,x0,hb,n]=it;for(let i=0;i<n;i++){const y=Y-hb-(i+1)*14;cx.fillStyle="#1d1d1d";rr(X+x0,y,44,14,6);cx.fill();cx.fillStyle="#3a3a3a";cx.fillRect(X+x0+6,y+5,32,4);}}
+  else if(k==="dr"&&TR.lv.arena){const[,x0,hb]=it,x=X+x0,y=Y-hb-40;cx.fillStyle="#6b4423";rr(x,y,30,40,5);cx.fill();
+    for(let i=0;i<4;i++){cx.fillStyle=i%2?"#8b5a2b":"#7a4b26";cx.fillRect(x+2+i*6.5,y+2,6,36);}
+    cx.fillStyle="#e9c46a";cx.fillRect(x,y+7,30,4);cx.fillRect(x,y+29,30,4);cx.fillStyle="#3d2a14";cx.fillRect(x,y+18,30,3);cx.fillStyle="#a07040";cx.fillRect(x+1,y,28,3);}
   else if(k==="dr"){const[,x0,hb]=it,c=["#c0392b","#2980b9","#27ae60","#f39c12"][Math.abs(Math.round((X+x0+hb)/31))%4],x=X+x0,y=Y-hb-40;
     cx.fillStyle=c;rr(x,y,30,40,4);cx.fill();cx.strokeStyle="rgba(0,0,0,.4)";cx.lineWidth=2;cx.stroke();cx.fillStyle="rgba(0,0,0,.25)";cx.fillRect(x,y+12,30,3);cx.fillRect(x,y+26,30,3);
     cx.fillStyle="rgba(120,60,20,.5)";cx.fillRect(x+4,y+30,10,6);cx.fillStyle="rgba(255,255,255,.3)";cx.fillRect(x+5,y+3,4,34);}
