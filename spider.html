@@ -141,6 +141,56 @@ input{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border-radius:1
 <script>
 {
 const D=[
+['football','Football',[null,'Football','Do you like football? Which team do you support, and why?',[
+ ['Supports a team','My team','Tell me about your team. Who is the best player right now, and what makes them special?',[
+  ['A star player','Being a star','Would you like to be a famous footballer? What would be the hardest part?'],
+  ['The whole team','Teamwork','Is it better to have one superstar or a team that works well together? Why?']]],
+ ['Plays football','Playing','Where and when do you play? Which position do you like, and why?',[
+  ['Plays for a team','Big match','Tell me about the most exciting match you’ve ever played.'],
+  ['Plays for fun','Getting better','Which skill would you most like to improve? How could you practise it?']]],
+ ['Watches big tournaments','World Cup','Which country do you think will win the next World Cup? Why?',[
+  ['Gives a reason','Hosting','Would you like your city to host a big tournament? What would be good and bad about it?'],
+  ['Not sure','Football money','Top players earn millions. Do you think they’re paid too much?']]]]]],
+['tech','Technology',[null,'Technology','Which piece of technology do you use most every day? What do you use it for?',[
+ ['Phone','Phones','How old should children be before they get their own phone? Why?',[
+  ['Younger','Apps','Which app couldn’t you live without? Convince me to download it.'],
+  ['Older','Screen-free day','Could you go a whole day without your phone? What would you do instead?']]],
+ ['Computer or console','Making things','Have you ever made something with technology, like a game, a video or a website? How?',[
+  ['Yes','Next project','If you had a month and any tools you wanted, what would you build?'],
+  ['Not yet','Coding at school','Should all students learn to code at school? Why or why not?']]],
+ ['AI tools','AI','Have you ever used AI for homework or for fun? What happened?',[
+  ['Finds it useful','AI and homework','Should students be allowed to use AI for homework? Where is the line?'],
+  ['Finds it worrying','Future jobs','Which jobs do you think AI will change most? Which will always need people?']]]]]],
+['culture','Culture',[null,'Culture','If a visitor came to your city for one day, where would you take them, and why?',[
+ ['Food','Food','Which local dish should every visitor try? Describe how it tastes.',[
+  ['Loves local food','Family dish','Is there a dish your family makes for special occasions? Tell me about it.'],
+  ['Prefers other food','Food from abroad','Which food from another country do you love? Where did you first try it?']]],
+ ['Festivals','Festivals','What’s your favourite festival or celebration? What do people do?',[
+  ['A traditional festival','Traditions','Which tradition would you keep forever, and which one could change?'],
+  ['A modern celebration','Birthdays','How do teenagers in your city celebrate birthdays?']]],
+ ['Famous places','Famous places','Which famous place in your city do you like most? What’s its story?',[
+  ['An old place','Old or new','Is it more important to protect old buildings or to build new ones?'],
+  ['A new place','In 20 years','How do you think your city will look in 20 years?']]]]]],
+['news','News',[null,'News','What’s an interesting news story you’ve heard about recently?',[
+ ['Science or tech news','Discoveries','Why is this story important? Who will it affect?',[
+  ['Good news','Good news','Why do you think people share bad news more than good news?'],
+  ['Worrying news','What next?','What do you think should happen next?']]],
+ ['Sports news','Sports news','What happened? Explain it to me like a sports reporter.',[
+  ['Exciting news','On TV','Give me a 30-second news report about it, as if you’re on TV.'],
+  ['A big argument','Fair or unfair?','Was the decision fair? What would you have done?']]],
+ ['Doesn’t follow news','Getting news','Where do young people get their news: TV, apps, friends or social media?',[
+  ['Social media','Fake news','How can you tell if a story online is true or fake?'],
+  ['Family or TV','Headlines','If you could write tomorrow’s headline, what good news would it say?']]]]]],
+['history','History',[null,'History','If you had a time machine, which time and place would you visit?',[
+ ['The past','The past','What do you think daily life was like there? What would you eat, wear and do?',[
+  ['Sounds exciting','Meet someone','Which famous person from history would you like to meet? What would you ask them?'],
+  ['Sounds hard','Then and now','What’s one thing from modern life you would miss most in the past?']]],
+ ['The future','The future','What do you think the world will be like in 100 years?',[
+  ['Better','Hopes','What’s one problem you hope people will have solved by then?'],
+  ['Worse','Worries','What worries you about the future? What could we do now to change it?']]],
+ ['Not sure','History class','What have you learned in history class recently? What surprised you most?',[
+  ['Found it interesting','Tell the story','Tell me the story as if I know nothing: what happened first, next and in the end?'],
+  ['Found it boring','Make it fun','How could teachers make history lessons more exciting?']]]]]],
 ['games','Games',[null,'Games','Do you play video games? What kind of games do you like?',[
  ['Plays a lot','Favourite game','What’s your favourite game right now? Explain how to play it to someone who has never tried it.',[
   ['Plays with friends online','Playing together','Do you prefer playing with friends or with strangers online? Why?'],
@@ -171,16 +221,6 @@ const D=[
  ['Technology or AI','Technology','Which invention couldn’t you live without? Why?',[
   ['Phone or internet','No internet','How would your day be different without the internet?'],
   ['Robots or AI','Robot helper','Would you like a robot to help you at home or at school? What jobs would it do?']]]]]],
-['history','History',[null,'History','If you had a time machine, which time and place would you visit?',[
- ['The past','The past','What do you think daily life was like there? What would you eat, wear and do?',[
-  ['Sounds exciting','Meet someone','Which famous person from history would you like to meet? What would you ask them?'],
-  ['Sounds hard','Then and now','What’s one thing from modern life you would miss most in the past?']]],
- ['The future','The future','What do you think the world will be like in 100 years?',[
-  ['Better','Hopes','What’s one problem you hope people will have solved by then?'],
-  ['Worse','Worries','What worries you about the future? What could we do now to change it?']]],
- ['Not sure','History class','What have you learned in history class recently? What surprised you most?',[
-  ['Found it interesting','Tell the story','Tell me the story as if I know nothing: what happened first, next and in the end?'],
-  ['Found it boring','Make it fun','How could teachers make history lessons more exciting?']]]]]],
 ['hobbies','Hobbies',[null,'Hobbies','What do you like doing in your free time?',[
  ['Something active','Getting active','How did you start this hobby? Who taught you?',[
   ['Does it with others','Team spirit','What do you like about doing it with other people?'],
@@ -319,7 +359,7 @@ $('#ncopy').onclick=async()=>{
 let armed=false;$('#nclear').onclick=()=>{if(!armed){armed=true;$('#nclear').textContent='Tap again to clear';setTimeout(()=>{armed=false;$('#nclear').textContent='Clear all'},2500);return}
   notes=[];save('sb-notes',notes);armed=false;$('#nclear').textContent='Clear all';$('#out').hidden=true;renderNotes();renderCard()};
 
-topic('games');
+topic(D[0][0]);
 if(window.parent!==window)$('#tt-home').style.display='none';
 $('#tt-home').onclick=e=>{if(window.parent!==window){e.preventDefault();try{window.parent.postMessage({pq:'close'},'*')}catch(x){}}};
 }
