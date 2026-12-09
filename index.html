@@ -1502,6 +1502,31 @@ body{background:
 .ar-pad.pad-as{grid-template-columns:repeat(3,90px);grid-template-areas:"l f r"}
 .ar-pad.pad-as [data-d=up],.ar-pad.pad-as [data-d=down]{display:none}
 .ar-stage.shake{animation:arShake .35s}
+/* ---- Trial Bike ---- */
+#tr-ui{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;z-index:4;background:rgba(5,8,30,.35);border-radius:18px;overflow:auto}
+#tr-ui.hidden{display:none}
+.tr-card{background:#fff;color:#14213d;border-radius:18px;padding:18px 20px;max-width:660px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.4);max-height:100%;overflow:auto}
+.tr-card h3{margin:0 0 4px}
+.tr-gate{font-weight:900;color:#e63946;margin-bottom:4px}
+.tr-opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.tr-opt{display:flex!important;align-items:center;gap:10px;text-align:left;border:3px solid var(--c)!important;background:#fff!important;color:#14213d!important;border-radius:14px!important;padding:10px 12px!important;font-weight:800;font-size:17px;min-height:52px;cursor:pointer;box-shadow:none!important;width:auto!important;margin:0!important}
+.tr-opt b{background:var(--c);color:#fff;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:14px}
+.tr-opt.gone{opacity:.35;text-decoration:line-through}.tr-opt.right{background:#d8f5e3!important;border-color:#2b9348!important}
+.tr-fb{margin-top:10px;font-weight:800;color:#5a6478}.tr-fb.ok{color:#2b9348}.tr-fb.no{color:#d6246e}
+.tr-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.tr-lv{display:flex!important;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:linear-gradient(160deg,var(--a),var(--b))!important;color:#fff!important;border:0!important;border-radius:14px!important;padding:12px!important;min-height:110px;cursor:pointer;text-shadow:0 1px 3px rgba(0,0,0,.55);width:auto!important;margin:0!important;box-shadow:none!important}
+.tr-lv[disabled]{filter:grayscale(.9);opacity:.55;cursor:not-allowed}
+.tr-lv .tr-e{font-size:30px}.tr-lv small{font-weight:700}
+.tr-stars{font-size:46px;color:#ffbe0b;letter-spacing:4px;line-height:1.1}.tr-stars span{color:#cfd4e0}
+.tr-note{color:#5a6478;font-size:14px}
+.ar-pad [data-d=gas],.ar-pad [data-d=brake]{display:none}
+.ar-pad.pad-at{grid-template-columns:repeat(2,minmax(56px,76px)) minmax(0,1fr) repeat(2,minmax(56px,76px));grid-template-areas:"l r . b g";width:100%;max-width:560px}
+.ar-pad.pad-at [data-d=up],.ar-pad.pad-at [data-d=down],.ar-pad.pad-at [data-d=fire]{display:none}
+.ar-pad.pad-at [data-d=gas],.ar-pad.pad-at [data-d=brake]{display:block}
+@media (pointer:coarse){.ar-pad.pad-at{display:grid}}
+@media (max-width:520px){.tr-opts{grid-template-columns:minmax(0,1fr)}.tr-opt{font-size:15px;min-height:44px}.tr-card{padding:14px}}
+.tile.t-ar5{--ac:#e63946}
+
 @media (max-width:600px){.ar-legend{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.ar-op{font-size:14px;padding-right:8px}.ar-q{padding:12px 14px}.ar-qt{font-size:18px}.ar-hud{font-size:16px}}
 @keyframes arShake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 
@@ -1693,6 +1718,7 @@ body{background:
     <button class="tile t-ar2" data-g="am"><span class="tag">Any questions · keys or swipe</span><div class="ic">👾</div><h3>Maze Chase</h3><p>Eat the right answer in the maze and keep away from the ghosts.</p></button>
     <button class="tile t-ar3" data-g="an"><span class="tag">Any questions · keys or swipe</span><div class="ic">🐍</div><h3>Snake</h3><p>Steer the snake to the right answer and grow longer. Don't hit your tail!</p></button>
     <button class="tile t-ar4" data-g="aw"><span class="tag">Any questions · click or tap</span><div class="ic">🔨</div><h3>Whack-a-Mole</h3><p>Moles pop up holding answers. Whack the right one, fast!</p></button>
+    <button class="tile t-ar5" data-g="at"><span class="tag">5 levels · keys or touch buttons</span><div class="ic">🏍️</div><h3>Trial Bike</h3><p>Balance your motorbike over hills, ramps and jumps. Answer a question to open each gate!</p></button>
   </div></div>
 
   <div class="hsec hidden" data-door="games"><h2>⚡ Quick practice <small>one student</small></h2><div class="tiles4">
@@ -1787,12 +1813,12 @@ body{background:
   <div class="topbar"><div class="chips"><span class="chip gold" id="ar-chip"></span><span class="chip" id="ar-gchip"></span></div>
     <div class="chips"><button class="btn" id="ar-pause">⏸ Pause</button><button class="btn soundBtn">🔊 Sound on</button><button class="btn quitBtn">Quit to menu</button></div></div>
   <div class="ar-wrap">
-    <div class="ar-hud"><span id="ar-lives"></span><span>🔥 <b id="ar-streak">0</b> <span class="ar-m" id="ar-mult">×1</span></span><span>⭐ <b id="ar-score">0</b></span></div>
+    <div class="ar-hud" id="ar-hud"><span id="ar-lives"></span><span>🔥 <b id="ar-streak">0</b> <span class="ar-m" id="ar-mult">×1</span></span><span>⭐ <b id="ar-score">0</b></span></div>
     <div class="ar-q" id="ar-q"></div>
     <div class="ar-flash" id="ar-flash"></div>
     <div class="ar-tbar" id="ar-tbar"><i id="ar-timer"></i></div>
     <div class="ar-stage" id="ar-stage"><canvas id="ar-cv"></canvas><div id="ar-holes"></div><div class="ar-msg hidden" id="ar-msg"></div></div>
-    <div class="ar-pad" id="ar-pad"><button class="btn" data-d="up" style="grid-area:u" aria-label="Up">▲</button><button class="btn" data-d="left" style="grid-area:l" aria-label="Left">◀</button><button class="btn gold" data-d="fire" style="grid-area:f" aria-label="Fire">🔥</button><button class="btn" data-d="down" style="grid-area:d" aria-label="Down">▼</button><button class="btn" data-d="right" style="grid-area:r" aria-label="Right">▶</button></div>
+    <div class="ar-pad" id="ar-pad"><button class="btn" data-d="up" style="grid-area:u" aria-label="Up">▲</button><button class="btn" data-d="left" style="grid-area:l" aria-label="Left">◀</button><button class="btn gold" data-d="fire" style="grid-area:f" aria-label="Fire">🔥</button><button class="btn" data-d="down" style="grid-area:d" aria-label="Down">▼</button><button class="btn" data-d="right" style="grid-area:r" aria-label="Right">▶</button><button class="btn" data-d="brake" style="grid-area:b" aria-label="Brake">🛑</button><button class="btn gold" data-d="gas" style="grid-area:g" aria-label="Gas">⛽</button></div>
     <div class="keys" id="ar-keys"></div>
   </div>
 </section>
@@ -16699,7 +16725,8 @@ if(CUR==="home")hubRender();
 document.documentElement.classList.add("tt-ready");
 (function(){const l=document.getElementById("tt-load");if(l)l.remove();})();
 </script>
-<script src="arcade.js?v=1"></script>
+<script src="arcade.js?v=2"></script>
+<script src="trials.js?v=1"></script>
 
 </body>
 </html>

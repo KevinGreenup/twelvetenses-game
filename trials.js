@@ -1,0 +1,268 @@
+/* ================= ARCADE: TRIAL BIKE =================
+   Ride a motorbike over 5 levels of hills, ramps, steps and jumps. Gates stop the bike:
+   answer the question to open them. Crashes send you back to the last gate (a "fault").
+   Uses the Arcade screen (#ar-game) from index.html and the helpers from the main scripts. */
+(function(){
+const COL=["#ff4d6d","#3a86ff","#ffbe0b","#06d6a0"],LET="ABCD";
+const LEVELS=[
+ {n:"Grassland",e:"🌳",sky:["#7cc7ff","#e3f5ff"],hill:"#9ed57a",gr:"#5fa83f",top:"#3f8a2a",dirt:"#7a5230",grip:1,
+  ops:[["f",420],["h",500,50],["g"],["b",360,3,14],["h",600,90],["g"],["s",400,-90],["f",200],["s",400,90],["g"],["r",240,40],["f",320],["h",500,60],["g"],["f",200],["e"]]},
+ {n:"Desert",e:"🌵",sky:["#ffb35c","#fff1cf"],hill:"#f2c98b",gr:"#e3b26a",top:"#c98f3e",dirt:"#a8743a",grip:.95,
+  ops:[["f",420],["h",600,110],["g"],["r",260,50],["f",300],["h",700,130],["g"],["b",500,5,20],["s",500,-110],["g"],["r",280,55],["f",260],["s",500,110],["h",500,90],["g"],["b",400,4,22],["g"],["f",200],["e"]]},
+ {n:"City",e:"🏙️",sky:["#5b6cff","#c9d3ff"],hill:"#7b84b8",gr:"#5c6270",top:"#3a3f4a",dirt:"#4a4f5c",grip:1,
+  ops:[["f",420],["st",26],["f",170],["st",26],["f",200],["st",-52],["f",120],["g"],["b",300,3,20],["r",240,45],["f",280],["g"],["st",30],["f",150],["st",30],["f",150],["st",-60],["f",160],["g"],["h",500,80],["b",300,4,18],["g"],["r",280,55],["f",260],["g"],["f",200],["e"]]},
+ {n:"Snow",e:"❄️",sky:["#9fc6e8","#f2f8ff"],hill:"#dbe8f5",gr:"#eef5fb",top:"#b9d3ea",dirt:"#8fa9c2",grip:.82,
+  ops:[["f",420],["h",600,110],["g"],["s",500,-120],["f",160],["s",500,120],["g"],["f",120],["h",700,110],["b",400,4,18],["g"],["r",280,60],["f",320],["h",760,135],["g"],["s",450,-110],["st",30],["f",160],["s",500,140],["g"],["f",200],["e"]]},
+ {n:"Volcano",e:"🌋",sky:["#3a0d12","#c2410c"],hill:"#5a1a14",gr:"#3b2a26",top:"#1f1513",dirt:"#2a1c19",grip:1,lava:true,
+  ops:[["f",420],["h",500,80],["g"],["rj",260,50],["p",60,90],["f",320],["g"],["b",400,4,22],["f",260],["rj",280,55],["p",66,100],["f",320],["g"],["h",600,130],["st",32],["f",140],["st",-64],["f",140],["g"],["f",200],["rj",300,62],["p",76,110],["f",320],["g"],["s",500,-130],["s",500,130],["g"],["f",200],["e"]]}];
+const G=1150,R=17,WB=68,ACC=950,VMAX=560,DT=1/120;
+let TR=null,raf=0;
+window.TT_TRIALS=()=>TR; /* for testing */
+NG_QUIT.push(()=>{TR=null;cancelAnimationFrame(raf);ui(null);});
+
+GAMES.at={name:"Trial Bike",icon:"🏍️",aud:true,bg:"ar-bg",solo:true,start:()=>trStart()};
+HOWTO.at={icon:"🏍️",title:"How to play: Trial Bike",steps:[
+  ["⛽","<b>↑</b> or <b>W</b> = gas. <b>↓</b> or <b>S</b> = brake (hold to go backwards)."],
+  ["⚖️","<b>←</b> or <b>A</b> = lean back. <b>→</b> or <b>D</b> = lean forward. Lean to land on your wheels!"],
+  ["🚧","At each <b>gate</b>, answer the question to open it (or press <b>1–4</b>). A wrong answer adds <b>5 seconds</b>."],
+  ["💥","Hit your head and it's a <b>fault</b>: you go back to the last gate. Press <b>R</b> to restart from the gate."],
+  ["⭐","Finish with no faults and every gate right first time for <b>3 stars</b>. Stars unlock the next level!"]]};
+
+/* ---------- progress ---------- */
+const prog=()=>store.get("tr-prog",{open:1,best:{}});
+const saveProg=p=>store.set("tr-prog",p);
+
+/* ---------- terrain ---------- */
+function build(L){
+  const pts=[[-400,0]],gates=[],pits=[];let x=0,y=0,end=0;
+  const seg=(len,f)=>{const n=Math.max(2,Math.round(len/8)),x0=x,y0=y;for(let i=1;i<=n;i++){const t=i/n;pts.push([x0+len*t,y0+f(t)]);}x=x0+len;y=y0+f(1);};
+  pts.push([0,0]);
+  L.ops.forEach(o=>{const[k,a,b,c]=o;
+    if(k==="f")seg(a,()=>0);
+    else if(k==="h")seg(a,t=>-b*(1-Math.cos(2*Math.PI*t))/2);
+    else if(k==="s")seg(a,t=>b*t*t*(3-2*t));
+    else if(k==="r"){seg(a,t=>-b*t*t);seg(b*2.6,t=>b*t*t*(3-2*t));}
+    else if(k==="rj"){seg(a,t=>-b*t*t);seg(14,t=>b*t);}
+    else if(k==="b")seg(a,t=>-c*Math.abs(Math.sin(b*Math.PI*t)));
+    else if(k==="st")seg(Math.max(26,Math.abs(a)*1.15),t=>-a*t*t*(3-2*t));
+    else if(k==="p"){const top=y;seg(12,t=>b*t);const x0=x;seg(a,()=>0);pits.push({x0:x0-12,x1:x+12,top});seg(12,t=>-b*t);}
+    else if(k==="g"){seg(110,()=>0);gates.push({x,y,open:false,lift:0});seg(150,()=>0);}
+    else if(k==="e"){seg(200,()=>0);end=x;seg(700,()=>0);}
+  });
+  return {pts,gates,pits,end,maxY:Math.max(...pts.map(p=>p[1]))};
+}
+function idx(x){const P=TR.T.pts;let lo=0,hi=P.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(P[m][0]<=x)lo=m;else hi=m;}return lo;}
+function groundY(x){const P=TR.T.pts,i=idx(x),a=P[i],b=P[Math.min(i+1,P.length-1)];const t=b[0]===a[0]?0:(x-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*Math.max(0,Math.min(1,t));}
+function closest(cx,cy){
+  const P=TR.T.pts,i=idx(cx);let best=null,bd=1e9;
+  for(let j=Math.max(0,i-8);j<Math.min(P.length-1,i+8);j++){
+    const[ax,ay]=P[j],[bx,by]=P[j+1],dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?((cx-ax)*dx+(cy-ay)*dy)/l:0;t=Math.max(0,Math.min(1,t));
+    const px=ax+t*dx,py=ay+t*dy,d=Math.hypot(cx-px,cy-py);if(d<bd){bd=d;best=[px,py];}}
+  return {d:bd,x:best[0],y:best[1]};
+}
+
+/* ---------- bike ---------- */
+function place(x){
+  const gy=Math.min(groundY(x),groundY(x+WB));const p=(px,py)=>({x:px,y:py,px:px,py:py});
+  TR.r=p(x,gy-R-2);TR.f=p(x+WB,gy-R-2);TR.h=p(x+WB*.42,gy-R-66);
+  TR.L={rf:WB,rh:Math.hypot(WB*.42,64),fh:Math.hypot(WB*.58,64)};TR.rot=[TR.rot?TR.rot[0]:0,TR.rot?TR.rot[1]:0];
+}
+function step(){
+  const t=TR,K=t.keys,grip=t.lv.grip;
+  const ang=Math.atan2(t.f.y-t.r.y,t.f.x-t.r.x),px=-Math.sin(ang),py=Math.cos(ang); /* perpendicular, pointing "down" for a level bike */
+  const air=!t.gr[0]&&!t.gr[1],lean=(K.back?-1:0)+(K.fwd?1:0),la=(air?1500:820)*lean*DT*DT;
+  /* lean back (-1): front up, rear down */
+  t.f.x+=px*la;t.f.y+=py*la;t.r.x-=px*la;t.r.y-=py*la;
+  [t.r,t.f,t.h].forEach(p=>{const vx=(p.x-p.px)*.9995,vy=(p.y-p.py)*.9995;p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+G*DT*DT;});
+  for(let k=0;k<6;k++){con(t.r,t.f,t.L.rf,1);con(t.r,t.h,t.L.rh,.55);con(t.f,t.h,t.L.fh,.55);
+    wheel(t.r,0);wheel(t.f,1);}
+  /* drive */
+  if(t.gr[0]){const tx=t.tan[0][0],ty=t.tan[0][1],vt=((t.r.x-t.r.px)*tx+(t.r.y-t.r.py)*ty)/DT;
+    if(K.gas&&vt<VMAX){const a=ACC*grip*DT*DT;t.r.x+=tx*a;t.r.y+=ty*a;}
+    if(K.brake){[0,1].forEach(i=>{const p=i?t.f:t.r;if(!t.gr[i])return;const vx=p.x-p.px,vy=p.y-p.py,v2=(vx*tx+vy*ty);
+      if(v2>.05){p.px+=tx*v2*.06*grip;p.py+=ty*v2*.06*grip;}else if(!K.gas&&v2>-2){const a=-ACC*.3*grip*DT*DT;p.x+=tx*a;p.y+=ty*a;}});}}
+  /* wheels spin */
+  [t.r,t.f].forEach((p,i)=>{const d=(p.x-p.px);t.rot[i]+=(t.gr[i]?d:(i===0&&K.gas?6:d*.5))/R;});
+  /* crash checks */
+  const hc=closest(t.h.x,t.h.y);if(hc.d<13)return crash("Ouch! Head first 💥");
+  for(const p of t.T.pits)if(t.r.x>p.x0&&t.r.x<p.x1&&t.r.y>p.top+40)return crash(t.lv.lava?"Into the lava! 🔥":"Into the hole!");
+  if(t.r.y>t.T.maxY+600)return crash("Off the track!");
+  /* gates */
+  const g=t.T.gates[t.gi];
+  if(g&&!g.open&&t.f.x+R>=g.x-6){[t.r,t.f,t.h].forEach(p=>{p.px=p.x;p.py=p.y;});gateAsk();}
+  if(t.r.x>t.T.end&&!t.done)finish();
+}
+function con(a,b,L,s){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,k=(d-L)/d*.5*s;a.x+=dx*k;a.y+=dy*k;b.x-=dx*k;b.y-=dy*k;}
+function wheel(p,i){
+  const c=closest(p.x,p.y);
+  if(c.d<R+.5){const nx=(p.x-c.x)/(c.d||1),ny=(p.y-c.y)/(c.d||1);p.x=c.x+nx*R;p.y=c.y+ny*R;
+    let vx=p.x-p.px,vy=p.y-p.py;const vn=vx*nx+vy*ny;if(vn<0){vx-=nx*vn*1.15;vy-=ny*vn*1.15;}
+    p.px=p.x-vx;p.py=p.y-vy;TR.gr[i]=true;TR.tan[i]=[-ny,nx];TR.grT[i]=6;}
+  else if(TR.grT[i]>0){TR.grT[i]--;if(!TR.grT[i])TR.gr[i]=false;}
+}
+function crash(msg){
+  const t=TR;if(t.crashed)return;t.crashed=true;t.faults++;sfx.wrong();
+  for(let i=0;i<26;i++){const a=Math.random()*6.283,v=80+Math.random()*200;t.parts.push({x:t.h.x,y:t.h.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,life:.8,col:t.lv.lava?"#ff7b00":"#ffd166"});}
+  flash("💥 "+msg+" Fault +1","no");hud();
+  const tok=t.tok;setTimeout(()=>{if(TR&&TR.tok===tok){respawn();TR.crashed=false;}},1100);
+}
+function respawn(){const t=TR;place(t.cp);t.keys={};flash("Back to the last gate. Go!","");}
+
+/* ---------- gates & questions ---------- */
+function gateAsk(){
+  const t=TR;if(t.state==="gate")return;t.state="gate";t.keys={};
+  const q=ngQ(t.P);q.gone=new Set();t.q=q;t.qStart=now();
+  renderQ();
+}
+function renderQ(fb){
+  const q=TR.q,txt=esc(q.q).replace(/_{3,}/,`<span class="ar-gap">${fb==="ok"?esc(q.o[0]):"?"}</span>`);
+  ui(`<div class="tr-card"><div class="tr-gate">🚧 Gate ${TR.gi+1} of ${TR.T.gates.length}</div><div class="ar-cat">${qCatHTML(q.c)}</div>
+    <div class="ar-qt">${q.p?`<span class="ar-pic">${q.p}</span>`:""}${txt}</div>
+    <div class="tr-opts">${q.order.map((oi,k)=>`<button class="tr-opt ${q.gone.has(k)?"gone":""} ${fb==="ok"&&oi===0?"right":""}" data-k="${k}" style="--c:${COL[k]}" ${q.gone.has(k)||fb==="ok"?"disabled":""}><b>${k+1}</b>${esc(q.o[oi])}</button>`).join("")}</div>
+    <div class="tr-fb ${fb||""}">${fb==="ok"?"✔ Correct! The gate is opening…":fb==="no"?"✘ Not that one. +5 seconds. Try again!":"Answer to open the gate · keys 1–4"}</div></div>`);
+  document.querySelectorAll("#tr-ui .tr-opt").forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+}
+function answer(k){
+  const t=TR;if(!t||t.state!=="gate"||!t.q||t.q.gone.has(k)||t.q.done)return;
+  const q=t.q,oi=q.order[k],ok=oi===0;
+  if(!q.tried){q.tried=true;t.asked++;try{qLog(q,ok,q.o[oi]);}catch(e){}}
+  if(ok){q.done=true;if(!q.miss)t.right++;sfx.correct();renderQ("ok");
+    const g=t.T.gates[t.gi],tok=t.tok;setTimeout(()=>{if(!TR||TR.tok!==tok)return;g.open=true;t.gi++;t.cp=g.x+40;t.state="ride";ui(null);flash(`Gate ${t.gi} open! ${t.gi<t.T.gates.length?"Next gate ahead…":"Now ride to the finish! 🏁"}`,"ok");hud();},800);}
+  else{q.miss=true;q.gone.add(k);t.pen+=5;sfx.wrong();if(!q.wl){q.wl=true;t.wrong.push({q:q.q,your:q.o[oi],ans:q.o[0]});}renderQ("no");hud();}
+}
+
+/* ---------- start, level select, finish ---------- */
+function trStart(){
+  cancelAnimationFrame(raf);
+  TR={tok:Date.now(),P:qMC(),lv:null,state:"menu",keys:{},parts:[]};
+  $("ar-chip").textContent=TR.P.label;$("ar-gchip").textContent="🏍️ Trial Bike";
+  $("ar-stage").className="ar-stage ar-at";$("ar-pad").className="ar-pad pad-at";$("ar-tbar").style.display="none";$("ar-q").style.display="none";
+  $("ar-keys").textContent="Keyboard: ↑ gas · ↓ brake · ← → lean · R restart from gate · P pause";
+  show("ar-game");$("ar-msg").classList.add("hidden");
+  $("ar-hud").innerHTML=`<span id="tr-h1"></span><span id="tr-h2"></span><span id="tr-h3"></span>`;
+  size();menu();raf=requestAnimationFrame(loop);
+}
+function menu(){
+  const p=prog();TR.state="menu";flash("Choose a level","");
+  $("tr-h1").textContent="🏍️ Trial Bike";$("tr-h2").textContent="";$("tr-h3").textContent=`⭐ ${Object.values(p.best).reduce((s,b)=>s+(b.stars||0),0)} / ${LEVELS.length*3}`;
+  ui(`<div class="tr-card tr-menu"><h3>Choose a level</h3><div class="tr-levels">${LEVELS.map((L,i)=>{const b=p.best[i+1],open=i+1<=p.open;
+    return `<button class="tr-lv" data-l="${i+1}" ${open?"":"disabled"} style="--a:${L.sky[0]};--b:${L.gr}"><span class="tr-e">${open?L.e:"🔒"}</span><b>${i+1} · ${L.n}</b><small>${b?"★".repeat(b.stars)+"☆".repeat(3-b.stars)+" · "+fmt(b.time):open?"Not played yet":"Finish level "+i+" to unlock"}</small></button>`;}).join("")}</div>
+    <p class="tr-note">${LEVELS[0].ops.filter(o=>o[0]==="g").length}–${LEVELS[4].ops.filter(o=>o[0]==="g").length} gates per level. Each gate asks a question from your chosen set.</p></div>`);
+  document.querySelectorAll("#tr-ui .tr-lv").forEach(b=>b.onclick=()=>play(+b.dataset.l));
+}
+function play(n){
+  const t=TR;t.n=n;t.lv=LEVELS[n-1];t.T=build(t.lv);t.gi=0;t.cp=60;t.faults=0;t.pen=0;t.right=0;t.asked=0;t.wrong=[];t.done=false;t.crashed=false;
+  t.state="ride";t.time=0;t.gr=[false,false];t.grT=[0,0];t.tan=[[1,0],[1,0]];t.rot=[0,0];t.parts=[];t.tok=Date.now();
+  place(60);t.cam={x:0,y:-200};ui(null);flash(`${t.lv.e} Level ${n}: ${t.lv.n}. Hold ↑ for gas!`,"");hud();
+}
+function finish(){
+  const t=TR;t.done=true;t.state="end";sfx.win();
+  const total=t.time+t.pen,gates=t.T.gates.length,stars=(t.faults===0&&t.right===gates)?3:(t.faults<=2&&t.right>=gates-1)?2:1;
+  const p=prog(),b=p.best[t.n],pb=!b||total<b.time;p.best[t.n]={time:b?Math.min(b.time,total):total,stars:Math.max(stars,b?b.stars:0)};
+  if(t.n<LEVELS.length&&p.open<t.n+1)p.open=t.n+1;saveProg(p);
+  const coins=t.right*5+stars*5;try{pqPay("Trial Bike",[{name:"You",score:stars*100+t.right*10,coins}]);}catch(e){}
+  ui(`<div class="tr-card tr-end"><h3>🏁 ${t.lv.e} ${t.lv.n} complete!</h3><div class="tr-stars">${"★".repeat(stars)}<span>${"☆".repeat(3-stars)}</span></div>
+    <p><b>${fmt(total)}</b>${t.pen?` (including +${t.pen}s for wrong answers)`:""}${pb?" · 🏅 best time!":""}</p>
+    <p>💥 ${t.faults} fault${t.faults===1?"":"s"} · 🚧 ${t.right} / ${gates} gates right first time</p>
+    ${stars<3?`<p class="tr-note">For 3 stars: no faults and every gate right first time.</p>`:""}${reviewHTML(t.wrong)}
+    <div class="row"><button class="btn" id="tr-lvls">Levels</button><button class="btn" id="tr-retry">Try again</button>${t.n<LEVELS.length?`<button class="btn gold" id="tr-next">Next level ▶</button>`:""}</div></div>`);
+  $("tr-lvls").onclick=menu;$("tr-retry").onclick=()=>play(t.n);if($("tr-next"))$("tr-next").onclick=()=>play(t.n+1);
+}
+const fmt=s=>`${Math.floor(s/60)}:${(s%60).toFixed(1).padStart(4,"0")}`;
+function hud(){const t=TR;if(!t||!t.lv)return;
+  $("tr-h1").textContent=`${t.lv.e} Level ${t.n} · 🚧 ${Math.min(t.gi,t.T.gates.length)}/${t.T.gates.length}`;
+  $("tr-h2").textContent=`💥 ${t.faults}`;$("tr-h3").textContent=`⏱️ ${fmt(t.time+t.pen)}`;}
+function flash(s,c){const f=$("ar-flash");f.textContent=s;f.className="ar-flash "+(c||"");}
+function ui(html){let u=$("tr-ui");if(!u){u=document.createElement("div");u.id="tr-ui";$("ar-stage").appendChild(u);}u.innerHTML=html||"";u.classList.toggle("hidden",!html);}
+
+/* ---------- canvas ---------- */
+const cv=$("ar-cv"),cx=cv.getContext("2d");let W=800,H=450,SC=1;
+function size(){
+  const box=$("ar-stage").clientWidth||800,vh=window.innerHeight||700;W=box;H=Math.round(Math.min(560,Math.max(250,Math.min(vh*.56,W*.85))));
+  const d=window.devicePixelRatio||1;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cv.style.width=W+"px";cv.style.height=H+"px";cx.setTransform(d,0,0,d,0,0);
+  SC=Math.max(.55,Math.min(1.1,H/470,W/620));
+}
+window.addEventListener("resize",()=>{if(TR&&CUR==="ar-game")size();});
+const now=()=>performance.now();
+function loop(){
+  if(!TR||CUR!=="ar-game")return;
+  const t=TR,n=now(),dt=Math.min(.05,(n-(t.last||n))/1000);t.last=n;
+  if(t.state==="ride"&&!t.paused&&!modalOpen()){
+    t.acc=(t.acc||0)+dt;while(t.acc>=DT){t.acc-=DT;if(!t.crashed)step();if(t.state!=="ride")break;}
+    if(!t.crashed&&!t.done){t.time+=dt;}hud();
+  }
+  t.T&&t.T.gates.forEach(g=>{if(g.open&&g.lift<1)g.lift=Math.min(1,g.lift+dt*2.5);});
+  draw(dt);raf=requestAnimationFrame(loop);
+}
+function draw(dt){
+  const t=TR;if(!t.lv){cx.fillStyle="#0b1033";cx.fillRect(0,0,W,H);return;}
+  const L=t.lv,vw=W/SC,vh=H/SC;
+  const bx=(t.r.x+t.f.x)/2,by=(t.r.y+t.f.y)/2;t.cam.x+=(bx-vw*.33-t.cam.x)*Math.min(1,dt*5);t.cam.y+=(by-vh*.6-t.cam.y)*Math.min(1,dt*4);
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,L.sky[0]);g.addColorStop(1,L.sky[1]);cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  /* parallax hills */
+  cx.fillStyle=L.hill;cx.globalAlpha=.55;cx.beginPath();cx.moveTo(0,H);
+  for(let x=0;x<=W;x+=12){const wx=x/SC+t.cam.x*.35;cx.lineTo(x,H*.62+Math.sin(wx/170)*28+Math.sin(wx/63)*10);}cx.lineTo(W,H);cx.fill();cx.globalAlpha=1;
+  if(L.n==="City"){cx.fillStyle="rgba(40,46,80,.35)";for(let i=-1;i<12;i++){const wx=i*130-((t.cam.x*.5)%130);const h=80+((i*53+Math.floor(t.cam.x*.5/130)*37)%7)*22;cx.fillRect(wx,H*.7-h,90,h+H);}}
+  cx.save();cx.scale(SC,SC);cx.translate(-t.cam.x,-t.cam.y);
+  const P=t.T.pts,i0=Math.max(0,idx(t.cam.x-40)),i1=Math.min(P.length-1,idx(t.cam.x+vw+40)+1);
+  /* pits glow */
+  if(L.lava)t.T.pits.forEach(p=>{if(p.x1<t.cam.x||p.x0>t.cam.x+vw)return;const gg=cx.createLinearGradient(0,p.top+40,0,p.top+130);gg.addColorStop(0,"#ffb703");gg.addColorStop(1,"#d00000");cx.fillStyle=gg;cx.fillRect(p.x0,p.top+50+Math.sin(t.time*3)*3,p.x1-p.x0,200);});
+  cx.beginPath();cx.moveTo(P[i0][0],P[i0][1]);for(let i=i0+1;i<=i1;i++)cx.lineTo(P[i][0],P[i][1]);
+  cx.lineTo(P[i1][0],t.cam.y+vh+60);cx.lineTo(P[i0][0],t.cam.y+vh+60);cx.closePath();cx.fillStyle=L.gr;cx.fill();
+  cx.strokeStyle=L.top;cx.lineWidth=7;cx.lineJoin="round";cx.beginPath();cx.moveTo(P[i0][0],P[i0][1]);for(let i=i0+1;i<=i1;i++)cx.lineTo(P[i][0],P[i][1]);cx.stroke();
+  cx.strokeStyle=L.dirt;cx.globalAlpha=.25;cx.lineWidth=2;for(let i=i0;i<=i1;i+=6){cx.beginPath();cx.moveTo(P[i][0],P[i][1]+16);cx.lineTo(P[i][0]+10,P[i][1]+24);cx.stroke();}cx.globalAlpha=1;
+  /* gates */
+  t.T.gates.forEach((gt,k)=>{if(gt.x<t.cam.x-80||gt.x>t.cam.x+vw+80)return;const gy=gt.y;
+    cx.fillStyle="#333";cx.fillRect(gt.x-4,gy-120,8,120);cx.fillRect(gt.x+40,gy-120,8,120);
+    const lift=gt.lift*110;cx.save();cx.translate(gt.x,gy-14-lift);
+    for(let s=0;s<6;s++){cx.fillStyle=s%2?"#fff":"#e63946";cx.fillRect(-2+s*8,-10,8,20);}
+    cx.restore();
+    cx.fillStyle=gt.open?"#2b9348":"#ffbe0b";cx.beginPath();cx.arc(gt.x+22,gy-140,16,0,6.283);cx.fill();
+    cx.fillStyle=gt.open?"#fff":"#2a1d00";cx.font="900 18px Montserrat,sans-serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillText(gt.open?"✓":"?",gt.x+22,gy-139);
+    cx.font="800 13px Montserrat,sans-serif";cx.fillStyle="#fff";cx.fillText("GATE "+(k+1),gt.x+22,gy-166);});
+  /* finish */
+  {const fx=t.T.end,fy=groundY(fx);cx.fillStyle="#222";cx.fillRect(fx-3,fy-150,6,150);for(let r=0;r<4;r++)for(let c=0;c<6;c++){cx.fillStyle=(r+c)%2?"#fff":"#111";cx.fillRect(fx+3+c*10,fy-150+r*10,10,10);}}
+  drawBike();
+  t.parts=t.parts.filter(p=>(p.life-=dt)>0);t.parts.forEach(p=>{p.vy+=400*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;cx.globalAlpha=p.life/.8;cx.fillStyle=p.col;cx.fillRect(p.x-3,p.y-3,6,6);});cx.globalAlpha=1;
+  cx.restore();
+  if(t.state==="ride"&&t.T.gates[t.gi]){const d=Math.max(0,Math.round((t.T.gates[t.gi].x-t.f.x)/10));cx.fillStyle="rgba(0,0,0,.45)";rr(10,10,150,32,10);cx.fill();cx.fillStyle="#fff";cx.font="800 15px Montserrat,sans-serif";cx.textAlign="left";cx.textBaseline="middle";cx.fillText(`🚧 Gate ${t.gi+1}: ${d} m`,22,27);}
+}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();}
+function drawBike(){
+  const t=TR,r=t.r,f=t.f,h=t.h,a=Math.atan2(f.y-r.y,f.x-r.x),c=Math.cos(a),s=Math.sin(a);
+  const at=(u,v)=>[r.x+c*u-s*v,r.y+s*u+c*v];/* u along bike, v down */
+  [[r,0],[f,1]].forEach(([p,i])=>{cx.fillStyle="#1d1d1d";cx.beginPath();cx.arc(p.x,p.y,R,0,6.283);cx.fill();cx.fillStyle="#9aa0a6";cx.beginPath();cx.arc(p.x,p.y,R-6,0,6.283);cx.fill();
+    cx.strokeStyle="#333";cx.lineWidth=2;for(let k=0;k<3;k++){const q=t.rot[i]+k*2.094;cx.beginPath();cx.moveTo(p.x+Math.cos(q)*(R-6),p.y+Math.sin(q)*(R-6));cx.lineTo(p.x-Math.cos(q)*(R-6),p.y-Math.sin(q)*(R-6));cx.stroke();}});
+  const seat=at(WB*.36,-28),tank=at(WB*.62,-30),bar=at(WB*.8,-42),eng=at(WB*.45,-12);
+  cx.lineCap="round";cx.lineJoin="round";
+  cx.strokeStyle="#e63946";cx.lineWidth=7;cx.beginPath();cx.moveTo(r.x,r.y);cx.lineTo(eng[0],eng[1]);cx.lineTo(f.x,f.y);cx.stroke();
+  cx.beginPath();cx.moveTo(r.x,r.y);cx.lineTo(seat[0],seat[1]);cx.lineTo(tank[0],tank[1]);cx.lineTo(bar[0],bar[1]);cx.lineTo(f.x,f.y);cx.stroke();
+  cx.fillStyle="#222";cx.beginPath();cx.arc(eng[0],eng[1],8,0,6.283);cx.fill();
+  /* rider */
+  const hip=at(WB*.4,-36),knee=at(WB*.62,-22),hand=bar;
+  cx.strokeStyle="#264653";cx.lineWidth=8;cx.beginPath();cx.moveTo(hip[0],hip[1]);cx.lineTo(knee[0],knee[1]);cx.lineTo(at(WB*.55,-6)[0],at(WB*.55,-6)[1]);cx.stroke();
+  cx.strokeStyle="#2a9d8f";cx.lineWidth=10;cx.beginPath();cx.moveTo(hip[0],hip[1]);cx.lineTo(h.x,h.y+12);cx.stroke();
+  cx.strokeStyle="#2a9d8f";cx.lineWidth=6;cx.beginPath();cx.moveTo((hip[0]+h.x)/2+ (h.x-hip[0])*.25,(hip[1]+h.y)/2+(h.y-hip[1])*.25);cx.lineTo(hand[0],hand[1]);cx.stroke();
+  cx.fillStyle="#ffbe0b";cx.beginPath();cx.arc(h.x,h.y,12,0,6.283);cx.fill();cx.fillStyle="#1d3557";cx.beginPath();cx.arc(h.x+Math.cos(a)*4,h.y+Math.sin(a)*4-1,6,-.6+a,1.2+a);cx.lineTo(h.x,h.y);cx.fill();
+}
+
+/* ---------- input ---------- */
+const KM={ArrowUp:"gas",w:"gas",W:"gas",ArrowDown:"brake",s:"brake",S:"brake",ArrowLeft:"back",a:"back",A:"back",ArrowRight:"fwd",d:"fwd",D:"fwd"};
+const busy=e=>e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||modalOpen()||!$("page").classList.contains("hidden");
+document.addEventListener("keydown",e=>{
+  if(!TR||CUR!=="ar-game"||busy(e))return;
+  if(e.key==="p"||e.key==="P"||e.key==="Escape"){e.preventDefault();pause(!TR.paused);return;}
+  if(TR.state==="gate"){if(/^[1-4]$/.test(e.key))answer(+e.key-1);return;}
+  if(TR.state!=="ride")return;
+  if((e.key==="r"||e.key==="R")&&!TR.crashed){TR.faults++;respawn();hud();return;}
+  const k=KM[e.key];if(k){e.preventDefault();TR.keys[k]=true;}
+});
+document.addEventListener("keyup",e=>{if(!TR)return;const k=KM[e.key];if(k)TR.keys[k]=false;});
+document.querySelectorAll("#ar-pad [data-d]").forEach(b=>{const m={gas:"gas",brake:"brake",left:"back",right:"fwd"}[b.dataset.d];if(!m)return;
+  b.addEventListener("pointerdown",e=>{if(!TR||TR.state!=="ride")return;e.preventDefault();TR.keys[m]=true;});
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>{if(TR)TR.keys[m]=false;}));});
+function pause(p){if(!TR||TR.state==="menu"||TR.state==="end")return;TR.paused=p;$("ar-pause").textContent=p?"▶ Resume":"⏸ Pause";
+  const m=$("ar-msg");m.classList.toggle("hidden",!p);m.innerHTML=p?`<b>⏸ Paused</b><button class="btn gold big" id="tr-res">▶ Resume</button>`:"";if(p)$("tr-res").onclick=()=>pause(false);}
+$("ar-pause").addEventListener("click",()=>{if(TR)pause(!TR.paused);});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&TR&&CUR==="ar-game"&&TR.state==="ride")pause(true);});
+})();

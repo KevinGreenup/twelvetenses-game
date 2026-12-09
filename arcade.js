@@ -48,6 +48,8 @@ function arStart(g){
   $("ar-stage").className="ar-stage ar-"+g;$("ar-tbar").style.display=g==="aw"?"block":"none";$("ar-pad").className="ar-pad pad-"+g;
   $("ar-keys").textContent={as:"Keyboard: ← → to move · Space to fire · P to pause",am:"Keyboard: arrow keys or WASD · P to pause",an:"Keyboard: arrow keys or WASD · P to pause",aw:"Keyboard: 1–9 to whack a hole · P to pause"}[g];
   show("ar-game");$("ar-msg").classList.add("hidden");$("ar-pause").textContent="⏸ Pause";
+  $("ar-q").style.display="";{const u=$("tr-ui");if(u)u.classList.add("hidden");}
+  $("ar-hud").innerHTML=`<span id="ar-lives"></span><span>🔥 <b id="ar-streak">0</b> <span class="ar-m" id="ar-mult">×1</span></span><span>⭐ <b id="ar-score">0</b></span>`;
   {const bw=$("ar-stage").clientWidth||600;AR.snC=bw<560?14:20;AR.snR=bw<560?14:13;}
   arSize();INIT[g]();nextQ();hud();
   arRaf=requestAnimationFrame(loop);
