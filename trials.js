@@ -4,23 +4,52 @@
    Uses the Arcade screen (#ar-game) from index.html and the helpers from the main scripts. */
 (function(){
 const COL=["#ff4d6d","#3a86ff","#ffbe0b","#06d6a0"],LET="ABCD";
+/* ---------- junkyard obstacles (like the old Trial Bike Pro): piles of old cars, tyres, drums and planks ----------
+   Each pile is a list of parts [type, x, base height, ...]. The track follows the top of the pile.
+   car: [car,x,hb,colour,flip]   ty: upright tyre [ty,x,hb,radius,sink]   ts: flat tyre stack [ts,x,hb,n]
+   dr: oil drum [dr,x,hb]   pl: plank ramp [pl,x0,h0,x1,h1]   rk: rock [rk,x,hb,w,h] */
+const CARP=[[0,0],[0,20],[5,24],[20,26],[46,46],[78,46],[98,30],[118,26],[124,20],[124,0]];
+const JUNK={
+  tyres:[["ty",0,0,16,8],["ty",34,0,16,8],["ty",68,0,16,8]],
+  tyres5:[["ty",0,0,16,8],["ty",34,0,16,8],["ty",68,0,16,8],["ty",102,0,16,8],["ty",136,0,16,8]],
+  tsteps:[["ts",0,0,1],["ts",44,0,1],["ts",88,0,2],["ts",132,0,2],["ts",176,0,1]],
+  tsteps3:[["ts",0,0,1],["ts",44,0,1],["ts",88,0,2],["ts",132,0,2],["ts",176,0,3],["ts",220,0,3],["ts",264,0,1]],
+  car:[["car",0,0,"#c0392b"]],
+  carB:[["car",0,0,"#2e86de",1]],
+  carRamp:[["pl",0,0,122,46],["car",70,0,"#16a085"]],
+  carSteps:[["ts",0,0,1],["ts",46,0,2],["car",92,0,"#8e44ad"],["ty",226,0,16,8]],
+  drums:[["pl",0,0,70,40],["dr",66,0],["dr",98,0],["dr",130,0],["dr",162,0]],
+  drums2:[["pl",0,0,80,40],["dr",76,0],["dr",108,0],["dr",140,0],["dr",108,40],["pl",140,40,220,0]],
+  pile2:[["car",100,0,"#d35400",1],["pl",0,0,164,72],["ts",226,0,3],["car",150,46,"#2c3e50"],["ts",272,0,3]],
+  bigTyre:[["ts",0,0,2],["ty",48,0,28,6]],
+  scrap:[["rk",0,0,60,22],["ty",50,0,18,6],["car",80,0,"#7f8c8d",1],["rk",196,0,70,26]],
+  tower:[["ts",0,0,1],["ts",44,0,1],["ts",88,0,2],["ts",132,0,2],["car",270,0,"#c0392b",1],["pl",176,28,340,72],["car",326,46,"#f39c12"],["dr",452,0],["dr",452,40],["dr",484,0]]};
+function junkH(it,x){const[k]=it;
+  if(k==="car"){const[,x0,hb,,flip]=it;let u=x-x0;if(u<0||u>124)return null;if(flip)u=124-u;for(let i=1;i<CARP.length;i++){const[a0,b0]=CARP[i-1],[a1,b1]=CARP[i];if(u>=a0&&u<=a1){return hb+(a1===a0?Math.max(b0,b1):b0+(b1-b0)*(u-a0)/(a1-a0));}}return null;}
+  if(k==="ty"){const[,x0,hb,r,sk]=it,d=x-(x0+r);if(Math.abs(d)>r)return null;return hb+r-sk+Math.sqrt(r*r-d*d);}
+  if(k==="ts"){const[,x0,hb,n]=it;return x>=x0&&x<=x0+44?hb+n*14:null;}
+  if(k==="dr"){const[,x0,hb]=it;return x>=x0&&x<=x0+30?hb+40:null;}
+  if(k==="pl"){const[,x0,h0,x1,h1]=it;return x>=x0&&x<=x1?h0+(h1-h0)*(x-x0)/(x1-x0)+3:null;}
+  if(k==="rk"){const[,x0,hb,w,h]=it,d=(x-(x0+w/2))/(w/2);return Math.abs(d)<=1?hb+h*Math.sqrt(1-d*d):null;}
+  return null;}
+function junkW(it){const[k,x0]=it;return k==="car"?x0+124:k==="ty"?x0+2*it[3]:k==="ts"?x0+44:k==="dr"?x0+30:k==="pl"?it[3]:k==="rk"?x0+it[3]:x0;}
 const LEVELS=[
  {n:"Grassland",e:"🌳",sky:["#7cc7ff","#e3f5ff"],hill:"#9ed57a",gr:"#5fa83f",top:"#3f8a2a",dirt:"#7a5230",grip:1,skin:"crate",
-  ops:[["f",420],["h",500,50],["g"],["f",240],["af",30],["f",260],["tbl",30,140],["f",480],["jump",30,70],["f",260],["f",200],["log",18],["f",240],["tyre",3],["f",240],["log",26],["f",220],["g"],["b",360,3,14],["f",200],["box",1],["f",260],["h",600,80],["g"],["f",260],["kick",30],["f",300],["af",36],["f",260],["s",400,-90],["f",220],["rock",30],["f",220],["s",400,90],["f",200],["log",34],["f",260],["g"],["f",200],["e"]]},
+  ops:[["f",420],["h",500,50],["g"],["f",240],["af",30],["f",260],["tbl",30,140],["f",480],["jump",30,70],["f",260],["f",200],["log",18],["f",240],["tyre",3],["f",240],["log",26],["f",220],["g"],["b",360,3,14],["f",200],["junk","tyres5"],["f",260],["h",600,80],["g"],["f",260],["kick",30],["f",300],["af",36],["f",260],["s",400,-90],["f",220],["junk","tsteps"],["f",220],["s",400,90],["f",200],["log",34],["f",260],["g"],["f",200],["e"]]},
  {n:"Desert",e:"🌵",sky:["#ffb35c","#fff1cf"],hill:"#f2c98b",gr:"#e3b26a",top:"#c98f3e",dirt:"#a8743a",grip:.95,skin:"barrel",
-  ops:[["f",420],["rock",24],["f",240],["h",600,100],["g"],["f",240],["af",40],["f",260],["tbl",40,140],["f",260],["f",200],["rock",34],["f",240],["box",1,"barrel",44],["f",260],["r",260,50],["f",300],["g"],["f",200],["stk",[1,2,1],"barrel"],["f",260],["b",500,5,20],["rock",42],["f",240],["g"],["f",480],["jump",40,80],["f",260],["kick",40],["f",300],["s",500,-110],["f",220],["up",30,"rock"],["f",240],["dn",30],["f",240],["rock",48],["f",240],["s",500,110],["g"],["f",200],["e"]]},
+  ops:[["f",420],["rock",24],["f",240],["h",600,100],["g"],["f",240],["af",40],["f",260],["tbl",40,140],["f",260],["f",200],["rock",34],["f",240],["junk","drums"],["f",260],["r",260,50],["f",300],["g"],["f",200],["junk","carRamp"],["f",260],["b",500,5,20],["rock",42],["f",240],["g"],["f",480],["jump",40,80],["f",260],["kick",40],["f",300],["s",500,-110],["f",220],["up",30,"rock"],["f",240],["dn",30],["f",240],["junk","scrap"],["f",240],["s",500,110],["g"],["f",200],["e"]]},
  {n:"City",ramp:"metal",e:"🏙️",sky:["#5b6cff","#c9d3ff"],hill:"#7b84b8",gr:"#5c6270",top:"#3a3f4a",dirt:"#4a4f5c",grip:1,skin:"block",
-  ops:[["f",420],["up",20],["f",180],["dn",20],["f",220],["box",1,"car"],["f",260],["g"],["f",240],["dk",40,140],["f",260],["tbl",50,140],["f",260],["f",200],["stk",[1,2,1]],["f",260],["r",240,45],["f",300],["g"],["f",220],["up",30],["f",170],["up",30],["f",240],["dn",60],["f",240],["box",1,"car"],["f",200],["box",1,"crate",80],["f",260],["g"],["f",480],["jump",40,110],["f",260],["af",50],["f",260],["f",220],["stk",[1,2,3,2,1]],["f",260],["up",42],["f",220],["dn",42],["f",260],["g"],["f",200],["e"]]},
+  ops:[["f",420],["up",20],["f",180],["dn",20],["f",220],["junk","tyres5"],["f",260],["g"],["f",240],["dk",40,140],["f",260],["tbl",50,140],["f",260],["f",200],["stk",[1,2,1]],["f",260],["r",240,45],["f",300],["g"],["f",220],["up",30],["f",170],["up",30],["f",240],["dn",60],["f",240],["junk","carRamp"],["f",240],["junk","carSteps"],["f",260],["g"],["f",480],["jump",40,110],["f",260],["af",50],["f",260],["f",220],["stk",[1,2,3,2,1]],["f",260],["up",42],["f",220],["dn",42],["f",260],["g"],["f",200],["e"]]},
  {n:"Snow",e:"❄️",sky:["#9fc6e8","#f2f8ff"],hill:"#dbe8f5",gr:"#eef5fb",top:"#b9d3ea",dirt:"#8fa9c2",grip:.82,skin:"ice",
-  ops:[["f",420],["log",26],["f",240],["h",600,110],["g"],["f",240],["af",50],["f",260],["tbl",50,150],["f",260],["f",220],["box",1,"ice",80],["f",260],["s",500,-120],["f",200],["log",42],["f",240],["s",500,120],["g"],["f",220],["stk",[1,2,3,2,1],"ice"],["f",260],["h",700,110],["g"],["f",500],["jump",50,110],["f",280],["f",220],["rock",48],["f",240],["up",42,"ice"],["f",220],["dn",42],["f",260],["r",280,60],["f",320],["g"],["f",200],["e"]]},
+  ops:[["f",420],["log",26],["f",240],["h",600,110],["g"],["f",240],["af",50],["f",260],["tbl",50,150],["f",260],["f",220],["junk","tyres"],["f",260],["s",500,-120],["f",200],["log",42],["f",240],["s",500,120],["g"],["f",220],["stk",[1,2,3,2,1],"ice"],["f",260],["h",700,110],["g"],["f",500],["jump",50,110],["f",280],["f",220],["junk","carSteps"],["f",240],["up",42,"ice"],["f",220],["dn",42],["f",260],["r",280,60],["f",320],["g"],["f",200],["e"]]},
  {n:"Volcano",e:"🌋",sky:["#3a0d12","#c2410c"],hill:"#5a1a14",gr:"#3b2a26",top:"#1f1513",dirt:"#2a1c19",grip:1,lava:true,skin:"rock",noSigns:true,
-  ops:[["f",420],["rock",36],["f",240],["h",500,80],["g"],["f",240],["tbl",60,150],["f",260],["af",60],["f",260],["rj",260,50],["p",60,90],["f",320],["rock",48],["f",260],["g"],["f",220],["up",42,"rock"],["f",200],["dn",42],["f",260],["rj",280,55],["p",66,100],["f",320],["g"],["f",500],["jump",50,120],["f",280],["kick",50],["f",320],["f",220],["stk",[1,2,3,2,1],"rock"],["f",260],["up",46,"rock"],["f",220],["dn",46],["f",260],["g"],["rj",300,62],["p",76,110],["f",320],["rock",52],["f",260],["g"],["f",200],["e"]]},
+  ops:[["f",420],["rock",36],["f",240],["h",500,80],["g"],["f",240],["tbl",60,150],["f",260],["af",60],["f",260],["rj",260,50],["p",60,90],["f",320],["rock",48],["f",260],["g"],["f",220],["up",42,"rock"],["f",200],["dn",42],["f",260],["rj",280,55],["p",66,100],["f",320],["g"],["f",500],["jump",50,120],["f",280],["kick",50],["f",320],["f",220],["junk","drums2"],["f",260],["up",46,"rock"],["f",220],["dn",46],["f",260],["g"],["rj",300,62],["p",76,110],["f",320],["junk","scrap"],["f",260],["g"],["f",200],["e"]]},
  {n:"Junkyard",ramp:"metal",e:"🚗",sky:["#6d597a","#f4c9a8"],hill:"#8d7b68",gr:"#6b5a4a",top:"#4a3d31",dirt:"#3d3229",grip:1,skin:"crate",noSigns:true,
-  ops:[["f",420],["tyre",5],["f",240],["box",1,"car"],["f",260],["g"],["f",240],["dk",60,140],["f",260],["af",60],["f",260],["f",220],["stk",[1,2],"barrel"],["f",140],["dn",60],["f",260],["stk",[1,2,1],"crate"],["f",260],["g"],["f",220],["tyre",4],["f",200],["box",1,"car"],["f",260],["stk",[1,2,3,2,1],"crate"],["f",260],["g"],["f",500],["jump",50,120],["f",260],["tbl",70,150],["f",260],["f",220],["stk",[2,1],"barrel"],["f",260],["tyre",6],["f",220],["box",2,"car"],["f",280],["g"],["f",200],["e"]]},
+  ops:[["f",420],["junk","tyres5"],["f",240],["junk","car"],["f",260],["g"],["f",240],["dk",60,140],["f",260],["af",60],["f",260],["f",220],["junk","drums2"],["f",260],["junk","tsteps3"],["f",260],["g"],["f",220],["junk","carSteps"],["f",240],["junk","bigTyre"],["f",260],["junk","pile2"],["f",260],["g"],["f",500],["jump",50,120],["f",260],["tbl",70,150],["f",260],["f",220],["junk","scrap"],["f",260],["junk","carRamp"],["f",220],["junk","tower"],["f",280],["g"],["f",200],["e"]]},
  {n:"Mountain",e:"⛰️",sky:["#4f7cac","#d6e6f2"],hill:"#7a8b99",gr:"#7d6b5d",top:"#5b4b3f",dirt:"#4a3c31",grip:.95,skin:"rock",noSigns:true,
-  ops:[["f",420],["rock",48],["f",240],["h",600,120],["g"],["f",240],["af",80,160],["f",260],["tbl",70,150],["f",260],["f",220],["up",46],["f",240],["up",42],["f",260],["rock",55],["f",260],["g"],["f",220],["dn",50],["f",200],["rj",280,55],["p",70,100],["f",320],["up",46],["f",260],["dn",46],["f",260],["g"],["f",520],["jump",60,150],["f",260],["dk",80,120],["f",260],["f",220],["stk",[1,2,3,4,3,2,1],"rock"],["f",260],["rock",58],["f",280],["s",500,-120],["g"],["f",220],["up",46],["f",200],["dn",60],["f",260],["g"],["f",200],["e"]]},
+  ops:[["f",420],["rock",48],["f",240],["h",600,120],["g"],["f",240],["af",80,160],["f",260],["tbl",70,150],["f",260],["f",220],["up",46],["f",240],["up",42],["f",260],["rock",55],["f",260],["g"],["f",220],["dn",50],["f",200],["rj",280,55],["p",70,100],["f",320],["up",46],["f",260],["dn",46],["f",260],["g"],["f",520],["jump",60,150],["f",260],["dk",80,120],["f",260],["f",220],["stk",[1,2,3,4,3,2,1],"rock"],["f",260],["junk","pile2"],["f",280],["s",500,-120],["g"],["f",220],["up",46],["f",200],["dn",60],["f",260],["g"],["f",200],["e"]]},
  {n:"Trials Arena",ramp:"metal",e:"🏆",sky:["#0b1033","#3a2d6b"],hill:"#2b2f5a",gr:"#3d405b",top:"#1f2140",dirt:"#2a2c48",grip:1,skin:"crate",noSigns:true,
-  ops:[["f",420],["box",2,"crate",90],["f",260],["g"],["f",240],["tbl",90,150,180],["f",260],["af",80],["f",260],["f",220],["stk",[1,3,1],"crate"],["f",280],["box",2,"car"],["f",260],["g"],["f",220],["up",46,"block"],["f",220],["stk",[1,2],"barrel"],["f",160],["dn",110],["f",260],["g"],["f",520],["jump",60,150],["f",260],["dk",80,120],["f",240],["kick",70],["f",320],["f",220],["stk",[2,1],"crate"],["f",240],["rock",60],["f",260],["rj",300,62],["p",80,110],["f",320],["g"],["f",220],["stk",[1,2,3,4,3,2,1],"block"],["f",260],["box",2,"ice",90],["f",260],["stk",[1,3,1],"barrel"],["f",280],["g"],["f",200],["e"]]}];
+  ops:[["f",420],["box",2,"crate",90],["f",260],["g"],["f",240],["tbl",90,150,180],["f",260],["af",80],["f",260],["f",220],["junk","tsteps3"],["f",280],["junk","tower"],["f",260],["g"],["f",220],["up",46,"block"],["f",220],["junk","pile2"],["f",260],["g"],["f",520],["jump",60,150],["f",260],["dk",80,120],["f",240],["kick",70],["f",320],["f",220],["stk",[2,1],"crate"],["f",240],["junk","drums2"],["f",260],["rj",300,62],["p",80,110],["f",320],["g"],["f",220],["stk",[1,2,3,4,3,2,1],"block"],["f",260],["junk","bigTyre"],["f",260],["stk",[1,3,1],"barrel"],["f",280],["g"],["f",200],["e"]]}];
 const G=1150,R=17,WB=68,ACC=950,VMAX=560,DT=1/120,CRATE=30;
 let TR=null,raf=0;const TUNE={lean:20,gas:8,brk:8,air:24,wAir:4.6,wGr:2.2,dm:.05};
 {const st=document.createElement("style");st.textContent=`.tr-cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:8px;margin:8px 0}.tr-ctl h3{margin:0}.tr-ctl .tr-note{margin:6px 0 10px}.tr-crow{display:flex;align-items:center;gap:12px;background:#f3f6fb;border-radius:14px;padding:8px 12px}
@@ -36,6 +65,7 @@ HOWTO.at={icon:"🏍️",title:"How to play: Trial Bike",steps:[
   ["⬇️","<b>↓</b> or <b>S</b> = brake. Keep holding it when you have stopped to <b>go backwards</b>."],
   ["⚖️","<b>←</b> or <b>A</b> = lean back (front wheel goes up). <b>→</b> or <b>D</b> = lean forward. Leaning is how you balance, jump and land!"],
   ["🔥","<b>Wheelie:</b> hold <b>↑</b> and <b>←</b> together to lift the front onto <b>logs, rocks, crates, cars</b> and <b>walls</b>. When the front wheel is on top, lean forward <b>→</b> so the back wheel can climb up too."],
+  ["🚗","<b>Junk piles:</b> ride up planks onto old <b>cars</b>, climb <b>tyre</b> stacks and <b>oil drums</b>. Lean back when you drop off the other side!"],
   ["🏁","<b>Agility ramps:</b> ride up A-frames and tables, and go <b>fast</b> at a jump ramp to fly over the gap. Lean to land on both wheels!"],
   ["📈","8 levels, from easy to very hard. Early levels have yellow <b>WHEELIE!</b> signs. Stuck? Hold <b>↓</b> to roll back and try again with more speed."],
   ["🚧","At each <b>gate</b>, answer the question to open it (or press <b>1–4</b>). A wrong answer adds <b>5 seconds</b>."],
@@ -92,6 +122,11 @@ function build(L){
       else if(k==="tbl"||k==="dk"){const l=(k==="tbl"?c:c)||a*2.4;seg(l,t=>-a*t);seg(b,()=>0);if(k==="tbl")seg(l,t=>a*t);cut();if(k==="dk")seg(6,t=>a*t);}
       else{const l=c||a*3,top=y-a;seg(l,t=>-a*t*t);cut();const d=a+90;seg(6,t=>d*t);const gx=x;seg(b,()=>0);pits.push({x0:gx-6,x1:x+6,top:top+a});seg(6,t=>-d*t);i0=pts.length-1;seg(36,()=>0);seg(l*1.3,t=>a*t*t*(3-2*t)*0+a*t);cut();}
       obs.push({k:"ramp",y:y0,parts,af:k==="af",skin:L.ramp||"wood"});}
+    else if(k==="junk"){const items=JUNK[a],w=Math.max(...items.map(junkW)),x0=x,y0=y;let top=0;
+      const H=u=>{let h=0;items.forEach(it=>{const v=junkH(it,u);if(v!=null&&v>h)h=v;});return h;};
+      for(let u=0;u<=w;u+=4)top=Math.max(top,H(u));sign(top);
+      pts.push([x0+.5,y0-H(.5)]);for(let u=4;u<w;u+=4)pts.push([x0+u,y0-H(u)]);pts.push([x0+w-.5,y0-H(w-.5)]);pts.push([x0+w,y0]);x=x0+w;
+      obs.push({k:"junk",x0,x1:x,y:y0,items,H});}
     else if(k==="g"){seg(110,()=>0);gates.push({x,y,open:false,lift:0});seg(150,()=>0);}
     else if(k==="e"){seg(200,()=>0);end=x;seg(700,()=>0);}
   });
@@ -347,6 +382,11 @@ function drawOb(o){
   else if(o.k==="tyre"){const w=(o.x1-o.x0)/o.n;clipUp(o.x0,o.x1,o.y+3);
     for(let i=0;i<o.n;i++){const ccx=o.x0+w*(i+.5),ccy=o.y+3;cx.fillStyle="#1d1d1d";cx.beginPath();cx.arc(ccx,ccy,15,0,6.283);cx.fill();
       cx.fillStyle="#555";cx.beginPath();cx.arc(ccx,ccy,6,0,6.283);cx.fill();cx.strokeStyle="#333";cx.lineWidth=2;cx.beginPath();cx.arc(ccx,ccy,11,0,6.283);cx.stroke();}}
+  else if(o.k==="junk"){const y0=o.y;
+    /* dark scrap behind and under the pile */
+    cx.fillStyle="#3b3530";cx.beginPath();cx.moveTo(o.x0,y0);for(let u=0;u<=o.x1-o.x0;u+=4)cx.lineTo(o.x0+u,y0-o.H(u)+3);cx.lineTo(o.x1,y0);cx.closePath();cx.fill();
+    clipUp(o.x0,o.x1,y0+1);
+    o.items.forEach(it=>junkPic(it,o.x0,y0));}
   else if(o.k==="ramp"){const P=TR.T.pts;o.parts.forEach(([i0,i1])=>{
       const by=Math.max(P[i0][1],P[i1][1])+2,metal=o.skin==="metal";
       cx.beginPath();cx.moveTo(P[i0][0],by);for(let i=i0;i<=i1;i++)cx.lineTo(P[i][0],P[i][1]);cx.lineTo(P[i1][0],by);cx.closePath();
@@ -366,6 +406,27 @@ function drawOb(o){
       if(o.skin==="barrel"){const per=Math.max(1,Math.round(w/40)),bw=w/per;for(let r=0;r<n;r++)for(let k=0;k<per;k++)barrel(x+k*bw+1,o.y-(r+1)*CRATE,bw-2,CRATE);}
       else{const per=Math.max(1,Math.round(w/38)),bw=w/per;for(let r=0;r<n;r++)for(let k=0;k<per;k++)tile(o.skin,x+k*bw,o.y-(r+1)*CRATE,bw,CRATE);}});}
   cx.restore();
+}
+function junkPic(it,X,Y){const[k]=it;
+  if(k==="car"){const[,x0,hb,col,flip]=it,bx=X+x0,by=Y-hb,P=u=>flip?bx+124-u:bx+u;
+    cx.fillStyle=col;cx.beginPath();CARP.forEach(([u,v],i)=>{i?cx.lineTo(P(u),by-v):cx.moveTo(P(u),by-v);});cx.closePath();cx.fill();
+    cx.strokeStyle="rgba(0,0,0,.45)";cx.lineWidth=2;cx.stroke();
+    /* rust patches and dents */cx.fillStyle="rgba(120,60,20,.45)";cx.beginPath();cx.ellipse(P(60),by-14,14,6,0,0,6.283);cx.fill();cx.beginPath();cx.ellipse(P(110),by-18,6,4,0,0,6.283);cx.fill();
+    /* windows */cx.fillStyle="#9fb7c9";cx.beginPath();cx.moveTo(P(34),by-31);cx.lineTo(P(46),by-43);cx.lineTo(P(76),by-43);cx.lineTo(P(91),by-31);cx.closePath();cx.fill();
+    cx.strokeStyle=col;cx.lineWidth=4;cx.beginPath();cx.moveTo(P(61),by-44);cx.lineTo(P(61),by-30);cx.stroke();
+    cx.strokeStyle="rgba(255,255,255,.6)";cx.lineWidth=1.5;cx.beginPath();cx.moveTo(P(70),by-40);cx.lineTo(P(80),by-33);cx.moveTo(P(73),by-42);cx.lineTo(P(76),by-38);cx.stroke();
+    cx.strokeStyle="rgba(0,0,0,.3)";cx.lineWidth=2;cx.beginPath();cx.moveTo(P(4),by-16);cx.lineTo(P(120),by-16);cx.moveTo(P(62),by-28);cx.lineTo(P(62),by-6);cx.stroke();
+    /* flat wheels */[24,100].forEach(u=>{cx.fillStyle="#1d1d1d";cx.beginPath();cx.ellipse(P(u),by-9,12,10,0,0,6.283);cx.fill();cx.fillStyle="#6d6d6d";cx.beginPath();cx.arc(P(u),by-9,4,0,6.283);cx.fill();});}
+  else if(k==="ty"){const[,x0,hb,r,sk]=it,ccx=X+x0+r,ccy=Y-hb-r+sk;cx.fillStyle="#1d1d1d";cx.beginPath();cx.arc(ccx,ccy,r,0,6.283);cx.fill();
+    cx.strokeStyle="#3a3a3a";cx.lineWidth=3;for(let a=0;a<6.28;a+=.45){cx.beginPath();cx.moveTo(ccx+Math.cos(a)*(r-1),ccy+Math.sin(a)*(r-1));cx.lineTo(ccx+Math.cos(a)*(r-5),ccy+Math.sin(a)*(r-5));cx.stroke();}
+    cx.fillStyle="#555";cx.beginPath();cx.arc(ccx,ccy,r*.45,0,6.283);cx.fill();cx.fillStyle="#2b2b2b";cx.beginPath();cx.arc(ccx,ccy,r*.2,0,6.283);cx.fill();}
+  else if(k==="ts"){const[,x0,hb,n]=it;for(let i=0;i<n;i++){const y=Y-hb-(i+1)*14;cx.fillStyle="#1d1d1d";rr(X+x0,y,44,14,6);cx.fill();cx.fillStyle="#3a3a3a";cx.fillRect(X+x0+6,y+5,32,4);}}
+  else if(k==="dr"){const[,x0,hb]=it,c=["#c0392b","#2980b9","#27ae60","#f39c12"][Math.abs(Math.round((X+x0+hb)/31))%4],x=X+x0,y=Y-hb-40;
+    cx.fillStyle=c;rr(x,y,30,40,4);cx.fill();cx.strokeStyle="rgba(0,0,0,.4)";cx.lineWidth=2;cx.stroke();cx.fillStyle="rgba(0,0,0,.25)";cx.fillRect(x,y+12,30,3);cx.fillRect(x,y+26,30,3);
+    cx.fillStyle="rgba(120,60,20,.5)";cx.fillRect(x+4,y+30,10,6);cx.fillStyle="rgba(255,255,255,.3)";cx.fillRect(x+5,y+3,4,34);}
+  else if(k==="pl"){const[,x0,h0,x1,h1]=it;cx.strokeStyle="#8b5a2b";cx.lineWidth=7;cx.lineCap="round";cx.beginPath();cx.moveTo(X+x0,Y-h0-2);cx.lineTo(X+x1,Y-h1-2);cx.stroke();
+    cx.strokeStyle="#c68642";cx.lineWidth=3;cx.beginPath();cx.moveTo(X+x0,Y-h0-3);cx.lineTo(X+x1,Y-h1-3);cx.stroke();}
+  else if(k==="rk"){const[,x0,hb,w,h]=it;cx.fillStyle="#7f868d";cx.beginPath();cx.ellipse(X+x0+w/2,Y-hb,w/2,h,0,Math.PI,0);cx.fill();cx.fillStyle="#9aa1a8";cx.beginPath();cx.ellipse(X+x0+w*.42,Y-hb-h*.15,w*.32,h*.7,0,Math.PI,0);cx.fill();}
 }
 function tile(skin,x,y,w,h,wall){
   if(skin==="crate"){cx.fillStyle="#c68642";cx.fillRect(x,y,w,h);cx.strokeStyle="#7a4b1e";cx.lineWidth=3;cx.strokeRect(x+1.5,y+1.5,w-3,h-3);
