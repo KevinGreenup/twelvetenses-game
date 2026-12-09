@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>function pqPay(g,r){try{if(window.parent!==window)window.parent.postMessage({pq:"payout",game:g,rows:r},"*")}catch(e){}}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spider Board · Twelve Tenses</title>
+<meta name="description" content="A branching conversation map for live English speaking lessons: follow the student's answers from question to question.">
+<meta name="claude:search" content="An interactive conversation map for live English speaking lessons. The teacher picks a topic, asks the question at the centre of a spider web, and follows a different branch depending on how the student answers, so the conversation flows naturally. It has sentence starters, follow-up prompts, custom branches and a hidden feedback notes drawer. Similar to a mind map or branching dialogue tree.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE: playful but clear, a game board for live speaking lessons with teens
+   IDEA: a spider web conversation map, where each answer spins the next thread
+   PICTURE: big radial web board; visited threads light up, the current question glows coral
+   COLOUR and TYPE: cobalt band, sunflower board, coral accent; Fredoka titles + Montserrat text
+   LAYOUT: question card left, web board right; stacks to band, card, board under 980px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1330);--ink:light-dark(#14183a,#eef0ff);--mute:light-dark(#555b7e,#aab1da);--cob:light-dark(#2346d8,#2a3db0);--sun:#ffc928;--cor:#ff6b57;--board:light-dark(#fff4cf,#151c45);--card:light-dark(#ffffff,#1b2356);--line:light-dark(#e2cf8c,#323e80);--soft:light-dark(#f2f4ff,#232c66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Montserrat,sans-serif;font-weight:600;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 14px;background:var(--soft);font-weight:700}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--cob);color:#fff;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.top h1{font-size:clamp(30px,4vw,40px);line-height:1.05}
+.home{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.25);color:#fff;font-weight:800;text-decoration:none;margin-bottom:10px}
+.top p{margin:4px 0 0;opacity:.9}
+#topics{display:flex;flex-wrap:wrap;gap:8px}
+#topics button{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.25)}
+#topics button.on{background:var(--sun);color:#14183a;border-color:var(--sun)}
+#topics .rnd{background:transparent;border-style:dashed}
+</style>
+<header class="top band" style="padding-block:20px">
+  <div><a class="home" id="tt-home" href="/">🏠 Home</a><h1>Spider Board</h1><p>Pick a topic, ask the centre question, then follow the thread the student’s answer opens.</p></div>
+  <nav id="topics" aria-label="Topics"></nav>
+</header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
+@media(min-width:980px){.stage{grid-template-columns:minmax(0,430px) minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 10px 0 -4px var(--line)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tools .note{margin-left:auto;background:var(--cor);color:#fff}
+.crumbs{display:flex;flex-wrap:wrap;gap:2px 4px;font-size:14px;color:var(--mute);margin-bottom:6px}
+.crumbs button{min-height:32px;padding:2px 8px;background:none;color:var(--mute);font-weight:700;border-radius:8px}
+.crumbs button:hover{background:var(--soft)}
+.q{font-size:clamp(24px,2.6vw,32px);line-height:1.2;margin:4px 0 14px}
+.fu{font-family:Fredoka,sans-serif;font-size:20px;color:var(--cor);margin:-6px 0 14px}
+.lab{font-size:14px;font-weight:800;color:var(--mute);margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:36px;padding:4px 12px;font-size:15px;font-weight:600;border-radius:99px}
+.chips button.on{background:var(--cor);color:#fff}
+.starters{background:var(--board);border-radius:14px;padding:10px 14px;margin-top:12px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px 16px}
+.br{display:grid;gap:8px}
+.br button{display:flex;gap:12px;align-items:center;text-align:left;background:var(--soft);padding:10px 14px;border:2px solid transparent}
+.br button:hover{border-color:var(--cob)}
+.br .k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--cob);color:#fff;font-size:14px}
+.br .seen .k{background:var(--sun);color:#14183a}
+.br small{display:block;color:var(--mute);font-weight:600;font-size:14px}
+.end{background:var(--board);border-radius:14px;padding:12px 14px}
+.end p{margin:0 0 8px;font-weight:700}
+details.add{margin-top:16px;border-top:2px dashed var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:800;color:var(--cob);min-height:32px}
+:root[data-theme=dark] summary{color:var(--sun)}
+.add form{display:grid;gap:8px;margin-top:10px}
+input{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg)}
+.prim{background:var(--cob);color:#fff}
+.rm{background:none;color:var(--cor);padding-inline:0;margin-top:8px}
+</style>
+<main class="band stage">
+<section class="card" id="card" aria-live="polite"></section>
+
+<style>
+.board{background:var(--board);border-radius:26px;padding:10px;border:2px solid var(--line)}
+.board .fig{min-height:clamp(380px,58vh,640px)}
+#web text{font:700 13px Montserrat,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--board);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+#web .ring{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 6}
+#web .spoke{stroke:var(--line);stroke-width:1.2}
+#web .e{stroke:var(--line);stroke-width:2.5;fill:none}
+#web .e.seen{stroke:var(--sun);stroke-width:4}
+#web .e.path{stroke:var(--cob);stroke-width:5}
+#web g.n{cursor:pointer}
+#web g.n circle.b{fill:var(--card);stroke:var(--mute);stroke-width:2;stroke-dasharray:4 3}
+#web g.n.custom circle.b{stroke:var(--cor)}
+#web g.n.seen circle.b{fill:var(--sun);stroke:#c89400;stroke-dasharray:none}
+#web g.n.cur circle.b{fill:var(--cor);stroke:#fff;stroke-width:3;stroke-dasharray:none}
+#web g.n:hover circle.b{stroke:var(--cob);stroke-width:3}
+#web g.root circle.b{fill:var(--cob);stroke:#fff;stroke-width:3;stroke-dasharray:none}
+#web g.root.cur circle.b{fill:var(--cor)}
+#web g.root text{fill:#fff;stroke:none;font:600 15px Fredoka,sans-serif}
+#web .pulse{fill:none;stroke:var(--cor);stroke-width:3;animation:p 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes p{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:6px 8px 2px;font-weight:600}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+</style>
+<div class="board">
+  <div class="fig"><svg id="web" role="img" aria-label="Conversation web for the current topic"></svg></div>
+  <div class="legend"><span><i style="background:var(--cor)"></i>Now</span><span><i style="background:var(--sun)"></i>Talked about</span><span><i style="border:2px dashed var(--mute)"></i>Not yet</span><span><i style="border:2px dashed var(--cor)"></i>Your own branch</span><span>Keys: 1–9 choose · ← back · N notes</span></div>
+</div>
+</main>
+
+<style>
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--card);border-left:3px solid var(--cor);padding:20px;overflow-y:auto;transform:translateX(102%);transition:transform .25s;z-index:5;box-shadow:-20px 0 40px rgba(0,0,0,.18)}
+.drawer.open{transform:none}
+.drawer h2{font-size:26px}
+.drawer .hint{color:var(--mute);font-size:14px;margin:4px 0 14px}
+.drawer form{display:grid;gap:8px}
+.drawer label{font-size:14px;font-weight:800}
+#nlist{padding-left:22px;margin:16px 0}
+#nlist li{margin-bottom:10px}
+#nlist .x{min-height:32px;padding:0 8px;background:none;color:var(--cor)}
+#nlist em{color:var(--mute);font-style:normal}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#out{width:100%;min-height:150px;margin-top:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font:15px/1.5 Montserrat,sans-serif;padding:10px}
+</style>
+<aside id="notes" class="drawer" aria-label="Feedback notes">
+  <div class="row" style="justify-content:space-between"><h2>Feedback notes</h2><button id="nclose" aria-label="Close notes">Close</button></div>
+  <p class="hint">Write down slips while the student talks. Close this drawer before you share your screen, then go through 2–3 points at the end.</p>
+  <form id="nform">
+    <label for="ns">Student said</label><input id="ns" placeholder="I am agree with you">
+    <label for="nb">Better</label><input id="nb" placeholder="I agree with you">
+    <label for="nw">New word or phrase (optional)</label><input id="nw" placeholder="to be fond of something">
+    <button class="prim">Add note</button>
+  </form>
+  <ol id="nlist"></ol>
+  <div class="row"><button id="ncopy" class="prim">Copy for parents</button><button id="nclear">Clear all</button></div>
+  <textarea id="out" readonly hidden></textarea>
+</aside>
+
+<script>
+{
+const D=[
+['games','Games',[null,'Games','Do you play video games? What kind of games do you like?',[
+ ['Plays a lot','Favourite game','What’s your favourite game right now? Explain how to play it to someone who has never tried it.',[
+  ['Plays with friends online','Playing together','Do you prefer playing with friends or with strangers online? Why?'],
+  ['Likes story games','Game to film','If your favourite game became a film, who would be the main character and what would happen?']]],
+ ['Plays sometimes','Screen time','How much time do you think teenagers should spend on games each day? Who should decide?',[
+  ['Parents should decide','Rules at home','What rules do you have at home about phones or games? Do you think they’re fair?'],
+  ['Teens should decide','Being responsible','How can a teenager show they’re responsible enough to make their own choices?']]],
+ ['Doesn’t play much','Other games','What about board games, card games or sport? Which one do you enjoy most?',[
+  ['Board or card games','Winning and losing','Are you a good loser? Tell me about a time you won or lost a game.'],
+  ['Sport','Team or solo','Do you prefer team sports or doing sport alone? What’s the difference?']]]]]],
+['school','School',[null,'School','What’s a normal school day like for you, from the morning to the evening?',[
+ ['Enjoys school','Best subject','Which subject do you enjoy most, and what makes it interesting?',[
+  ['Science or maths','Real life','How might you use this subject in real life, or in a job one day?'],
+  ['Languages or arts','Proud of it','Tell me about something you made or wrote at school that you were proud of.']]],
+ ['Finds it busy','Pressure','What’s the hardest part of school for you: homework, tests or something else?',[
+  ['Homework or tests','Study tips','What’s your best tip for remembering things before a test?'],
+  ['Too much to do','Free afternoon','If you had one free afternoon with no homework, how would you spend it?']]],
+ ['Talks about friends','Friends','Who do you usually sit with at lunch? What do you talk about?',[
+  ['Lots of friends','A good friend','What makes someone a really good friend?'],
+  ['A few close friends','New students','What advice would you give a new student who doesn’t know anyone?']]]]]],
+['science','Science',[null,'Science','If you could be a scientist for one day, what would you want to discover?',[
+ ['Space','Space','Would you like to go to space? What would you take with you?',[
+  ['Yes!','Life on Mars','Imagine living on Mars. What would be the best and worst things about daily life?'],
+  ['No way','Worth it?','Why do you think so many people want to explore space? Is it worth the money?']]],
+ ['Animals or nature','Animals','Which animal do you find most amazing? What can it do?',[
+  ['A living animal','Protecting nature','What could people in your city do to protect animals and nature?'],
+  ['An extinct animal','Bring them back?','If scientists could bring back dinosaurs, should they? What might go wrong?']]],
+ ['Technology or AI','Technology','Which invention couldn’t you live without? Why?',[
+  ['Phone or internet','No internet','How would your day be different without the internet?'],
+  ['Robots or AI','Robot helper','Would you like a robot to help you at home or at school? What jobs would it do?']]]]]],
+['history','History',[null,'History','If you had a time machine, which time and place would you visit?',[
+ ['The past','The past','What do you think daily life was like there? What would you eat, wear and do?',[
+  ['Sounds exciting','Meet someone','Which famous person from history would you like to meet? What would you ask them?'],
+  ['Sounds hard','Then and now','What’s one thing from modern life you would miss most in the past?']]],
+ ['The future','The future','What do you think the world will be like in 100 years?',[
+  ['Better','Hopes','What’s one problem you hope people will have solved by then?'],
+  ['Worse','Worries','What worries you about the future? What could we do now to change it?']]],
+ ['Not sure','History class','What have you learned in history class recently? What surprised you most?',[
+  ['Found it interesting','Tell the story','Tell me the story as if I know nothing: what happened first, next and in the end?'],
+  ['Found it boring','Make it fun','How could teachers make history lessons more exciting?']]]]]],
+['hobbies','Hobbies',[null,'Hobbies','What do you like doing in your free time?',[
+ ['Something active','Getting active','How did you start this hobby? Who taught you?',[
+  ['Does it with others','Team spirit','What do you like about doing it with other people?'],
+  ['Does it alone','Getting better','How do you practise and get better? What’s your next goal?']]],
+ ['Something creative','Creating','What do you make or create? Describe the best thing you’ve made.',[
+  ['Music or art','Ideas','Where do you get your ideas from?'],
+  ['Building or coding','Step by step','Explain step by step how you made something you’re proud of.']]],
+ ['Relaxing at home','Chilling out','What do you watch, read or listen to when you relax?',[
+  ['Videos or shows','Recommend it','Recommend a show or channel to me. Why should I watch it?'],
+  ['Books or music','Guess it','Describe a book or song you love without saying its name. Can I guess it?']]]]]],
+['future','Future me',[null,'Future me','What job would you like to do when you grow up?',[
+ ['Knows already','Dream job','What would a day in that job look like? What would you do first in the morning?',[
+  ['Needs university','Getting there','What do you need to study or learn to get that job?'],
+  ['Wants to be famous','Fame','Would you like to be famous? What would be good and bad about it?']]],
+ ['Not sure yet','Strengths','What are you good at? What do your friends ask you for help with?',[
+  ['Names a skill','Using skills','Which jobs could use that skill? Let’s think of three.'],
+  ['Can’t think of one','Ideal workplace','Would you prefer to work indoors or outdoors, alone or in a team? Why?']]],
+ ['Wants to live abroad','Abroad','Which country would you like to live in one day? Why there?',[
+  ['A big city','City life','What makes a city a great place to live?'],
+  ['Somewhere quiet','Quiet life','What would you miss about busy city life?']]]]]],
+['whatif','What if…',[null,'What if…','What if you woke up tomorrow with one superpower? Which one would you choose?',[
+ ['Flying or speed','Moving fast','Where would you go first? Describe the journey.',[
+  ['Somewhere far','Far away','What would you do when you got there? Who would you take?'],
+  ['Around the city','Hero or not','Would you use your power to help people, or keep it a secret? Why?']]],
+ ['Mind reading','Mind reading','Whose mind would you read? Would it be a good idea?',[
+  ['Sounds fun','Secrets','Is it ever OK to keep a secret from a friend? When?'],
+  ['Sounds scary','Privacy','Why do people need privacy? How do phones and apps affect it?']]],
+ ['Invisibility or time travel','Rule breaker','What’s one harmless rule you’d break if no one could see you?',[
+  ['A funny answer','Funniest day','Tell me about the funniest thing that has ever happened to you.'],
+  ['A serious answer','Fair rules','Which school or home rule would you change, and what would you replace it with?']]]]]]
+];
+const PUSH=['Why?','Can you give an example?','How did you feel?','Tell me more.','What would you do differently?','Do your friends agree?'];
+const START=['I think…','In my opinion…','The main reason is…','For example…','On the other hand…','If I could…, I would…','It reminds me of…'];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cust=load('sb-custom',{}),notes=load('sb-notes',[]);
+let tk='games',root,byId={},cur,fu=null,showStart=false;const visited={};
+
+function mk(arr,id,d,p){const n={id,a:arr[0],l:arr[1],q:arr[2],d,p,c:[],custom:false,uid:null};
+  n.c=(arr[3]||[]).map((x,i)=>mk(x,id+'.'+i,d+1,n));
+  ((cust[tk]||{})[id]||[]).forEach(x=>{const ch=mk([x.a,x.l,x.q],id+'.u'+x.uid,d+1,n);ch.custom=true;ch.uid=x.uid;n.c.push(ch)});
+  byId[id]=n;return n}
+function build(){byId={};root=mk(D.find(t=>t[0]===tk)[2],tk,0,null)}
+function go(id){cur=byId[id]||root;fu=null;(visited[tk]??=new Set).add(cur.id);render()}
+function topic(k,keepId){tk=k;build();go(keepId&&byId[keepId]?keepId:root.id)}
+
+function renderTopics(){$('#topics').innerHTML=D.map(t=>`<button data-t="${t[0]}" class="${t[0]===tk?'on':''}">${esc(t[1])}</button>`).join('')+'<button class="rnd" data-t="?">Surprise me</button>'}
+
+function anc(n){const a=[];while(n){a.unshift(n);n=n.p}return a}
+function renderCard(){
+  const seen=visited[tk]||new Set,path=anc(cur);
+  const kids=cur.c.map((c,i)=>`<button data-go="${esc(c.id)}" class="${seen.has(c.id)?'seen':''}"><span class="k">${i+1}</span><span>If the answer is: <b>${esc(c.a)}</b><small>Next: ${esc(c.l)}</small></span></button>`).join('');
+  const unvisited=Object.values(byId).find(n=>!seen.has(n.id)&&n.p);
+  $('#card').innerHTML=`
+  <div class="tools"><button data-act="back" ${cur.p?'':'disabled'}>← Back</button><button data-act="restart">Restart topic</button><button data-act="start" aria-pressed="${showStart}">Sentence starters</button><button class="note" data-act="notes">Notes (${notes.length})</button></div>
+  <div class="crumbs">${path.map((n,i)=>`${i?'<span>›</span>':''}<button data-go="${esc(n.id)}">${esc(n.l)}</button>`).join('')}</div>
+  <h2 class="q">${esc(cur.q)}</h2>${fu?`<p class="fu">${esc(fu)}</p>`:''}
+  <div class="lab">Push further</div><div class="chips">${PUSH.map(p=>`<button data-fu="${esc(p)}" class="${p===fu?'on':''}">${esc(p)}</button>`).join('')}</div>
+  ${showStart?`<div class="starters">${START.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}
+  <div class="lab">${kids?'Where next? Follow the answer':'End of this thread'}</div>
+  ${kids?`<div class="br">${kids}</div>`:`<div class="end"><p>Good place to pause for feedback, or jump to a new thread.</p><div class="row">${cur.p?'<button data-act="back">Back a step</button>':''}${unvisited?`<button data-go="${esc(unvisited.id)}">Try “${esc(unvisited.l)}”</button>`:''}<button data-act="next">Next topic</button></div></div>`}
+  ${cur.custom?'<button class="rm" data-act="rm">Remove this branch</button>':''}
+  <details class="add"><summary>Add your own branch from here</summary>
+   <form id="addf"><input id="fa" required placeholder="If the answer is… (e.g. Loves Minecraft)"><input id="fl" required maxlength="22" placeholder="Short label for the web (e.g. Building)"><input id="fq" required placeholder="Your next question"><button class="prim">Add branch</button></form></details>`;
+}
+
+const s=$('#web');
+function draw(){
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!root)return;
+  const nodes=Object.values(byId),maxD=Math.max(...nodes.map(n=>n.d)),seen=visited[tk]||new Set,path=new Set(anc(cur).map(n=>n.id));
+  const leaves=n=>n.c.length?n.c.reduce((t,c)=>t+leaves(c),0):1,L=leaves(root);let i=0;
+  (function place(n){if(!n.c.length)n.t=-Math.PI/2+(i++ +.5)/L*2*Math.PI;else{n.c.forEach(place);n.t=(n.c[0].t+n.c[n.c.length-1].t)/2}})(root);
+  const narrow=W<560,cx=W/2,cy=H/2,rx=(W/2-(narrow?70:150))/maxD,ry=(H/2-30)/maxD;
+  nodes.forEach(n=>{n.x=cx+Math.cos(n.t)*n.d*rx;n.y=cy+Math.sin(n.t)*n.d*ry});
+  let o='';
+  for(let k=1;k<=maxD;k++)o+=`<ellipse class="ring" cx="${cx}" cy="${cy}" rx="${k*rx}" ry="${k*ry}"/>`;
+  nodes.filter(n=>!n.c.length).forEach(n=>{o+=`<line class="spoke" x1="${cx}" y1="${cy}" x2="${cx+Math.cos(n.t)*maxD*rx*1.06}" y2="${cy+Math.sin(n.t)*maxD*ry*1.06}"/>`});
+  nodes.filter(n=>n.p).forEach(n=>{const p=n.p,mx=(p.x+n.x)/2+(cy-(p.y+n.y)/2)*.08,my=(p.y+n.y)/2+((p.x+n.x)/2-cx)*.08;
+    o+=`<path class="e ${path.has(n.id)?'path':seen.has(n.id)?'seen':''}" d="M${p.x},${p.y} Q${mx},${my} ${n.x},${n.y}"/>`});
+  nodes.forEach(n=>{const isC=n===cur,r=n.d?(isC?17:12):(narrow?30:38),c=Math.cos(n.t),sn=Math.sin(n.t);
+    let lab;if(!n.d)lab=`<text x="${n.x}" y="${n.y+5}" text-anchor="middle">${esc(n.l.length>11&&narrow?n.l.slice(0,10)+'…':n.l)}</text>`;
+    else{let tx=n.x+c*(r+8);const ty=n.y+sn*(r+8)+(sn>.35?11:sn<-.35?-2:5),an=c>.25?'start':c<-.25?'end':'middle',tw=n.l.length*7.6;if(an==='end')tx=Math.max(tx,tw+4);else if(an==='start')tx=Math.min(tx,W-tw-4);else tx=Math.min(Math.max(tx,tw/2+4),W-tw/2-4);lab=`<text x="${tx}" y="${ty}" text-anchor="${an}">${esc(n.l)}</text>`}
+    o+=`<g class="n ${n.d?'':'root'} ${isC?'cur':''} ${seen.has(n.id)?'seen':''} ${n.custom?'custom':''}" data-go="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(n.l)}">${isC?`<circle class="pulse" cx="${n.x}" cy="${n.y}" r="${r}"/>`:''}<circle class="b" cx="${n.x}" cy="${n.y}" r="${r}"/>${lab}</g>`});
+  s.innerHTML=o;
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+function renderNotes(){
+  $('#nlist').innerHTML=notes.map((n,i)=>`<li>${n.s?`<em>${esc(n.s)}</em> → `:''}<b>${esc(n.b)}</b>${n.w?`<br>New: ${esc(n.w)}`:''} <button class="x" data-del="${i}" aria-label="Delete note">×</button></li>`).join('')||'<p class="hint">No notes yet.</p>';
+}
+function render(){renderTopics();renderCard();draw()}
+
+function act(a){
+  if(a==='back'&&cur.p)go(cur.p.id);
+  if(a==='restart'){visited[tk]=new Set;go(root.id)}
+  if(a==='start'){showStart=!showStart;renderCard()}
+  if(a==='notes')openNotes(true);
+  if(a==='next'){const i=D.findIndex(t=>t[0]===tk);topic(D[(i+1)%D.length][0])}
+  if(a==='rm'){const p=cur.p.id,list=(cust[tk]||{})[p]||[];cust[tk][p]=list.filter(x=>x.uid!==cur.uid);save('sb-custom',cust);build();go(p)}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go],[data-act],[data-t],[data-fu],[data-del]');if(!b)return;
+  if(b.dataset.go)go(b.dataset.go);
+  else if(b.dataset.act)act(b.dataset.act);
+  else if(b.dataset.t){let k=b.dataset.t;if(k==='?'){const o=D.filter(t=>t[0]!==tk);k=o[Math.floor(Math.random()*o.length)][0]}topic(k)}
+  else if(b.dataset.fu){fu=fu===b.dataset.fu?null:b.dataset.fu;renderCard()}
+  else if(b.dataset.del){notes.splice(+b.dataset.del,1);save('sb-notes',notes);renderNotes();renderCard()}
+});
+s.addEventListener('keydown',e=>{const g=e.target.closest('[data-go]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(g.dataset.go)}});
+document.addEventListener('submit',e=>{
+  if(e.target.id==='addf'){e.preventDefault();const a=$('#fa').value.trim(),l=$('#fl').value.trim(),q=$('#fq').value.trim();if(!a||!l||!q)return;
+    const uid=Date.now().toString(36);((cust[tk]??={})[cur.id]??=[]).push({a,l,q,uid});save('sb-custom',cust);const pid=cur.id;build();cur=byId[pid];go(pid+'.u'+uid)}
+  if(e.target.id==='nform'){e.preventDefault();const n={s:$('#ns').value.trim(),b:$('#nb').value.trim(),w:$('#nw').value.trim()};if(!n.s&&!n.b&&!n.w)return;
+    notes.push(n);save('sb-notes',notes);e.target.reset();$('#ns').focus();renderNotes();renderCard()}
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea,summary'))return;
+  if(e.key==='Escape'&&$('#notes').classList.contains('open'))return openNotes(false);
+  if(/^[1-9]$/.test(e.key)&&cur.c[+e.key-1])go(cur.c[+e.key-1].id);
+  else if(e.key==='ArrowLeft'||e.key==='Backspace'){if(cur.p){e.preventDefault();go(cur.p.id)}}
+  else if(e.key.toLowerCase()==='n')openNotes(!$('#notes').classList.contains('open'));
+});
+function openNotes(on){$('#notes').classList.toggle('open',on);if(on){renderNotes();$('#ns').focus()}}
+$('#nclose').onclick=()=>openNotes(false);
+$('#ncopy').onclick=async()=>{
+  const names=D.filter(t=>(visited[t[0]]||new Set).size>1).map(t=>t[1]);
+  let txt=`Today we talked about: ${(names.length?names:[D.find(t=>t[0]===tk)[1]]).join(', ')}.\n\nUseful corrections:\n`;
+  notes.filter(n=>n.s||n.b).forEach((n,i)=>{txt+=`${i+1}. ${n.s?`You said: "${n.s}"\n   Better: `:''}"${n.b}"\n`});
+  const w=notes.map(n=>n.w).filter(Boolean);if(w.length)txt+=`\nNew words and phrases: ${w.join(', ')}\n`;
+  const out=$('#out');out.value=txt;out.hidden=false;
+  try{await navigator.clipboard.writeText(txt);$('#ncopy').textContent='Copied!'}catch(err){out.select();$('#ncopy').textContent='Select and copy below'}
+  setTimeout(()=>$('#ncopy').textContent='Copy for parents',2000);
+};
+let armed=false;$('#nclear').onclick=()=>{if(!armed){armed=true;$('#nclear').textContent='Tap again to clear';setTimeout(()=>{armed=false;$('#nclear').textContent='Clear all'},2500);return}
+  notes=[];save('sb-notes',notes);armed=false;$('#nclear').textContent='Clear all';$('#out').hidden=true;renderNotes();renderCard()};
+
+topic('games');
+if(window.parent!==window)$('#tt-home').style.display='none';
+$('#tt-home').onclick=e=>{if(window.parent!==window){e.preventDefault();try{window.parent.postMessage({pq:'close'},'*')}catch(x){}}};
+}
+</script>
+</body>
+</html>
