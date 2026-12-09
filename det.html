@@ -356,12 +356,37 @@ function lcs(a,b){const d=Array(b.length+1).fill(0);for(let i=1;i<=a.length;i++)
 
 /* ---------- speech ---------- */
 const TTS={ok:'speechSynthesis' in window,voices:[],rate:0.92,
- load(){if(!this.ok)return;try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));const gb=v.filter(x=>/GB|IE|AU/i.test(x.lang)||/UK|British/i.test(x.name));this.voices=gb.length>=2?gb.concat(v.filter(x=>!gb.includes(x))):v}catch(e){}},
- fem:/female|woman|serena|kate|libby|sonia|hazel|susan|martha|fiona|moira|tessa|karen|samantha|victoria|zira|emma|amy|olivia|maisie|mia|aria|jenny|natasha|clara|catherine/i,
- mal:/male|daniel|arthur|george|ryan|thomas|oliver|alex|fred|david|mark|guy|rishi|james|brian|william|lee|aaron|gordon|eric/i,
- pick(g,i=0){const vs=this.voices;if(!vs.length)return null;const want=vs.filter(v=>g==='f'?this.fem.test(v.name):(!this.fem.test(v.name)&&this.mal.test(v.name)));const pool=want.length?want:vs;return pool[i%pool.length]},
+ load(){if(!this.ok)return;try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)&&this.score(x)>-50);v.sort((a,b)=>this.score(b)-this.score(a));this.voices=v}catch(e){}},
+ /* quality score: natural/neural online voices first, then Google, then the computer's own voices; novelty and child voices pushed out */
+ score(v){const n=v.name;let s=0;
+  if(/natural|neural/i.test(n))s+=60;if(/online/i.test(n))s+=30;if(/premium|enhanced/i.test(n))s+=40;if(/google/i.test(n))s+=25;
+  if(/en[-_]GB/i.test(v.lang))s+=12;else if(/en[-_](AU|IE|NZ|CA|US)/i.test(v.lang))s+=6;
+  if(/compact|espeak|desktop/i.test(n))s-=20;
+  if(/\b(maisie|ana)\b/i.test(n))s-=60;
+  if(/\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley)\b/i.test(n))s-=100;
+  return s},
+ fem:/\b(female|woman|google us english|serena|kate|libby|sonia|hazel|susan|martha|fiona|moira|tessa|karen|samantha|victoria|zira|emma|amy|olivia|mia|aria|jenny|michelle|ava|natasha|clara|emily|molly|neerja|catherine|linda|allison|zoe|nicky|veena|stephanie|heera)/i,
+ mal:/\b(male|man\b|daniel|arthur|george|ryan|thomas|oliver|alex|david|mark|guy|rishi|james|brian|william|lee|aaron|gordon|eric|andrew|christopher|roger|steffan|connor|liam|mitchell|prabhat|tom|evan|nathan|richard|sean|ravi)/i,
+ gender(v){return this.fem.test(v.name)?'f':this.mal.test(v.name)?'m':''},
+ chosen(g){try{return localStorage.getItem('tt.voice.'+g)||''}catch(e){return ''}},
+ choose(g,name){try{localStorage.setItem('tt.voice.'+g,name)}catch(e){}},
+ list(g){const vs=this.voices;let pool=vs.filter(v=>this.gender(v)===g);if(!pool.length)pool=vs.filter(v=>!this.gender(v));if(!pool.length)pool=vs;return pool},
+ /* best voice of that gender; i = 2nd, 3rd… best; 'used' = voice names already taken by other speakers, so every speaker sounds different */
+ pick(g,i=0,used){let pool=this.list(g);if(!pool.length)return null;
+  const ch=this.chosen(g),c=ch&&pool.find(v=>v.name===ch);if(c)pool=[c].concat(pool.filter(v=>v!==c));
+  const top=Math.max(...pool.map(v=>this.score(v))),good=pool.filter(v=>v===c||this.score(v)>=top-45);
+  if(used){const free=good.find(v=>!used.has(v.name))||pool.find(v=>!used.has(v.name))||this.voices.find(v=>!used.has(v.name)&&this.gender(v)!==(g==='f'?'m':'f'));return free||pool[0]}
+  return good[i%good.length]},
+ /* split into sentences for smooth playback, but never inside B.C., Mr., £3.50, 7.30 etc. */
+ split(text){const out=[];let last=0,m;const re=/[.!?…]+["'”’)]*\s+/g;
+  while((m=re.exec(text))){const end=m.index+m[0].length,word=(text.slice(last,m.index+1).match(/(\S+)$/)||['',''])[1],nxt=text[end]||'';
+   if(/^["'“‘(]?(?:(?:[A-Za-z]\.)+|Mr\.|Mrs\.|Ms\.|Dr\.|St\.|Prof\.|Mt\.|No\.|vs\.|etc\.|approx\.)$/.test(word)||/^[a-z0-9,;:]/.test(nxt))continue;
+   out.push(text.slice(last,end).trim());last=end}
+  if(last<text.length)out.push(text.slice(last).trim());
+  const res=[];out.filter(Boolean).forEach(c=>{while(c.length>220){let cut=c.lastIndexOf(', ',200);if(cut<60)cut=c.lastIndexOf(' ',200);if(cut<1)break;res.push(c.slice(0,cut+1).trim());c=c.slice(cut+1).trim()}res.push(c)});
+  return res.length?res:[text]},
  stop(){if(this.ok)try{speechSynthesis.cancel()}catch(e){}},
- say(text,o={}){const gen=GEN;return new Promise(res=>{if(!this.ok)return res();const parts=text.match(/[^.!?…]+[.!?…]*\s*/g)||[text];let k=0;const next=()=>{if(gen!==GEN||k>=parts.length)return res();
+ say(text,o={}){const gen=GEN;return new Promise(res=>{if(!this.ok)return res();const parts=this.split(text);let k=0;const next=()=>{if(gen!==GEN||k>=parts.length)return res();
    const u=new SpeechSynthesisUtterance(parts[k++].trim());if(o.voice)u.voice=o.voice;u.lang=(o.voice&&o.voice.lang)||'en-GB';u.rate=o.rate||this.rate;
    let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(t);next()};u.onend=fin;u.onerror=fin;const t=setTimeout(fin,Math.max(8000,u.text.length*140));try{speechSynthesis.speak(u)}catch(e){fin()}};next()})}};
 if(TTS.ok){TTS.load();try{speechSynthesis.onvoiceschanged=()=>TTS.load()}catch(e){}}

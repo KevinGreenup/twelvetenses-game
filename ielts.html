@@ -1126,12 +1126,37 @@ let actx;function beep(f=880,d=.25){try{actx=actx||new(window.AudioContext||wind
 
 /* ---------- TEXT TO SPEECH ---------- */
 const TTS={ok:'speechSynthesis' in window,voices:[],rate:+store.get('rate',0.95),
- load(){if(!this.ok)return;try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));const gb=v.filter(x=>/GB|IE|AU/i.test(x.lang)||/UK|British/i.test(x.name));this.voices=gb.length>=2?gb.concat(v.filter(x=>!gb.includes(x))):v}catch(e){}},
- fem:/female|woman|serena|kate|libby|sonia|hazel|susan|martha|fiona|moira|tessa|karen|samantha|victoria|zira|emma|amy|olivia|maisie|mia|aria|jenny|natasha|clara|catherine/i,
- mal:/male|daniel|arthur|george|ryan|thomas|oliver|alex|fred|david|mark|guy|rishi|james|brian|william|lee|aaron|gordon|eric/i,
- pick(g,i){const vs=this.voices;if(!vs.length)return null;const want=vs.filter(v=>g==='f'?this.fem.test(v.name):(!this.fem.test(v.name)&&this.mal.test(v.name)));const pool=want.length?want:vs;return pool[i%pool.length]},
+ load(){if(!this.ok)return;try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)&&this.score(x)>-50);v.sort((a,b)=>this.score(b)-this.score(a));this.voices=v}catch(e){}},
+ /* quality score: natural/neural online voices first, then Google, then the computer's own voices; novelty and child voices pushed out */
+ score(v){const n=v.name;let s=0;
+  if(/natural|neural/i.test(n))s+=60;if(/online/i.test(n))s+=30;if(/premium|enhanced/i.test(n))s+=40;if(/google/i.test(n))s+=25;
+  if(/en[-_]GB/i.test(v.lang))s+=12;else if(/en[-_](AU|IE|NZ|CA|US)/i.test(v.lang))s+=6;
+  if(/compact|espeak|desktop/i.test(n))s-=20;
+  if(/\b(maisie|ana)\b/i.test(n))s-=60;
+  if(/\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley)\b/i.test(n))s-=100;
+  return s},
+ fem:/\b(female|woman|google us english|serena|kate|libby|sonia|hazel|susan|martha|fiona|moira|tessa|karen|samantha|victoria|zira|emma|amy|olivia|mia|aria|jenny|michelle|ava|natasha|clara|emily|molly|neerja|catherine|linda|allison|zoe|nicky|veena|stephanie|heera)/i,
+ mal:/\b(male|man\b|daniel|arthur|george|ryan|thomas|oliver|alex|david|mark|guy|rishi|james|brian|william|lee|aaron|gordon|eric|andrew|christopher|roger|steffan|connor|liam|mitchell|prabhat|tom|evan|nathan|richard|sean|ravi)/i,
+ gender(v){return this.fem.test(v.name)?'f':this.mal.test(v.name)?'m':''},
+ chosen(g){try{return localStorage.getItem('tt.voice.'+g)||''}catch(e){return ''}},
+ choose(g,name){try{localStorage.setItem('tt.voice.'+g,name)}catch(e){}},
+ list(g){const vs=this.voices;let pool=vs.filter(v=>this.gender(v)===g);if(!pool.length)pool=vs.filter(v=>!this.gender(v));if(!pool.length)pool=vs;return pool},
+ /* best voice of that gender; i = 2nd, 3rd… best; 'used' = voice names already taken by other speakers, so every speaker sounds different */
+ pick(g,i=0,used){let pool=this.list(g);if(!pool.length)return null;
+  const ch=this.chosen(g),c=ch&&pool.find(v=>v.name===ch);if(c)pool=[c].concat(pool.filter(v=>v!==c));
+  const top=Math.max(...pool.map(v=>this.score(v))),good=pool.filter(v=>v===c||this.score(v)>=top-45);
+  if(used){const free=good.find(v=>!used.has(v.name))||pool.find(v=>!used.has(v.name))||this.voices.find(v=>!used.has(v.name)&&this.gender(v)!==(g==='f'?'m':'f'));return free||pool[0]}
+  return good[i%good.length]},
+ /* split into sentences for smooth playback, but never inside B.C., Mr., £3.50, 7.30 etc. */
+ split(text){const out=[];let last=0,m;const re=/[.!?…]+["'”’)]*\s+/g;
+  while((m=re.exec(text))){const end=m.index+m[0].length,word=(text.slice(last,m.index+1).match(/(\S+)$/)||['',''])[1],nxt=text[end]||'';
+   if(/^["'“‘(]?(?:(?:[A-Za-z]\.)+|Mr\.|Mrs\.|Ms\.|Dr\.|St\.|Prof\.|Mt\.|No\.|vs\.|etc\.|approx\.)$/.test(word)||/^[a-z0-9,;:]/.test(nxt))continue;
+   out.push(text.slice(last,end).trim());last=end}
+  if(last<text.length)out.push(text.slice(last).trim());
+  const res=[];out.filter(Boolean).forEach(c=>{while(c.length>220){let cut=c.lastIndexOf(', ',200);if(cut<60)cut=c.lastIndexOf(' ',200);if(cut<1)break;res.push(c.slice(0,cut+1).trim());c=c.slice(cut+1).trim()}res.push(c)});
+  return res.length?res:[text]},
  stop(){if(this.ok)try{speechSynthesis.cancel()}catch(e){}},
- say(text,o={}){return new Promise(res=>{if(!this.ok)return res();const parts=text.match(/[^.!?…]+[.!?…]*\s*/g)||[text];let k=0;const next=()=>{if(o.cancelled&&o.cancelled())return res();if(k>=parts.length)return res();
+ say(text,o={}){return new Promise(res=>{if(!this.ok)return res();const parts=this.split(text);let k=0;const next=()=>{if(o.cancelled&&o.cancelled())return res();if(k>=parts.length)return res();
    const u=new SpeechSynthesisUtterance(parts[k++].trim());if(o.voice)u.voice=o.voice;u.lang=(o.voice&&o.voice.lang)||'en-GB';u.rate=o.rate||this.rate;u.pitch=o.pitch||1;
    let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(t);next()};u.onend=fin;u.onerror=fin;const t=setTimeout(fin,Math.max(8000,u.text.length*140));try{speechSynthesis.speak(u)}catch(e){fin()}};next()})}};
 if(TTS.ok){TTS.load();try{speechSynthesis.onvoiceschanged=()=>TTS.load()}catch(e){}}
@@ -1223,12 +1248,20 @@ function listening(){
  const tests=[1,2];
  app.innerHTML=`<h1 class="title">Listening</h1><p class="lead">The recordings are read aloud by your browser's voices, with a different voice for each speaker. <b>Exam mode</b> plays once with no pausing, like the real test. <b>Practice mode</b> lets you pause, replay and read the transcript.</p>
  <div class="card"><h2>Mode</h2><div class="seg" id="lmode"><button data-m="exam">🎧 Exam mode</button><button data-m="prac">🔁 Practice mode</button></div>
- <div class="row" style="margin-top:12px"><span class="muted" style="font-weight:700">Voice speed</span><select class="rate" id="lrate">${[0.8,0.9,0.95,1,1.1].map(r=>`<option value="${r}" ${r==TTS.rate?'selected':''}>${r===0.95?'Normal (0.95)':r+'×'}</option>`).join('')}</select></div></div>
+ <div class="row" style="margin-top:12px"><span class="muted" style="font-weight:700">Voice speed</span><select class="rate" id="lrate">${[0.8,0.9,0.95,1,1.1].map(r=>`<option value="${r}" ${r==TTS.rate?'selected':''}>${r===0.95?'Normal (0.95)':r+'×'}</option>`).join('')}</select></div>
+ <div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px" id="vrow"></div><p class="muted" id="vtip" style="font-size:13px;margin:6px 0 0"></p></div>
  ${tests.map(t=>`<div class="card"><h2>Test ${t}</h2><div class="picks"><button class="pick full" data-t="${t}" data-p="0"><span class="best">${best('L'+t+' full')??''}${best('L'+t+' full')!=null?'/40':''}</span><b>Full test</b><small>Parts 1–4 · 40 questions · band score</small></button>
  ${LISTENING.filter(p=>p.test===t).map(p=>`<button class="pick" data-t="${t}" data-p="${p.part}"><span class="best">${best('L'+t+'.'+p.part)??''}${best('L'+t+'.'+p.part)!=null?'/10':''}</span><b>Part ${p.part}: ${esc(p.title)}</b><small>${['','Conversation · everyday','Monologue · everyday','Conversation · academic','Lecture · academic'][p.part]}</small></button>`).join('')}</div></div>`).join('')}`;
  let mode=store.get('lmode','exam');const setM=()=>app.querySelectorAll('#lmode button').forEach(b=>b.classList.toggle('sel',b.dataset.m===mode));setM();
  app.querySelectorAll('#lmode button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;store.set('lmode',mode);setM()}));
  $('#lrate').addEventListener('change',e=>{TTS.rate=+e.target.value;store.set('rate',TTS.rate)});
+ const vrow=()=>{const r=$('#vrow');if(!r||!TTS.ok)return;const nm=v=>esc(v.name.replace(/^Microsoft /,'').replace(/ - English.*$/,'').replace(/ Online \(Natural\)/,' (Natural)'))+' · '+v.lang;
+  r.innerHTML=['f','m'].map(g=>{const L=TTS.list(g),cur=TTS.pick(g,0);return `<span class="muted" style="font-weight:700">${g==='f'?'Woman':'Man'}</span><select class="rate" data-g="${g}" style="max-width:260px">${L.slice(0,20).map(v=>`<option value="${esc(v.name)}" ${cur&&v.name===cur.name?'selected':''}>${nm(v)}</option>`).join('')}</select><button class="btn sm" data-tg="${g}" type="button">▶</button>`}).join('');
+  r.querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>TTS.choose(s.dataset.g,s.value)));
+  r.querySelectorAll('[data-tg]').forEach(b=>b.addEventListener('click',()=>{TTS.stop();TTS.say(b.dataset.tg==='f'?'Hello, this is the voice for female speakers in the listening test.':'Hello, this is the voice for male speakers in the listening test.',{voice:TTS.pick(b.dataset.tg,0)})}));
+  const nat=TTS.voices.some(v=>TTS.score(v)>=60),goog=TTS.voices.some(v=>/google/i.test(v.name));
+  $('#vtip').innerHTML=nat?'✅ Natural voices found: the best ones are chosen automatically, and each speaker gets a different voice.':goog?'Good-quality Google voices are in use. For even more natural voices, open this page in <b>Microsoft Edge</b>.':'⚠️ Only basic voices are available in this browser. For human-sounding voices, open this page in <b>Microsoft Edge</b> (or Google Chrome).'};
+ vrow();if(TTS.ok&&!TTS.voices.length)setTimeout(vrow,700);
  app.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{const t=+b.dataset.t,p=+b.dataset.p;listenRun(LISTENING.filter(x=>x.test===t&&(!p||x.part===p)),mode,p?`L${t}.${p}`:`L${t} full`)}))}
 function listenRun(parts,mode,key){
  const exam=mode==='exam';let cur=0;
@@ -1252,9 +1285,9 @@ function listenRun(parts,mode,key){
   resultModal('Listening results',res,LBAND,per+'<p class="muted" style="font-size:14px">Open the transcript: the answers are highlighted with their question numbers.</p>')})}
 function makePlayer(p,i,exam){const lines=parseScript(p);let k=0,on=false,token=0,used=false;
  const box=$('#pl'+i),now=$('#now'+i),pb=$('#pb'+i),ts=$('#ts'+i);
- let vmap={};const voices=()=>{vmap={};let fi=0,mi=0;Object.entries(p.sp).forEach(([c,s])=>{vmap[c]={voice:TTS.pick(s.g,s.g==='f'?fi++:mi++),pitch:s.g==='f'?1.08:0.92}});
+ let vmap={};const voices=()=>{vmap={};const used=new Set();Object.entries(p.sp).forEach(([c,s])=>{const v=TTS.pick(s.g,0,used);if(v)used.add(v.name);vmap[c]={voice:v,pitch:1}});
  // if two speakers share one voice, change pitch to tell them apart
- const seen=new Map();Object.values(vmap).forEach(v=>{const n=v.voice?v.voice.name:'x';if(seen.has(n)){v.pitch+=seen.get(n)*0.18}seen.set(n,(seen.get(n)||0)+1)})};
+ const seen=new Map();Object.values(vmap).forEach(v=>{const n=v.voice?v.voice.name:'x';if(seen.has(n)){v.pitch=1+seen.get(n)*0.15}seen.set(n,(seen.get(n)||0)+1)})};
  const ui=()=>{box.classList.toggle('playing',on);pb.style.width=(k/lines.length*100)+'%';ts.querySelectorAll('p').forEach(x=>x.classList.toggle('cur',+x.dataset.k===k&&on));const pl=box.querySelector('[data-a=play]');if(exam){pl.disabled=used;pl.textContent=on?'🔊 Playing…':used?'✔ Played':'▶ Play'}else pl.textContent=on?'🔊 Playing…':k>0&&k<lines.length?'▶ Resume':'▶ Play'};
  async function play(){if(on)return;if(k>=lines.length)k=0;TTS.load();voices();on=true;used=true;const my=++token;ui();
   while(k<lines.length&&token===my){const l=lines[k];now.innerHTML=`<span class="eq"><i></i><i></i><i></i><i></i></span><b>${esc(p.sp[l.sp].n)}</b>${exam?'':' · line '+(k+1)+' of '+lines.length}`;ui();
