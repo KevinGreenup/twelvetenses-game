@@ -6,24 +6,25 @@
 const COL=["#ff4d6d","#3a86ff","#ffbe0b","#06d6a0"],LET="ABCD";
 const LEVELS=[
  {n:"Grassland",e:"🌳",sky:["#7cc7ff","#e3f5ff"],hill:"#9ed57a",gr:"#5fa83f",top:"#3f8a2a",dirt:"#7a5230",grip:1,
-  ops:[["f",420],["h",500,50],["g"],["b",360,3,14],["h",600,90],["g"],["s",400,-90],["f",200],["s",400,90],["g"],["r",240,40],["f",320],["h",500,60],["g"],["f",200],["e"]]},
+  ops:[["f",420],["h",500,50],["g"],["f",200],["lg",26],["f",200],["b",360,3,14],["h",600,90],["g"],["s",400,-90],["f",200],["s",400,90],["g"],["r",240,40],["f",320],["h",500,60],["g"],["f",200],["e"]]},
  {n:"Desert",e:"🌵",sky:["#ffb35c","#fff1cf"],hill:"#f2c98b",gr:"#e3b26a",top:"#c98f3e",dirt:"#a8743a",grip:.95,
-  ops:[["f",420],["h",600,110],["g"],["r",260,50],["f",300],["h",700,130],["g"],["b",500,5,20],["s",500,-110],["g"],["r",280,55],["f",260],["s",500,110],["h",500,90],["g"],["b",400,4,22],["g"],["f",200],["e"]]},
+  ops:[["f",420],["h",600,110],["g"],["r",260,50],["f",300],["h",700,130],["g"],["b",500,5,20],["s",500,-110],["g"],["f",200],["lg",34],["f",220],["r",280,55],["f",260],["s",500,110],["h",500,90],["g"],["b",400,4,22],["g"],["f",200],["e"]]},
  {n:"City",e:"🏙️",sky:["#5b6cff","#c9d3ff"],hill:"#7b84b8",gr:"#5c6270",top:"#3a3f4a",dirt:"#4a4f5c",grip:1,
-  ops:[["f",420],["st",26],["f",170],["st",26],["f",200],["st",-52],["f",120],["g"],["b",300,3,20],["r",240,45],["f",280],["g"],["st",30],["f",150],["st",30],["f",150],["st",-60],["f",160],["g"],["h",500,80],["b",300,4,18],["g"],["r",280,55],["f",260],["g"],["f",200],["e"]]},
+  ops:[["f",420],["st",26],["f",170],["st",26],["f",200],["st",-52],["f",120],["g"],["b",300,3,20],["r",240,45],["f",280],["g"],["f",260],["wl",34],["f",200],["wl",34],["f",150],["st",-68],["f",160],["g"],["h",500,80],["b",300,4,18],["g"],["r",280,55],["f",260],["g"],["f",200],["e"]]},
  {n:"Snow",e:"❄️",sky:["#9fc6e8","#f2f8ff"],hill:"#dbe8f5",gr:"#eef5fb",top:"#b9d3ea",dirt:"#8fa9c2",grip:.82,
-  ops:[["f",420],["h",600,110],["g"],["s",500,-120],["f",160],["s",500,120],["g"],["f",120],["h",700,110],["b",400,4,18],["g"],["r",280,60],["f",320],["h",760,135],["g"],["s",450,-110],["st",30],["f",160],["s",500,140],["g"],["f",200],["e"]]},
+  ops:[["f",420],["h",600,110],["g"],["s",500,-120],["f",160],["s",500,120],["g"],["f",200],["lg",32],["f",200],["h",700,110],["b",400,4,18],["g"],["r",280,60],["f",320],["h",760,135],["g"],["s",450,-110],["st",30],["f",160],["s",500,140],["g"],["f",200],["e"]]},
  {n:"Volcano",e:"🌋",sky:["#3a0d12","#c2410c"],hill:"#5a1a14",gr:"#3b2a26",top:"#1f1513",dirt:"#2a1c19",grip:1,lava:true,
-  ops:[["f",420],["h",500,80],["g"],["rj",260,50],["p",60,90],["f",320],["g"],["b",400,4,22],["f",260],["rj",280,55],["p",66,100],["f",320],["g"],["h",600,130],["st",32],["f",140],["st",-64],["f",140],["g"],["f",200],["rj",300,62],["p",76,110],["f",320],["g"],["s",500,-130],["s",500,130],["g"],["f",200],["e"]]}];
+  ops:[["f",420],["h",500,80],["g"],["rj",260,50],["p",60,90],["f",320],["g"],["b",400,4,22],["f",260],["rj",280,55],["p",66,100],["f",320],["g"],["h",600,130],["f",260],["wl",36],["f",160],["st",-72],["f",140],["g"],["f",200],["rj",300,62],["p",76,110],["f",320],["g"],["s",500,-130],["s",500,130],["g"],["f",200],["e"]]}];
 const G=1150,R=17,WB=68,ACC=950,VMAX=560,DT=1/120;
 let TR=null,raf=0;
-window.TT_TRIALS=()=>TR; /* for testing */
+window.TT_TRIALS=()=>TR;window.TT_TRIALS_G=x=>groundY(x); /* for testing */
 NG_QUIT.push(()=>{TR=null;cancelAnimationFrame(raf);ui(null);});
 
 GAMES.at={name:"Trial Bike",icon:"🏍️",aud:true,bg:"ar-bg",solo:true,start:()=>trStart()};
 HOWTO.at={icon:"🏍️",title:"How to play: Trial Bike",steps:[
   ["⛽","<b>↑</b> or <b>W</b> = gas. <b>↓</b> or <b>S</b> = brake (hold to go backwards)."],
   ["⚖️","<b>←</b> or <b>A</b> = lean back. <b>→</b> or <b>D</b> = lean forward. Lean to land on your wheels!"],
+  ["🔥","<b>Wheelie!</b> Hold <b>←</b> with gas to lift your front wheel. Use it to get over big <b>logs</b> and <b>walls</b> (look for the yellow <b>WHEELIE!</b> signs)."],
   ["🚧","At each <b>gate</b>, answer the question to open it (or press <b>1–4</b>). A wrong answer adds <b>5 seconds</b>."],
   ["💥","Hit your head and it's a <b>fault</b>: you go back to the last gate. Press <b>R</b> to restart from the gate."],
   ["⭐","Finish with no faults and every gate right first time for <b>3 stars</b>. Stars unlock the next level!"]]};
@@ -34,7 +35,7 @@ const saveProg=p=>store.set("tr-prog",p);
 
 /* ---------- terrain ---------- */
 function build(L){
-  const pts=[[-400,0]],gates=[],pits=[];let x=0,y=0,end=0;
+  const pts=[[-400,0]],gates=[],pits=[],signs=[];let x=0,y=0,end=0;
   const seg=(len,f)=>{const n=Math.max(2,Math.round(len/8)),x0=x,y0=y;for(let i=1;i<=n;i++){const t=i/n;pts.push([x0+len*t,y0+f(t)]);}x=x0+len;y=y0+f(1);};
   pts.push([0,0]);
   L.ops.forEach(o=>{const[k,a,b,c]=o;
@@ -44,12 +45,14 @@ function build(L){
     else if(k==="r"){seg(a,t=>-b*t*t);seg(b*2.6,t=>b*t*t*(3-2*t));}
     else if(k==="rj"){seg(a,t=>-b*t*t);seg(14,t=>b*t);}
     else if(k==="b")seg(a,t=>-c*Math.abs(Math.sin(b*Math.PI*t)));
+    else if(k==="lg"){signs.push(x-170);const u=Math.max(10,a*.35);seg(u,t=>-a*t*t*(3-2*t));seg(34,()=>0);seg(u,t=>a*t*t*(3-2*t));}
+    else if(k==="wl"){signs.push(x-170);seg(Math.max(12,a*.62),t=>-a*t*t*(3-2*t));}
     else if(k==="st")seg(Math.max(26,Math.abs(a)*1.15),t=>-a*t*t*(3-2*t));
     else if(k==="p"){const top=y;seg(12,t=>b*t);const x0=x;seg(a,()=>0);pits.push({x0:x0-12,x1:x+12,top});seg(12,t=>-b*t);}
     else if(k==="g"){seg(110,()=>0);gates.push({x,y,open:false,lift:0});seg(150,()=>0);}
     else if(k==="e"){seg(200,()=>0);end=x;seg(700,()=>0);}
   });
-  return {pts,gates,pits,end,maxY:Math.max(...pts.map(p=>p[1]))};
+  return {pts,gates,pits,signs,end,maxY:Math.max(...pts.map(p=>p[1]))};
 }
 function idx(x){const P=TR.T.pts;let lo=0,hi=P.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(P[m][0]<=x)lo=m;else hi=m;}return lo;}
 function groundY(x){const P=TR.T.pts,i=idx(x),a=P[i],b=P[Math.min(i+1,P.length-1)];const t=b[0]===a[0]?0:(x-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*Math.max(0,Math.min(1,t));}
@@ -70,7 +73,7 @@ function place(x){
 function step(){
   const t=TR,K=t.keys,grip=t.lv.grip;
   const ang=Math.atan2(t.f.y-t.r.y,t.f.x-t.r.x),px=-Math.sin(ang),py=Math.cos(ang); /* perpendicular, pointing "down" for a level bike */
-  const air=!t.gr[0]&&!t.gr[1],lean=(K.back?-1:0)+(K.fwd?1:0),la=(air?1500:820)*lean*DT*DT;
+  const air=!t.gr[0]&&!t.gr[1],lean=(K.back?-1:0)+(K.fwd?1:0),la=((air||(lean<0&&t.gr[0]))?1500:820)*lean*DT*DT+(K.gas&&t.gr[0]&&!air?-160:0)*DT*DT;
   /* lean back (-1): front up, rear down */
   t.f.x+=px*la;t.f.y+=py*la;t.r.x-=px*la;t.r.y-=py*la;
   [t.r,t.f,t.h].forEach(p=>{const vx=(p.x-p.px)*.9995,vy=(p.y-p.py)*.9995;p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+G*DT*DT;});
@@ -78,9 +81,11 @@ function step(){
     wheel(t.r,0);wheel(t.f,1);}
   /* drive */
   if(t.gr[0]){const tx=t.tan[0][0],ty=t.tan[0][1],vt=((t.r.x-t.r.px)*tx+(t.r.y-t.r.py)*ty)/DT;
-    if(K.gas&&vt<VMAX){const a=ACC*grip*DT*DT;t.r.x+=tx*a;t.r.y+=ty*a;}
+    if(K.gas&&vt<VMAX){const a=ACC*grip*(1+(vt<220&&ty<-.45?Math.min(.9,-ty*1.1):0))*DT*DT;t.r.x+=tx*a;t.r.y+=ty*a;}
     if(K.brake){[0,1].forEach(i=>{const p=i?t.f:t.r;if(!t.gr[i])return;const vx=p.x-p.px,vy=p.y-p.py,v2=(vx*tx+vy*ty);
       if(v2>.05){p.px+=tx*v2*.06*grip;p.py+=ty*v2*.06*grip;}else if(!K.gas&&v2>-2){const a=-ACC*.3*grip*DT*DT;p.x+=tx*a;p.y+=ty*a;}});}}
+  /* wheelie! */
+  if(t.gr[0]&&!t.gr[1]&&ang<-.3){t.wt=(t.wt||0)+DT;if(t.wt>.45&&!t.wsaid){t.wsaid=true;flash("🔥 Wheelie!","ok");}}else if(t.gr[1]){t.wt=0;t.wsaid=false;}
   /* wheels spin */
   [t.r,t.f].forEach((p,i)=>{const d=(p.x-p.px);t.rot[i]+=(t.gr[i]?d:(i===0&&K.gas?6:d*.5))/R;});
   /* crash checks */
@@ -212,6 +217,10 @@ function draw(dt){
   cx.lineTo(P[i1][0],t.cam.y+vh+60);cx.lineTo(P[i0][0],t.cam.y+vh+60);cx.closePath();cx.fillStyle=L.gr;cx.fill();
   cx.strokeStyle=L.top;cx.lineWidth=7;cx.lineJoin="round";cx.beginPath();cx.moveTo(P[i0][0],P[i0][1]);for(let i=i0+1;i<=i1;i++)cx.lineTo(P[i][0],P[i][1]);cx.stroke();
   cx.strokeStyle=L.dirt;cx.globalAlpha=.25;cx.lineWidth=2;for(let i=i0;i<=i1;i+=6){cx.beginPath();cx.moveTo(P[i][0],P[i][1]+16);cx.lineTo(P[i][0]+10,P[i][1]+24);cx.stroke();}cx.globalAlpha=1;
+  /* wheelie warning signs */
+  t.T.signs.forEach(sx=>{if(sx<t.cam.x-60||sx>t.cam.x+vw+60)return;const sy=groundY(sx);cx.fillStyle="#5c4033";cx.fillRect(sx-3,sy-70,6,70);
+    cx.save();cx.translate(sx,sy-92);cx.rotate(Math.PI/4);cx.fillStyle="#ffbe0b";cx.fillRect(-24,-24,48,48);cx.strokeStyle="#2a1d00";cx.lineWidth=3;cx.strokeRect(-24,-24,48,48);cx.restore();
+    cx.fillStyle="#2a1d00";cx.textAlign="center";cx.textBaseline="middle";cx.font="900 20px Montserrat,sans-serif";cx.fillText("⤴",sx,sy-98);cx.font="900 10px Montserrat,sans-serif";cx.fillText("WHEELIE!",sx,sy-80);});
   /* gates */
   t.T.gates.forEach((gt,k)=>{if(gt.x<t.cam.x-80||gt.x>t.cam.x+vw+80)return;const gy=gt.y;
     cx.fillStyle="#333";cx.fillRect(gt.x-4,gy-120,8,120);cx.fillRect(gt.x+40,gy-120,8,120);
