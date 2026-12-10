@@ -1711,15 +1711,12 @@ body{background:
     <button class="tile t-l" id="homeLessons" style="min-height:130px"><span class="tag">58 topics · Pre-A1 → C1 · slides for screen sharing</span><div class="ic">📘</div><h3>Grammar lessons</h3><p>Examples → check questions → the rule → rule check → spot the mistake → quick quiz → play a game with the same grammar.</p></button>
     <button class="tile t-l" id="homeEmoLessons" style="min-height:130px"><span class="tag">28 topics · Pre-A1 → C2 · slides for screen sharing</span><div class="ic">😊</div><h3>Emotions lessons</h3><p>Feeling words, -ed / -ing, prepositions, idioms and more → quick quiz → play a game with emotions questions.</p></button>
   </div></div>
-  <div class="hsec hidden" data-door="games"><h2>🎤 Game shows <small>teams or solo</small></h2><div class="tiles4">
+  <div class="hsec hidden" data-door="games"><h2>🎉 Class games <small>game shows &amp; board games · teams or solo</small></h2><div class="tiles4">
     <button class="tile t-m" data-g="m"><span class="tag">Any questions</span><div class="ic">🪜</div><h3>Star Ladder</h3><p>Climb 15 questions to the top star, with 3 helpers.</p></button>
     <button class="tile t-j" data-g="j"><span class="tag">Any questions</span><div class="ic">❓</div><h3>Quiz Board</h3><p>Pick a category and a points value. Find the Bonus Squares!</p></button>
     <button class="tile t-w" data-g="w"><span class="tag">Phrases · answers to solve</span><div class="ic">🎡</div><h3>Spin and Solve</h3><p>Spin, guess letters and solve the phrase.</p></button>
     <button class="tile t-cp" data-g="cp"><span class="tag">Phrases &amp; idioms · emoji puzzles</span><div class="ic">🗯️</div><h3>Picture Reveal</h3><p>What's the phrase? Squares disappear to reveal an emoji puzzle. Buzz in first.</p></button>
     <button class="tile t-t" data-g="t"><span class="tag">Words · 📱 card on your phone</span><div class="ic">🤐</div><h3>Mystery Word</h3><p>Describe the word without the taboo words. Safe to share your whole screen.</p></button>
-  </div></div>
-
-  <div class="hsec hidden" data-door="games"><h2>🎲 Board games <small>great for kids</small></h2><div class="tiles4">
     <button class="tile t-x" data-g="x"><span class="tag">Any questions · up to 4 teams</span><div class="ic">⭕</div><h3>X and O</h3><p>Answer correctly to take a square. Grids 3×3 to 6×6.</p></button>
     <button class="tile t-d" data-g="d"><span class="tag">Any questions · 12 maps</span><div class="ic">🦸</div><h3>Word Heroes</h3><p>Answer questions to earn coins, build heroes and stop the monsters!</p></button>
     <button class="tile t-sl" data-g="sl"><span class="tag">Speaking tasks or questions</span><div class="ic">🐍</div><h3>Snakes &amp; Ladders</h3><p>Do the task or answer the question to climb a ladder or escape a snake.</p></button>
@@ -1732,16 +1729,13 @@ body{background:
     <!--ng-board-->
   </div></div>
 
-  <div class="hsec hidden" data-door="games"><h2>🧒 Word games <small>picture words · great for kids</small></h2><div class="tiles4">
+  <div class="hsec hidden" data-door="games"><h2>🧩 Word &amp; puzzle games <small>vocabulary, spelling &amp; grammar</small></h2><div class="tiles4">
     <button class="tile t-hm" data-g="hm"><span class="tag">Kids vocabulary · picture words</span><div class="ic">🎈</div><h3>Balloon Hangman</h3><p>Guess the letters before all the balloons pop! No hanging – just a soft landing.</p></button>
     <button class="tile t-mp" data-g="mp"><span class="tag">Picture words · teams or solo</span><div class="ic">🃏</div><h3>Memory Pairs</h3><p>Turn over two cards and find the picture and its word.</p></button>
     <button class="tile t-bi" data-g="bi"><span class="tag">Picture words · 2–4 teams</span><div class="ic">🎱</div><h3>Bingo</h3><p>Listen for the words and tick them on your team's card. Shout BINGO!</p></button>
     <button class="tile t-wm" data-g="wm"><span class="tag">Picture words · teams or solo</span><div class="ic">🔍</div><h3>What's Missing?</h3><p>Remember the pictures, close your eyes… which one has gone?</p></button>
     <button class="tile t-ws" data-g="ws"><span class="tag">Picture words · spelling</span><div class="ic">🔀</div><h3>Word Scramble</h3><p>The letters are mixed up! Put them in the right order.</p></button>
     <!--ng-words-->
-  </div></div>
-
-  <div class="hsec hidden" data-door="games"><h2>🧩 Puzzle games <small>grammar, vocabulary &amp; exams</small></h2><div class="tiles4">
     <button class="tile t-pb" data-g="pb"><span class="tag">Any questions · teams or solo</span><div class="ic">🫧</div><h3>Pop the Bubbles</h3><p>The answers float up in bubbles. Pop the right one before it escapes!</p></button>
     <button class="tile t-oo" data-g="oo"><span class="tag">Kids → C1 · speaking</span><div class="ic">🦄</div><h3>Odd One Out</h3><p>Which one is different? Choose it, then say why!</p></button>
     <button class="tile t-sb" data-g="sb"><span class="tag">Grammar sentences · teams or solo</span><div class="ic">🧱</div><h3>Sentence Builder</h3><p>Put the mixed-up words in the right order.</p></button>
@@ -16908,6 +16902,23 @@ if(!$("signin").classList.contains("hidden")&&$("si-new"))signinOpen();
 if(CUR==="home")hubRender();
 document.documentElement.classList.add("tt-ready");
 (function(){const l=document.getElementById("tt-load");if(l)l.remove();})();
+</script>
+<script>
+/* ---------- simpler menus (Dec 2026) ----------
+   - "Packs & cards" is only in the top bar (no second door on the home page)
+   - the 8 teacher buttons are in one "Teacher tools" menu instead of a row on the home page */
+(function(){
+  const i=DOORS.findIndex(d=>d[0]==="packs");if(i>-1)DOORS.splice(i,1);
+  const row=document.getElementById("hub-tools");if(row)row.style.display="none";
+  function toolsMenu(){const btns=[...row.querySelectorAll("button")];
+    showModal(`<h3>🧰 Teacher tools</h3><div class="tt-tools">${btns.map((b,n)=>`<button class="btn" data-i="${n}">${b.innerHTML}</button>`).join("")}</div><div class="row" style="margin-top:14px"><button class="btn" id="tools-close">Close</button></div>`,()=>{
+      document.querySelectorAll("#modal .tt-tools [data-i]").forEach(x=>x.onclick=()=>{hideModal();btns[+x.dataset.i].click();});
+      document.getElementById("tools-close").onclick=hideModal;});}
+  const st=document.createElement("style");st.textContent=".tt-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.tt-tools .btn{text-align:left;font-size:16px;padding:12px 16px}";document.head.append(st);
+  const _chip=pqChip;pqChip=function(){_chip.apply(this,arguments);const el=document.getElementById("who-chip");
+    if(el&&pqMode()==="teacher"&&row&&!document.getElementById("who-tools")){const b=document.createElement("button");b.className="btn";b.id="who-tools";b.textContent="🧰 Tools";b.onclick=toolsMenu;el.append(b);}};
+  pqChip();
+})();
 </script>
 <script src="arcade.js?v=3"></script>
 <script src="trials.js?v=9"></script>
