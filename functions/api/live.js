@@ -9,8 +9,13 @@
 // POST /api/live {a:"join", code, name, team}       -> {id}
 // POST /api/live {a:"team", code, id, team}         -> {ok}
 // POST /api/live {a:"move", code, id, col}          -> {ok} or {error}
+// POST /api/live {a:"close", code, key}              -> room deleted; students go back
+//
+// The teacher's screen checks in every second. If it hasn't for CLOSED_AFTER,
+// the game counts as closed (teacher shut the tab or lost connection).
 
 const HOURS = 3600 * 1000;
+const CLOSED_AFTER = 30 * 1000;
 const json = (o, s = 200) => new Response(JSON.stringify(o), {
   status: s,
   headers: { "content-type": "application/json", "cache-control": "no-store" },
@@ -31,8 +36,9 @@ export async function onRequest({ request, env }) {
   try {
     if (request.method === "GET") {
       const code = clean(new URL(request.url).searchParams.get("code"), 6);
-      const r = await db.prepare("SELECT game, state, ver, req FROM rooms WHERE code=?").bind(code).first();
+      const r = await db.prepare("SELECT game, state, ver, req, updated FROM rooms WHERE code=?").bind(code).first();
       if (!r) return json({ error: "No game with that PIN." }, 404);
+      if (Date.now() - r.updated > CLOSED_AFTER) return json({ error: "Your teacher has closed the game." }, 410);
       return json({ game: r.game, state: JSON.parse(r.state || "{}"), ver: r.ver, waiting: !!r.req });
     }
     if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -63,6 +69,7 @@ export async function onRequest({ request, env }) {
       if (!room || room.key !== b.key) return json({ error: "Not your room." }, 403);
       const ops = [];
       if (b.state) ops.push(db.prepare("UPDATE rooms SET state=?, ver=ver+1, updated=? WHERE code=?").bind(JSON.stringify(b.state).slice(0, 20000), now, code));
+      else ops.push(db.prepare("UPDATE rooms SET updated=? WHERE code=? AND updated<?").bind(now, code, now - 5000));
       if (b.clear) ops.push(db.prepare("UPDATE rooms SET req=NULL WHERE code=? AND reqid=?").bind(code, b.clear | 0));
       ops.push(db.prepare("SELECT req, reqid FROM rooms WHERE code=?").bind(code));
       ops.push(db.prepare("SELECT id, name, team FROM players WHERE code=? ORDER BY joined").bind(code));
@@ -71,9 +78,19 @@ export async function onRequest({ request, env }) {
       return json({ players: out[out.length - 1].results, req: r.req ? JSON.parse(r.req) : null, reqid: r.reqid || 0 });
     }
 
+    if (b.a === "close") {
+      const room = await db.prepare("SELECT key FROM rooms WHERE code=?").bind(code).first();
+      if (!room || room.key !== b.key) return json({ ok: true });
+      await db.batch([
+        db.prepare("DELETE FROM rooms WHERE code=?").bind(code),
+        db.prepare("DELETE FROM players WHERE code=?").bind(code),
+      ]);
+      return json({ ok: true });
+    }
+
     if (b.a === "join") {
-      const room = await db.prepare("SELECT state FROM rooms WHERE code=?").bind(code).first();
-      if (!room) return json({ error: "No game with that PIN. Check the numbers on your teacher's screen." }, 404);
+      const room = await db.prepare("SELECT state, updated FROM rooms WHERE code=?").bind(code).first();
+      if (!room || now - room.updated > CLOSED_AFTER) return json({ error: "No game with that PIN. Check the numbers on your teacher's screen." }, 404);
       const id = rand(16);
       await db.prepare("INSERT INTO players(code, id, name, team, joined) VALUES(?,?,?,?,?)")
         .bind(code, id, clean(b.name, 20) || "Player", b.team | 0, now).run();
@@ -81,6 +98,9 @@ export async function onRequest({ request, env }) {
     }
 
     if (b.a === "team") {
+      const room = await db.prepare("SELECT state FROM rooms WHERE code=?").bind(code).first();
+      if (!room) return json({ error: "The game has finished." }, 404);
+      if (JSON.parse(room.state || "{}").started) return json({ error: "The game has started, so teams are locked." }, 409);
       await db.prepare("UPDATE players SET team=? WHERE code=? AND id=?").bind(b.team | 0, code, clean(b.id, 20)).run();
       return json({ ok: true });
     }
@@ -91,6 +111,7 @@ export async function onRequest({ request, env }) {
       const room = await db.prepare("SELECT state FROM rooms WHERE code=?").bind(code).first();
       if (!room) return json({ error: "The game has finished." }, 404);
       const s = JSON.parse(room.state || "{}");
+      if (!s.started) return json({ error: "Wait for your teacher to start the game." });
       if (s.over) return json({ error: "This round is over." });
       if (s.turn !== p.team) return json({ error: "It's not your team's turn." });
       const req = JSON.stringify({ team: p.team, col: b.col | 0, name: p.name });

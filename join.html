@@ -139,11 +139,19 @@ async function chooseTeam(t){
     if(me.id)await api({a:'team',code:me.code,id:me.id,team:t});
     else{const d=await api({a:'join',code:me.code,name:me.name,team:t});me.id=d.id}
     me.team=t;save();lastVer=-1;show('s-play');render();poll();
-  }catch(e){$('err2').textContent=e.error||'Could not join.';$('teams').querySelectorAll('button').forEach(b=>b.disabled=false)}
+  }catch(e){if(e.status===409&&me.team){show('s-play');poll();return}
+    if(e.status===404){ended();return}
+    $('err2').textContent=e.error||'Could not join.';$('teams').querySelectorAll('button').forEach(b=>b.disabled=false)}
 }
-$('change').onclick=()=>{clearTimeout(timer);pickTeam()};
-$('leave').onclick=()=>{clearTimeout(timer);me=null;save();show('s-code')};
+$('change').onclick=()=>{if(state&&state.started)return;clearTimeout(timer);pickTeam()};
+$('leave').onclick=()=>{clearTimeout(timer);me=null;save();location.href='/'};
 
+// the teacher closed the game: back to the main menu
+function ended(){
+  clearTimeout(timer);me=null;save();show('s-code');
+  $('err1').textContent='Your teacher has closed the game. Going back to the main menu…';
+  setTimeout(()=>{location.href='/'},2500);
+}
 async function poll(){
   clearTimeout(timer);
   if(!me||!me.team)return;
@@ -153,7 +161,7 @@ async function poll(){
     if(me.team>(state.N||2)){pickTeam();return}
     render();
   }catch(e){
-    if(e.status===404){me=null;save();show('s-code');$('err1').textContent='That game has finished. Ask your teacher for the new code.';return}
+    if(e.status===404||e.status===410){ended();return}
     if(++fails>2)$('err3').textContent=e.error||'Connection problem – trying again…';
   }
   timer=setTimeout(poll,document.hidden?4000:1200);
@@ -165,9 +173,11 @@ function render(){
   const s=state,t=me.team,C=s.C||7,R=s.R||6,tname=i=>s.names[i-1]||('Team '+i);
   $('myChip').className='chip t'+t;$('myTeam').textContent='You: '+me.name+' · '+tname(t);
   document.body.className='t'+t;
-  const myTurn=!s.over&&s.turn===t&&!s.pend&&!s.waiting&&!sending;
+  $('change').classList.toggle('hidden',!!s.started);
+  const myTurn=s.started&&!s.over&&s.turn===t&&!s.pend&&!s.waiting&&!sending;
   const st=$('status');st.className='status';
-  if(s.winner){st.textContent=(s.winner===t?'🎉 Your team wins! ':'')+tname(s.winner)+' wins!';st.className='status t'+s.winner+(s.winner===t?' go':'')}
+  if(!s.started){st.textContent='✅ You\'re in! Waiting for your teacher to start…';st.className='status'}
+  else if(s.winner){st.textContent=(s.winner===t?'🎉 Your team wins! ':'')+tname(s.winner)+' wins!';st.className='status t'+s.winner+(s.winner===t?' go':'')}
   else if(s.over)st.textContent="It's a draw!";
   else if(s.pend&&s.pend.team===t){st.textContent='❓ Answer your teacher\'s question!';st.className='status go t'+t}
   else if(s.pend)st.textContent=tname(s.pend.team)+' is answering a question…';
@@ -188,6 +198,7 @@ async function move(c){
   const s=state;if(!s||sending||s.over||s.turn!==me.team||s.pend||s.waiting)return;
   if(s.grid&&s.grid[c]!=='0')return;
   sending=true;render();
+  if(!s.started)return;
   try{const d=await api({a:'move',code:me.code,id:me.id,col:c});if(d.error)$('err3').textContent=d.error;else state.waiting=true}
   catch(e){$('err3').textContent=e.error||'Could not send. Try again.'}
   sending=false;render();setTimeout(poll,300);

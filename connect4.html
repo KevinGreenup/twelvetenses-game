@@ -144,13 +144,14 @@ const next=p=>p%N+1;
 
 function buildTeams(){
   let h='<span>Teams:</span>';
-  for(let n=2;n<=6;n++)h+=`<button data-n="${n}" aria-pressed="${n===N}">${n}</button>`;
+  const lock=live&&started;
+  for(let n=2;n<=6;n++)h+=`<button data-n="${n}" aria-pressed="${n===N}"${lock?' disabled':''}>${n}</button>`;
   h+=`<span class="sz">Board ${C} × ${R}</span>`;
   $('teams').innerHTML=h;
 }
 $('teams').addEventListener('click',e=>{
   const b=e.target.closest('button[data-n]');if(!b)return;
-  const n=+b.dataset.n;if(n===N)return;
+  const n=+b.dataset.n;if(n===N||(live&&started))return;
   N=n;try{localStorage.setItem('c4teams',N)}catch(e){}
   scores=[0,0,0,0,0,0,0];starter=1;setup();
 });
@@ -207,16 +208,21 @@ function aim(){
 }
 
 function ui(){
-  for(let p=1;p<=N;p++){$('s'+p).textContent=scores[p];$('pc'+p).classList.toggle('on',!over&&turn===p)}
-  const st=$('status');
-  if(winner)st.textContent=name(winner)+' wins! Four in a row!';
-  else if(over)st.textContent="It's a draw – the board is full.";
-  else st.textContent=name(turn)+"'s turn";
+  for(let p=1;p<=N;p++){$('s'+p).textContent=scores[p];$('pc'+p).classList.toggle('on',!over&&turn===p&&!(live&&!started))}
+  setStatus();
   $('undoBtn').disabled=!moves.length;
   push();
 }
+function setStatus(){
+  const st=$('status');
+  if(live&&!started)st.textContent=players.length?'Click ▶ Start game when everyone has joined':'Waiting for students to join…';
+  else if(winner)st.textContent=name(winner)+' wins! Four in a row!';
+  else if(over)st.textContent="It's a draw – the board is full.";
+  else st.textContent=name(turn)+"'s turn";
+}
 
 function play(c,from){
+  if(live&&!started)return;
   if(over||c<0||c>=C||lowest(c)<0||pending!==null)return;
   if(qmode){pending=c;$('askFrom').textContent=from||'';$('askT').textContent=name(turn)+"'s question";$('box').className='box t'+turn;$('ov').classList.add('open');$('okBtn').focus();ui();return}
   drop(c);
@@ -259,10 +265,11 @@ document.addEventListener('keydown',e=>{
 });
 
 // ---------- Live: students join from their own devices ----------
+let started=false;
 let live=null,players=[],inflight=false,dirty=false,toClear=0,lastReq=0,timer=0;
 const API='/api/live';
 function snap(){return{N,C,R,names:Array.from({length:N},(_,i)=>name(i+1)),turn,over,winner,
-  scores:scores.slice(1,N+1),grid:g.map(r=>r.join('')).join(''),pend:pending!==null?{team:turn,col:pending}:null,
+  scores:scores.slice(1,N+1),grid:g.map(r=>r.join('')).join(''),started,pend:pending!==null?{team:turn,col:pending}:null,
   last:moves.length?moves[moves.length-1]:null}}
 function push(){if(!live)return;dirty=true;schedule(80)}
 function schedule(ms){clearTimeout(timer);timer=setTimeout(tick,ms)}
@@ -282,12 +289,12 @@ async function tick(){
   if(toClear){body.clear=toClear;toClear=0}
   try{
     const d=await post(body);
-    players=d.players||[];showWho();liveMsg('');
+    const was=players.length;players=d.players||[];showWho();liveMsg('');if(was!==players.length)setStatus();
     if(d.req&&d.reqid>lastReq){lastReq=d.reqid;toClear=d.reqid;handleReq(d.req);inflight=false;schedule(40);return}
   }catch(e){
     if(body.state)dirty=true;if(body.clear&&!toClear)toClear=body.clear;
     liveMsg(e.error||'Connection problem – trying again…');
-    if(String(e.error).includes('Not your room')){stopLive();liveMsg('That game PIN has expired. Click the button to get a new one.')}
+    if(String(e.error).includes('Not your room')){live=null;stopLive();liveMsg('That game PIN has expired. Click the button to get a new one.')}
   }
   inflight=false;schedule(1000);
 }
@@ -302,25 +309,34 @@ function showWho(){
 }
 function showLive(){
   if(!live){$('live').innerHTML='<button id="liveBtn">📡 Let students join from their devices</button><span class="msg" id="liveMsg"></span>';$('liveBtn').onclick=startLive;return}
-  $('live').innerHTML=`<span class="url">Students go to <b>${location.host}/join</b> and type the game PIN</span><span class="code">${live.code}</span><button id="liveStop">Stop</button><span class="msg" id="liveMsg"></span>`;
+  $('live').innerHTML=`<span class="url">Students go to <b>${location.host}</b> and enter the game PIN</span><span class="code">${live.code}</span>`+
+    (started?`<button id="liveEnd">⏹ End game</button>`:`<button id="liveGo" class="main">▶ Start game</button>`)+`<button id="liveStop">Close</button><span class="msg" id="liveMsg"></span>`;
   $('liveStop').onclick=()=>{stopLive()};
+  if($('liveGo'))$('liveGo').onclick=()=>{started=true;starter=1;newRound();showLive();buildTeams();ui()};
+  if($('liveEnd'))$('liveEnd').onclick=()=>{started=false;closeAsk();newRound();showLive();buildTeams();ui()};
 }
 async function startLive(){
   $('liveBtn').disabled=true;liveMsg('Making a game PIN…');
   try{
     const d=await post({a:'create',game:'connect4',state:snap()});
-    live={code:d.code,key:d.key};lastReq=0;players=[];
-    try{sessionStorage.setItem('c4live',JSON.stringify(live))}catch(e){}
-    showLive();push();fit();
+    live={code:d.code,key:d.key};lastReq=0;players=[];started=false;
+    newRound();showLive();buildTeams();push();fit();
   }catch(e){$('liveBtn').disabled=false;liveMsg(e.error||'Could not connect. Check your internet and try again.')}
 }
-function stopLive(){
-  live=null;players=[];clearTimeout(timer);showWho();
-  try{sessionStorage.removeItem('c4live')}catch(e){}
-  showLive();fit();
+// tell the server the game is closed, so every phone goes back to the main menu
+function closeRoom(beacon){
+  if(!live)return;
+  const body=JSON.stringify({a:'close',code:live.code,key:live.key});
+  try{if(beacon&&navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([body],{type:'text/plain'})))return}catch(e){}
+  try{fetch(API,{method:'POST',headers:{'content-type':'application/json'},body,keepalive:true})}catch(e){}
 }
+function stopLive(){
+  closeRoom(false);
+  live=null;players=[];started=false;clearTimeout(timer);showWho();
+  showLive();buildTeams();ui();fit();
+}
+addEventListener('pagehide',()=>closeRoom(true));
 $('liveBtn').onclick=startLive;
-try{const s=JSON.parse(sessionStorage.getItem('c4live')||'null');if(s&&s.code&&s.key){live=s;showLive()}}catch(e){}
 
 if(window.parent!==window)$('tt-home').style.display='none';
 setup();
