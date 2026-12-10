@@ -16937,6 +16937,32 @@ let GCAT=null;
   #home.in-gcat .hsec[data-cat] h2{display:none!important}
   #home:not(.is-student) .hub-top .chips .btn,#home:not(.is-student) .hub-top .pp-top{padding:9px 13px!important;font-size:14px!important}#home:not(.is-student) .hub-top .chips{gap:8px}
   .t-ei{--ac:#0d9488}
+  /* ---------- phones ---------- */
+  @media (max-width:600px){
+    #home .hub-top .pp-top{display:none!important} /* the Preply banner is on the home page already */
+    .jboard{gap:4px!important;padding:4px!important;grid-template-columns:repeat(var(--jn,5),minmax(0,1fr))!important}
+    .jboard>*{min-width:0}
+    .jcat{font-size:10px!important;min-height:52px!important;padding:3px!important;overflow-wrap:anywhere;letter-spacing:0!important}
+    #j-game .jtile{font-size:17px!important;min-height:52px!important;padding:0!important}
+    .wheel-wrap{width:min(420px,88vw)!important;height:min(420px,88vw)!important}
+    .wheel-wrap canvas{width:100%!important;height:100%!important}
+    .w-actions{flex-wrap:wrap;justify-content:center}
+    .hm-main{padding:12px!important;min-width:0}
+    .hm-row{flex-wrap:wrap;justify-content:center}
+    .hm-k{width:30px!important}
+    .w-layout{grid-template-columns:minmax(0,1fr)!important}
+    .dq-opts{grid-template-columns:1fr!important}
+    .dq-opt{font-size:18px!important;padding:12px 12px 12px 52px!important}
+    .dq-opt.emo{font-size:32px!important}
+    .dq-l{font-size:15px!important;min-width:30px}
+    .home-fab{transform:scale(.8);transform-origin:left bottom}
+    .screen{padding-bottom:70px}
+    .w-row{gap:3px}
+    .wt{width:22px!important;height:32px!important;font-size:17px!important}
+    .mgame{grid-template-columns:minmax(0,1fr)!important}
+    .lifelines{gap:8px!important}
+    .lifelines .ll{min-width:0;flex:1}
+  }
   .tt-badge{position:absolute;top:12px;right:12px;z-index:2;background:#fff;color:#46178f;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.2)}`;document.head.append(st);
   const box=document.createElement("div");box.id="gcats";box.className="hidden";
   const bar=document.getElementById("door-bar");bar.after(box);
