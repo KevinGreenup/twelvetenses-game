@@ -1711,7 +1711,7 @@ body{background:
     <button class="tile t-se" data-g="se"><span class="tag">Starters → CPE + IELTS</span><div class="ic">🎤</div><h3>Speaking Exams</h3><p>Exam-style speaking tests with examiner scripts, pictures and timers.</p></button>
     <button class="tile t-i" data-page="ielts"><span class="tag">2 full tests · 4 papers</span><div class="ic">🎧</div><h3>IELTS Papers</h3><p>Listening, Academic Reading, Writing with model answers, drills and dictation.</p></button>
     <button class="tile t-det" data-page="det"><span class="tag">4 full tests · 13 task types</span><div class="ic">💻</div><h3>DET Practice</h3><p>Duolingo English Test-style practice: adaptive tasks, real timings and estimated scores.</p></button>
-    <button class="tile t-ex" data-g="ex"><span class="tag">B1 → C2 · IELTS · typed answers · progress by part</span><div class="ic">🏛️</div><h3>Exam Studio</h3><p>Real exam formats: Use of English Parts 1–4 (PET, FCE, CAE, CPE), IELTS Reading, Writing skills and Speaking Part 2 cue cards.</p></button>
+    <button class="tile t-ex" data-g="ex"><span class="tag">B1 → C2 · IELTS · typed answers · progress by part</span><div class="ic">🏛️</div><h3>Cambridge Exams</h3><p>Real exam formats: Use of English Parts 1–4 (PET, FCE, CAE, CPE), IELTS Reading, Writing skills and Speaking Part 2 cue cards.</p></button>
     <button class="tile t-eh" data-g="eh"><span class="tag">Grammar sentences · FCE/IELTS style</span><div class="ic">🕵️‍♀️</div><h3>Error Hunt</h3><p>Find the mistake in each sentence, then correct it.</p></button>
     <button class="tile t-wf" data-g="wf"><span class="tag">B1 → C2 · Cambridge style</span><div class="ic">⚡</div><h3>Word Formation Race</h3><p>SUCCEED → success! Type as many as you can against the clock.</p></button>
     <!--ng-exam-->
@@ -2143,11 +2143,11 @@ body{background:
 
 <!-- ================= EXAM STUDIO ================= -->
 <section id="ex-home" class="screen hidden">
-  <div class="setup-head"><button class="btn" id="ex-back">← All games</button><h1>🏛️ Exam Studio <span class="muted" style="font-size:16px">· Cambridge & IELTS exam formats</span></h1></div>
+  <div class="setup-head"><button class="btn" id="ex-back">← All games</button><h1>🏛️ Cambridge Exams <span class="muted" style="font-size:16px">· Cambridge & IELTS exam formats</span></h1></div>
   <div id="ex-home-body"></div>
 </section>
 <section id="ex-task" class="screen hidden">
-  <div class="setup-head"><button class="btn" id="ex-tback">← Exam Studio</button><div><span class="chip gold" id="ex-chip"></span><h1 id="ex-title" style="margin-top:6px"></h1></div>
+  <div class="setup-head"><button class="btn" id="ex-tback">← Cambridge Exams</button><div><span class="chip gold" id="ex-chip"></span><h1 id="ex-title" style="margin-top:6px"></h1></div>
     <div class="chips" style="margin-left:auto"><button class="btn soundBtn">🔊 Sound on</button></div></div>
   <div class="ex-rub" id="ex-rub"></div>
   <div class="ex-body" id="ex-body"></div>
@@ -13515,7 +13515,7 @@ function exHome(){
   document.querySelectorAll("#ex-home-body .ex-seg button").forEach(b=>b.onclick=()=>{S.exExam=b.dataset.x;saveS();exHome();});
   document.querySelectorAll("#ex-home-body .ex-tb").forEach(b=>b.onclick=()=>exStartUoe(b.dataset.e,b.dataset.p,+b.dataset.i));
   document.querySelectorAll("#ex-home-body .ex-ib").forEach(b=>b.onclick=()=>exStartIelts(b.dataset.k,+b.dataset.i));
-  const rs=$("ex-reset");if(rs)rs.onclick=()=>showModal(`<h3>Reset progress?</h3><p>This clears the Exam Studio results for <b>${esc(exStu())}</b>.</p><div class="row"><button class="btn" id="exr-no">Cancel</button><button class="btn bad" id="exr-yes">Reset</button></div>`,()=>{$("exr-no").onclick=hideModal;$("exr-yes").onclick=()=>{delete S.exStats[exStu()];saveS();hideModal();exHome();};});
+  const rs=$("ex-reset");if(rs)rs.onclick=()=>showModal(`<h3>Reset progress?</h3><p>This clears the Cambridge Exams results for <b>${esc(exStu())}</b>.</p><div class="row"><button class="btn" id="exr-no">Cancel</button><button class="btn bad" id="exr-yes">Reset</button></div>`,()=>{$("exr-no").onclick=hideModal;$("exr-yes").onclick=()=>{delete S.exStats[exStu()];saveS();hideModal();exHome();};});
 }
 function exTaskShell(title,sub,rub){
   $("ex-chip").textContent=title;$("ex-title").textContent=sub;$("ex-rub").innerHTML=rub||"";show("ex-task");
@@ -13573,7 +13573,7 @@ function exFoot(){
   const f=$("ex-foot");
   if(!EX.checked){f.innerHTML=`<button class="btn gold big" id="ex-chk">✔ Check answers</button>`;$("ex-chk").onclick=exCheck;return;}
   const p=EX.p;const next=p&&EX.i<p.tasks.length-1;
-  f.innerHTML=`<div class="ex-score">${EX.scoreTxt}</div><div class="row"><button class="btn" id="ex-again">↺ Try again</button>${next?`<button class="btn gold" id="ex-next">Next task ▶</button>`:""}<button class="btn" id="ex-home2">🏛️ Exam Studio</button></div>`;
+  f.innerHTML=`<div class="ex-score">${EX.scoreTxt}</div><div class="row"><button class="btn" id="ex-again">↺ Try again</button>${next?`<button class="btn gold" id="ex-next">Next task ▶</button>`:""}<button class="btn" id="ex-home2">🏛️ Cambridge Exams</button></div>`;
   $("ex-again").onclick=()=>{if(EX.kind==="read")exStartIelts("read",EX.i);else exStartUoe(EX.ek,EX.pk,EX.i);};
   if(next)$("ex-next").onclick=()=>exStartUoe(EX.ek,EX.pk,EX.i+1);$("ex-home2").onclick=exOpen;
 }
@@ -13591,7 +13591,7 @@ function exCheck(){
   else go();
 }
 function exPay(r,t){if(EX.paid)return;EX.paid=true;const title=EX.kind==="read"?`IELTS Reading: ${EX.t.t}`:`${EX.ex.short} ${EX.p.n.split(" · ")[0]}: ${EX.t.t}`;
-  setTimeout(()=>{try{pqPay("Exam Studio – "+title,[{name:"You",score:r,coins:Math.round(r/t*20)+5}]);}catch(e){}},900);}
+  setTimeout(()=>{try{pqPay("Cambridge Exams – "+title,[{name:"You",score:r,coins:Math.round(r/t*20)+5}]);}catch(e){}},900);}
 /* ---------- IELTS ---------- */
 function exStartIelts(k,i){
   if(k==="read"){const t=EX_READ[i];EX={kind:"read",i,t,key:"ielts-read",hd:[],tf:[],cp:[],checked:false,paid:false};
@@ -13599,7 +13599,7 @@ function exStartIelts(k,i){
   if(k==="para"){EX={kind:"para",key:"ielts-para",list:shuffle(EX_PARA.map((_,i)=>i)),n:0,r:0};exTaskShell("IELTS Writing skills","Paraphrasing","Choose the sentence that has the <b>same meaning</b> but uses different words and grammar – exactly what you need for Task 1 and Task 2 introductions.");exPara();return;}
   if(k==="up"){EX={kind:"up",key:"ielts-up",list:shuffle(EX_UP.map((_,i)=>i)),n:0,r:0};exTaskShell("IELTS Writing skills","Band upgrades","Rewrite the band 6 sentence so it sounds like band 8: more precise vocabulary, more complex grammar, no repetition. Then compare with the model.");exUp();return;}
   if(k==="cards"){exTaskShell("IELTS Speaking","Part 2 cue cards","Choose a card.");EX={kind:"cards"};
-    $("ex-body").innerHTML=`<div class="ex-cardlist">${EX_CUE.map((c,j)=>`<button class="btn" data-c="${j}">🎤 ${esc(c.t)}</button>`).join("")}</div>`;$("ex-foot").innerHTML=`<div class="row"><button class="btn" id="ex-home2">🏛️ Exam Studio</button></div>`;$("ex-home2").onclick=exOpen;
+    $("ex-body").innerHTML=`<div class="ex-cardlist">${EX_CUE.map((c,j)=>`<button class="btn" data-c="${j}">🎤 ${esc(c.t)}</button>`).join("")}</div>`;$("ex-foot").innerHTML=`<div class="row"><button class="btn" id="ex-home2">🏛️ Cambridge Exams</button></div>`;$("ex-home2").onclick=exOpen;
     document.querySelectorAll("#ex-body .ex-cardlist button").forEach(b=>b.onclick=()=>exStartIelts("speak",+b.dataset.c));return;}
   if(k==="speak"){const c=i<0?rnd(EX_CUE.length):i;EX={kind:"speak",c,phase:"ready",left:0};exTaskShell("IELTS Speaking","Part 2 · Long turn","You have <b>1 minute</b> to prepare (make notes!). Then speak for <b>1–2 minutes</b>. The examiner will then ask some Part 3 questions.");exSpeak();}
 }
@@ -13626,8 +13626,8 @@ function exCheckRead(){
 }
 function exPara(){
   if(EX.n>=EX.list.length){exRec("ielts-para",0,EX.r,EX.list.length);$("ex-body").innerHTML=`<div class="xo-turn"><div class="big">🔁</div><h2>${EX.r} / ${EX.list.length} correct</h2><p>Paraphrasing tip: change word forms (rise → increase), use synonyms, and switch active/passive – but never change the meaning.</p></div>`;
-    $("ex-foot").innerHTML=`<div class="row"><button class="btn" id="ex-again">↺ Again</button><button class="btn gold" id="ex-home2">🏛️ Exam Studio</button></div>`;$("ex-again").onclick=()=>exStartIelts("para",0);$("ex-home2").onclick=exOpen;
-    try{pqPay("Exam Studio – IELTS paraphrasing",[{name:"You",score:EX.r,coins:EX.r*2+5}]);}catch(e){}return;}
+    $("ex-foot").innerHTML=`<div class="row"><button class="btn" id="ex-again">↺ Again</button><button class="btn gold" id="ex-home2">🏛️ Cambridge Exams</button></div>`;$("ex-again").onclick=()=>exStartIelts("para",0);$("ex-home2").onclick=exOpen;
+    try{pqPay("Cambridge Exams – IELTS paraphrasing",[{name:"You",score:EX.r,coins:EX.r*2+5}]);}catch(e){}return;}
   const it=EX_PARA[EX.list[EX.n]];if(!EX.q)EX.q={q:it[0],o:it[1],e:it[2],order:shuffle([0,1,2]),sel:null};
   const q=EX.q;
   $("ex-body").innerHTML=`<div class="ex-one"><div class="ex-cnt">${EX.n+1} / ${EX.list.length}</div>${ngQHtml(q,{who:"Original sentence",head:"Same meaning?",fb:q.ok===undefined?"":ngFb(q,q.ok?"✔ Correct!":`✘ The best paraphrase is: ${q.o[0]}`,"ex-pn","Next ▶")})}</div>`;
@@ -13636,8 +13636,8 @@ function exPara(){
 }
 function exUp(){
   if(EX.n>=EX.list.length){exRec("ielts-up",0,EX.r,EX.list.length);$("ex-body").innerHTML=`<div class="xo-turn"><div class="big">⬆️</div><h2>${EX.r} / ${EX.list.length} good upgrades</h2><p>Band 8 tips: precise vocabulary, noun phrases (a sharp rise), linking (while, whereas), and no repetition.</p></div>`;
-    $("ex-foot").innerHTML=`<div class="row"><button class="btn" id="ex-again">↺ Again</button><button class="btn gold" id="ex-home2">🏛️ Exam Studio</button></div>`;$("ex-again").onclick=()=>exStartIelts("up",0);$("ex-home2").onclick=exOpen;
-    try{pqPay("Exam Studio – IELTS band upgrades",[{name:"You",score:EX.r,coins:EX.r*2+5}]);}catch(e){}return;}
+    $("ex-foot").innerHTML=`<div class="row"><button class="btn" id="ex-again">↺ Again</button><button class="btn gold" id="ex-home2">🏛️ Cambridge Exams</button></div>`;$("ex-again").onclick=()=>exStartIelts("up",0);$("ex-home2").onclick=exOpen;
+    try{pqPay("Cambridge Exams – IELTS band upgrades",[{name:"You",score:EX.r,coins:EX.r*2+5}]);}catch(e){}return;}
   const it=EX_UP[EX.list[EX.n]];
   $("ex-body").innerHTML=`<div class="ex-one"><div class="ex-cnt">${EX.n+1} / ${EX.list.length}</div>
     <div class="ex-b6"><span>Band 6</span>${esc(it[0])}</div>
@@ -13661,7 +13661,7 @@ function exSpeak(){
       ${ph==="talk"?`<button class="btn gold" id="ex-stop">⏹ Stop</button>`:""}
       ${ph==="done"?`<div class="ex-p3"><h4>Part 3 · Discussion</h4><ol>${c.p3.map(q=>`<li>${esc(q)}</li>`).join("")}</ol></div>`:""}
       <details class="ex-phr"><summary>Useful phrases</summary><ul>${EX_PHRASES.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></details></div></div>`;
-  $("ex-foot").innerHTML=`<div class="row"><button class="btn" id="ex-newc">🔀 Another card</button><button class="btn" id="ex-home2">🏛️ Exam Studio</button></div>`;
+  $("ex-foot").innerHTML=`<div class="row"><button class="btn" id="ex-newc">🔀 Another card</button><button class="btn" id="ex-home2">🏛️ Cambridge Exams</button></div>`;
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   const run=(p,s)=>{EX.phase=p;EX.left=s;exSpeak();const tok=EX;EX.ti=setInterval(()=>{if(EX!==tok)return clearInterval(tok.ti);EX.left--;const el=$("ex-tm");if(el){el.textContent=`${Math.floor(EX.left/60)}:${String(EX.left%60).padStart(2,"0")}`;el.classList.toggle("low",EX.left<=10);}
     if(EX.left<=0){clearInterval(EX.ti);sfx.ding();if(EX.phase==="prep")run("talk",120);else{EX.phase="done";exSpeak();}}},1000);};
