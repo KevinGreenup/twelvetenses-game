@@ -16987,10 +16987,29 @@ let GCAT=null;
   document.getElementById("door-back").onclick=()=>{if(VIEW==="games"&&GCAT){GCAT=null;}else{VIEW="main";}hubRender();window.scrollTo(0,0);};
   /* teacher Tools menu */
   function toolsMenu(){const btns=[...row.querySelectorAll("button")];
-    showModal(`<h3>🧰 Teacher tools</h3><div class="tt-tools"><button class="btn gold" id="tools-teach">🗣️ Teachers: live lesson tools</button>${btns.map((b,n)=>`<button class="btn" data-i="${n}">${b.innerHTML}</button>`).join("")}</div><div class="row" style="margin-top:14px"><button class="btn" id="tools-close">Close</button></div>`,()=>{
+    showModal(`<h3>🧰 Teacher tools</h3><div class="tt-tools"><button class="btn gold" id="tools-teach">🗣️ Teachers: live lesson tools</button><button class="btn gold" id="tools-links">🔗 Homework links</button>${btns.map((b,n)=>`<button class="btn" data-i="${n}">${b.innerHTML}</button>`).join("")}</div><div class="row" style="margin-top:14px"><button class="btn" id="tools-close">Close</button></div>`,()=>{
       document.querySelectorAll("#modal .tt-tools [data-i]").forEach(x=>x.onclick=()=>{hideModal();btns[+x.dataset.i].click();});
       document.getElementById("tools-teach").onclick=()=>{hideModal();try{show("home");}catch(e){}VIEW="teach";hubRender();window.scrollTo(0,0);};
-      document.getElementById("tools-close").onclick=hideModal;});}
+      document.getElementById("tools-close").onclick=hideModal;
+      document.getElementById("tools-links").onclick=linksMenu;});}
+  /* homework links: learn.twelvetenses.com/?go=star-ladder opens that game straight away */
+  const slug=t=>{const e=t.querySelector("h3");return e?e.textContent.trim().toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""):"";};
+  const tileBy=s=>[...home.querySelectorAll(".hsec .tile")].find(t=>slug(t)===s||tileKey(t)===s);
+  const base=()=>/twelvetenses\.com$|pages\.dev$/.test(location.hostname)?location.origin+"/":"https://learn.twelvetenses.com/";
+  function linksMenu(){const secs=[...home.querySelectorAll(".hsec[data-door=learn],.hsec[data-door=games]")];
+    showModal(`<h3>🔗 Homework links</h3><p class="muted" style="font-size:15px">Send a student one of these links. It opens the game straight away, no sign-in needed.</p>
+      <div style="max-height:55vh;overflow:auto;text-align:left">${secs.map(s=>{const tiles=[...s.querySelectorAll(".tile:not(.teacher-only)")];if(!tiles.length)return "";
+        return `<h4 style="margin:12px 0 6px">${esc((s.querySelector("h2")||{}).firstChild?s.querySelector("h2").firstChild.textContent.trim():"")}</h4>`+tiles.map(t=>{const u=base()+"?go="+slug(t);return `<div style="display:flex;gap:8px;align-items:center;margin:4px 0"><span style="flex:1;min-width:0"><b>${esc(t.querySelector("h3").textContent)}</b><br><small style="opacity:.75;word-break:break-all">${esc(u)}</small></span><button class="btn" data-u="${esc(u)}">📋 Copy</button></div>`;}).join("");}).join("")}</div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="links-close">Close</button></div>`,()=>{
+      document.querySelectorAll("#modal [data-u]").forEach(b=>b.onclick=()=>{const u=b.dataset.u;const ok=()=>{b.textContent="✅ Copied";setTimeout(()=>b.textContent="📋 Copy",1500);};
+        try{navigator.clipboard.writeText(u).then(ok,()=>prompt("Copy this link:",u));}catch(e){prompt("Copy this link:",u);}});
+      document.getElementById("links-close").onclick=hideModal;});}
+  (function(){let go=null;try{go=new URLSearchParams(location.search).get("go");}catch(e){}if(!go)return;
+    const t=tileBy(go.toLowerCase());try{history.replaceState(null,"",location.pathname);}catch(e){}
+    if(!t||(t.classList.contains("teacher-only")&&pqMode()!=="teacher"))return;
+    if(!pqMode()){const s=pqLoad();if(s){s.current=null;pqSave(s);}pqSetMode("student");}
+    try{signinClose();}catch(e){}pqChip();try{show("home");}catch(e){}hubRender();
+    setTimeout(()=>t.click(),50);})();
   /* teacher → student view and back (no PIN needed to come back in the same browser tab) */
   const ss={get:k=>{try{return sessionStorage.getItem(k);}catch(e){return null;}},set:(k,v)=>{try{v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v);}catch(e){}}};
   function toStudent(){const t=pqLoad();ss.set("tt-preview",JSON.stringify({cur:t&&t.current||null}));if(t){t.current=null;pqSave(t);}
