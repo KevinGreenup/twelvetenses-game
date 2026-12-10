@@ -20,3 +20,4 @@ build/
 
 # Personal backups from the game's 💾 Backup button: keep these off GitHub
 pack-quest-backup-*.json
+shots/

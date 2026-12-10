@@ -10,6 +10,9 @@
 // POST /api/live {a:"team", code, id, team}         -> {ok}
 // POST /api/live {a:"move", code, id, col}          -> {ok} or {error}
 // POST /api/live {a:"close", code, key}              -> room deleted; students go back
+// Live Quiz (Kahoot-style, every player answers every question):
+// POST /api/live {a:"host", code, key, qi}          -> also {answers:[{id,k,ms}]} for question qi
+// POST /api/live {a:"answer", code, id, qi, k, ms}  -> {ok}  (one answer per player per question)
 //
 // The teacher's screen checks in every second. If it hasn't for CLOSED_AFTER,
 // the game counts as closed (teacher shut the tab or lost connection).
@@ -27,6 +30,7 @@ async function ensureTables(db) {
   await db.batch([
     db.prepare("CREATE TABLE IF NOT EXISTS rooms(code TEXT PRIMARY KEY, key TEXT, game TEXT, state TEXT, ver INTEGER DEFAULT 0, req TEXT, reqid INTEGER DEFAULT 0, updated INTEGER)"),
     db.prepare("CREATE TABLE IF NOT EXISTS players(code TEXT, id TEXT, name TEXT, team INTEGER, joined INTEGER, PRIMARY KEY(code, id))"),
+    db.prepare("CREATE TABLE IF NOT EXISTS answers(code TEXT, id TEXT, qi INTEGER, k INTEGER, ms INTEGER, at INTEGER, PRIMARY KEY(code, id, qi))"),
   ]);
 }
 
@@ -50,6 +54,7 @@ export async function onRequest({ request, env }) {
       await db.batch([
         db.prepare("DELETE FROM rooms WHERE updated < ?").bind(now - 12 * HOURS),
         db.prepare("DELETE FROM players WHERE joined < ?").bind(now - 12 * HOURS),
+        db.prepare("DELETE FROM answers WHERE at < ?").bind(now - 12 * HOURS),
       ]);
       const key = rand(24);
       const state = JSON.stringify(b.state || {}).slice(0, 20000);
@@ -73,9 +78,14 @@ export async function onRequest({ request, env }) {
       if (b.clear) ops.push(db.prepare("UPDATE rooms SET req=NULL WHERE code=? AND reqid=?").bind(code, b.clear | 0));
       ops.push(db.prepare("SELECT req, reqid FROM rooms WHERE code=?").bind(code));
       ops.push(db.prepare("SELECT id, name, team FROM players WHERE code=? ORDER BY joined").bind(code));
+      const wantQ = Number.isInteger(b.qi) && b.qi >= 0;
+      if (wantQ) ops.push(db.prepare("SELECT id, k, ms FROM answers WHERE code=? AND qi=?").bind(code, b.qi));
       const out = await db.batch(ops);
-      const r = out[out.length - 2].results[0] || {};
-      return json({ players: out[out.length - 1].results, req: r.req ? JSON.parse(r.req) : null, reqid: r.reqid || 0 });
+      const n = out.length - (wantQ ? 1 : 0);
+      const r = out[n - 2].results[0] || {};
+      const res = { players: out[n - 1].results, req: r.req ? JSON.parse(r.req) : null, reqid: r.reqid || 0 };
+      if (wantQ) res.answers = out[n].results;
+      return json(res);
     }
 
     if (b.a === "close") {
@@ -84,7 +94,20 @@ export async function onRequest({ request, env }) {
       await db.batch([
         db.prepare("DELETE FROM rooms WHERE code=?").bind(code),
         db.prepare("DELETE FROM players WHERE code=?").bind(code),
+        db.prepare("DELETE FROM answers WHERE code=?").bind(code),
       ]);
+      return json({ ok: true });
+    }
+
+    if (b.a === "answer") {
+      const p = await db.prepare("SELECT name FROM players WHERE code=? AND id=?").bind(code, clean(b.id, 20)).first();
+      if (!p) return json({ error: "Please join the game again." }, 403);
+      const room = await db.prepare("SELECT state FROM rooms WHERE code=?").bind(code).first();
+      if (!room) return json({ error: "The game has finished." }, 404);
+      const s = JSON.parse(room.state || "{}");
+      if (s.phase !== "q" || s.qi !== (b.qi | 0)) return json({ error: "Too late – this question has closed." });
+      await db.prepare("INSERT OR IGNORE INTO answers(code, id, qi, k, ms, at) VALUES(?,?,?,?,?,?)")
+        .bind(code, clean(b.id, 20), b.qi | 0, Math.max(0, Math.min(5, b.k | 0)), Math.max(0, Math.min(600000, b.ms | 0)), now).run();
       return json({ ok: true });
     }
 

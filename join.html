@@ -15,7 +15,7 @@
    COLOUR and TYPE: sky ground, toy-blue frame, team disc colours; Fredoka throughout
    LAYOUT: one centred column: code → team → play */
 :root{color-scheme:light dark;
-  --bg:light-dark(#cfe8ff,#0f1d33);--ink:light-dark(#10213d,#eef4ff);
+  --bg:light-dark(#e6f7f4,#0b2a29);--ink:light-dark(#10213d,#eef4ff);
   --frame:light-dark(#1f5fd6,#2563eb);--frame2:light-dark(#174bb0,#1b4cc0);
   --hole:light-dark(#e8f3ff,#0a1424);--card:light-dark(#ffffff,#18294a);--muted:light-dark(#4a5d80,#a9b8d6);
   --c1:#e63946;--h1:#ff7b86;--k1:#b81f2d;--c2:#ffc93c;--h2:#ffe7a0;--k2:#d99a00;
@@ -26,7 +26,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 Fredoka,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
 .wrap{max-width:560px;margin:0 auto;padding:20px max(4vw,14px) 40px;text-align:center}
 h1{font-size:clamp(30px,7vw,42px);line-height:1.05;margin:6px 0 16px}
-h1 .r{color:var(--c1)}h1 .y{color:var(--k2)}
+h1 .r{color:#0f766e}h1 .y{color:#ea580c}
 .card{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 6px 0 rgba(0,0,0,.08)}
 label{display:block;font-weight:600;margin:4px 0 6px;text-align:left}
 input{font:600 22px Fredoka,sans-serif;width:100%;padding:12px 14px;border-radius:14px;border:3px solid light-dark(#b9d3f5,#2b406b);background:var(--hole);color:var(--ink);margin-bottom:14px}
@@ -61,6 +61,20 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .scores{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin-top:12px;font-weight:600}
 .scores span{display:flex;align-items:center;gap:6px}.scores .chip{width:20px;height:20px;display:inline-block}
 .hidden{display:none!important}
+/* Live Quiz */
+.qz-me{font-weight:600;margin-bottom:10px}
+.qz-big{font-size:clamp(26px,7vw,36px);font-weight:700;line-height:1.15;margin:10px 0}
+.qz-sub{color:var(--muted);font-size:17px}
+.qz-q{background:var(--card);border-radius:18px;padding:14px 16px;font-size:20px;font-weight:600;margin-bottom:12px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.qz-t{font-weight:700;font-size:22px;margin-bottom:10px}
+.qz-opts{display:grid;grid-template-columns:1fr;gap:12px}
+.qz-opts button{display:flex;align-items:center;gap:12px;text-align:left;background:var(--qc);box-shadow:0 5px 0 rgba(0,0,0,.3);min-height:72px;font-size:20px;padding:12px 16px}
+.qz-opts button .s{font-size:26px;width:32px;text-align:center;flex:none}
+.qz-res{border-radius:20px;padding:26px 18px;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.qz-res.ok{background:#15803d}.qz-res.no{background:#be123c}.qz-res.none{background:#6b7280}.qz-res.wait{background:#0f766e}
+.qz-res .qz-big{margin:4px 0}
+.qz-rank{font-size:20px;font-weight:700;margin-top:8px}
+.qz-pod{font-size:64px;line-height:1}
 @media(prefers-reduced-motion:reduce){.status.go{animation:none}}
 </style>
 </head>
@@ -83,6 +97,13 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
     <p class="err" id="err2" aria-live="polite"></p>
   </div>
 
+  <div class="hidden" id="s-quiz">
+    <div class="qz-me" id="qzMe"></div>
+    <div id="qzBody" aria-live="polite"></div>
+    <p class="err" id="err4" aria-live="polite"></p>
+    <p class="note"><a id="qzLeave" style="color:inherit;cursor:pointer;text-decoration:underline">Leave game</a></p>
+  </div>
+
   <div class="hidden" id="s-play">
     <div class="me"><span class="chip" id="myChip"></span><span id="myTeam"></span><a id="change">change team</a></div>
     <div class="status" id="status" aria-live="polite">Connecting…</div>
@@ -99,7 +120,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 const $=id=>document.getElementById(id);
 const API='/api/live';
 let me=null,state=null,timer=0,sending=false,lastVer=-1,fails=0;
-const show=id=>['s-code','s-team','s-play'].forEach(s=>$(s).classList.toggle('hidden',s!==id));
+const show=id=>['s-code','s-team','s-play','s-quiz'].forEach(s=>$(s).classList.toggle('hidden',s!==id));
 try{$('nm').value=localStorage.getItem('ttJoinName')||''}catch(e){}
 const qc=new URLSearchParams(location.search).get('code');if(qc)$('code').value=qc.replace(/\D/g,'').slice(0,4);
 setTimeout(()=>{try{($('code').value.length===4?$('nm'):$('code')).focus()}catch(e){}},50);
@@ -121,7 +142,7 @@ $('go').onclick=async()=>{
   try{localStorage.setItem('ttJoinName',name)}catch(e){}
   $('go').disabled=true;$('err1').textContent='';
   me={code,name};
-  try{const d=await api();state=d.state;pickTeam()}
+  try{const d=await api();state=d.state;if(d.game==='quiz'){await quizJoin();}else pickTeam()}
   catch(e){me=null;$('err1').textContent=e.error||'Could not connect.'}
   $('go').disabled=false;
 };
@@ -166,7 +187,7 @@ async function poll(){
   }
   timer=setTimeout(poll,document.hidden?4000:1200);
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me&&me.team)poll()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me&&me.quiz)quizPoll();else if(!document.hidden&&me&&me.team)poll()});
 
 function render(){
   if(!state||!me)return;
@@ -206,8 +227,51 @@ async function move(c){
 $('arrows').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)move(+b.dataset.c)});
 $('board').addEventListener('click',e=>{const c=e.target.closest('.cell');if(c&&$('board').classList.contains('can'))move(+c.dataset.c)});
 
+// ---------- Live Quiz: every player answers every question ----------
+const QC=['#0d9488','#ea580c','#7c3aed','#db2777'],QS=['★','♥','☾','⚡'];
+let qz={qi:-1,shown:0,sent:null,phase:''};
+async function quizJoin(){
+  const d=await api({a:'join',code:me.code,name:me.name,team:0});me.id=d.id;me.quiz=true;me.team=0;save();
+  qz={qi:-1,shown:0,sent:null,phase:''};show('s-quiz');quizRender();quizPoll();
+}
+async function quizPoll(){
+  clearTimeout(timer);if(!me||!me.quiz)return;
+  try{const d=await api();fails=0;$('err4').textContent='';state=d.state;quizRender()}
+  catch(e){if(e.status===404||e.status===410){ended();return}if(++fails>2)$('err4').textContent=e.error||'Connection problem – trying again…'}
+  timer=setTimeout(quizPoll,document.hidden?3000:(state&&state.phase==='q'?700:1100));
+}
+function quizRender(){
+  const s=state||{},b=$('qzBody'),mine=s.res&&s.res[String(me.id).slice(0,6)];
+  $('qzMe').textContent='👤 '+me.name+(mine&&mine[2]?' · '+mine[2]+' points':'');
+  const key=s.phase+':'+s.qi;if(key===qz.key&&s.phase==='q')return;qz.key=key;
+  if(!s.phase||s.phase==='lobby'){b.innerHTML='<div class="qz-res wait"><div class="qz-big">✅ You\'re in!</div><div>Can you see your name on the teacher\'s screen?</div></div><p class="qz-sub">The quiz starts soon…</p>';return}
+  if(s.phase==='q'){
+    if(qz.qi!==s.qi){qz.qi=s.qi;qz.shown=Date.now();qz.sent=null}
+    const q=s.q||{o:[]};
+    if(qz.sent!==null){b.innerHTML='<div class="qz-res wait"><div class="qz-big">'+QS[qz.sent]+' Answer sent!</div><div>Waiting for the others…</div></div>';return}
+    b.innerHTML='<div class="qz-t">Question '+(s.qi+1)+' of '+s.total+'</div><div class="qz-q"></div><div class="qz-opts">'+q.o.map((o,i)=>'<button data-k="'+i+'" style="--qc:'+QC[i]+'"><span class="s" aria-hidden="true">'+QS[i]+'</span><span></span></button>').join('')+'</div>';
+    b.querySelector('.qz-q').textContent=(q.p?q.p+' ':'')+q.t;
+    b.querySelectorAll('.qz-opts button').forEach(x=>{x.lastChild.textContent=q.o[+x.dataset.k];x.onclick=()=>quizAnswer(+x.dataset.k)});
+    return}
+  if(s.phase==='reveal'){
+    const r=mine||[-1,0,0,0],ok=r[0]===1,none=r[0]===-1;
+    b.innerHTML='<div class="qz-res '+(ok?'ok':none?'none':'no')+'"><div class="qz-big">'+(ok?'✅ Correct!':none?'⏰ No answer':'❌ Not this time')+'</div>'+(ok?'<div style="font-size:26px;font-weight:700">+'+r[1]+'</div>':'')+'<div class="qz-rank">'+(r[3]?'You are '+ord(r[3])+' · '+r[2]+' points':'')+'</div></div>'
+      +'<p class="qz-sub">Right answer: <b class="ans"></b></p>';
+    b.querySelector('.ans').textContent=s.q&&s.q.o?s.q.o[s.k]:'';
+    return}
+  if(s.phase==='board'){const r=mine||[0,0,0,0];b.innerHTML='<div class="qz-res wait"><div class="qz-big">🏆 '+(r[3]?'You are '+ord(r[3]):'Scoreboard')+'</div><div class="qz-rank">'+(r[2]||0)+' points</div></div><p class="qz-sub">Look at the scoreboard on the big screen.</p>';return}
+  if(s.phase==='end'){const r=mine||[0,0,0,0],p=r[3];b.innerHTML='<div class="qz-res '+(p&&p<=3?'ok':'wait')+'"><div class="qz-pod">'+(p===1?'🥇':p===2?'🥈':p===3?'🥉':'🎉')+'</div><div class="qz-big">'+(p?'You finished '+ord(p)+'!':'The quiz has finished')+'</div><div class="qz-rank">'+(r[2]||0)+' points</div></div><p class="qz-sub">Well done! Want more practice? <a href="/" style="color:inherit">Play more games</a></p>';return}
+}
+const ord=n=>n+(n%10===1&&n%100!==11?'st':n%10===2&&n%100!==12?'nd':n%10===3&&n%100!==13?'rd':'th');
+async function quizAnswer(k){
+  if(qz.sent!==null||!state||state.phase!=='q')return;const qi=state.qi,ms=Date.now()-qz.shown;qz.sent=k;qz.key='';quizRender();
+  try{const d=await api({a:'answer',code:me.code,id:me.id,qi,k,ms});if(d.error)$('err4').textContent=d.error}
+  catch(e){$('err4').textContent=e.error||'Could not send your answer.';qz.sent=null;qz.key='';quizRender()}
+}
+$('qzLeave').onclick=()=>{clearTimeout(timer);me=null;save();location.href='/'};
+
 // come back after a refresh
-try{const s=JSON.parse(sessionStorage.getItem('ttJoin')||'null');if(s&&s.id&&s.team){me=s;show('s-play');poll()}}catch(e){}
+try{const s=JSON.parse(sessionStorage.getItem('ttJoin')||'null');if(s&&s.id&&s.quiz){me=s;show('s-quiz');quizPoll()}else if(s&&s.id&&s.team){me=s;show('s-play');poll()}}catch(e){}
 }
 </script>
 </body>
