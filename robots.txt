@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /join.html
+Disallow: /connect4.html
+Disallow: /spider.html
+
+Sitemap: https://learn.twelvetenses.com/sitemap.xml
