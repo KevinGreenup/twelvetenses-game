@@ -287,7 +287,7 @@ async function tick(){
   }catch(e){
     if(body.state)dirty=true;if(body.clear&&!toClear)toClear=body.clear;
     liveMsg(e.error||'Connection problem – trying again…');
-    if(String(e.error).includes('Not your room')){stopLive();liveMsg('That game code has expired. Click the button to get a new one.')}
+    if(String(e.error).includes('Not your room')){stopLive();liveMsg('That game PIN has expired. Click the button to get a new one.')}
   }
   inflight=false;schedule(1000);
 }
@@ -302,11 +302,11 @@ function showWho(){
 }
 function showLive(){
   if(!live){$('live').innerHTML='<button id="liveBtn">📡 Let students join from their devices</button><span class="msg" id="liveMsg"></span>';$('liveBtn').onclick=startLive;return}
-  $('live').innerHTML=`<span class="url">Students go to <b>${location.host}/join</b> and type</span><span class="code">${live.code}</span><button id="liveStop">Stop</button><span class="msg" id="liveMsg"></span>`;
+  $('live').innerHTML=`<span class="url">Students go to <b>${location.host}/join</b> and type the game PIN</span><span class="code">${live.code}</span><button id="liveStop">Stop</button><span class="msg" id="liveMsg"></span>`;
   $('liveStop').onclick=()=>{stopLive()};
 }
 async function startLive(){
-  $('liveBtn').disabled=true;liveMsg('Making a game code…');
+  $('liveBtn').disabled=true;liveMsg('Making a game PIN…');
   try{
     const d=await post({a:'create',game:'connect4',state:snap()});
     live={code:d.code,key:d.key};lastReq=0;players=[];

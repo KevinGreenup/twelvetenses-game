@@ -32,7 +32,7 @@ export async function onRequest({ request, env }) {
     if (request.method === "GET") {
       const code = clean(new URL(request.url).searchParams.get("code"), 6);
       const r = await db.prepare("SELECT game, state, ver, req FROM rooms WHERE code=?").bind(code).first();
-      if (!r) return json({ error: "No game with that code." }, 404);
+      if (!r) return json({ error: "No game with that PIN." }, 404);
       return json({ game: r.game, state: JSON.parse(r.state || "{}"), ver: r.ver, waiting: !!r.req });
     }
     if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -73,7 +73,7 @@ export async function onRequest({ request, env }) {
 
     if (b.a === "join") {
       const room = await db.prepare("SELECT state FROM rooms WHERE code=?").bind(code).first();
-      if (!room) return json({ error: "No game with that code. Check the numbers on your teacher's screen." }, 404);
+      if (!room) return json({ error: "No game with that PIN. Check the numbers on your teacher's screen." }, 404);
       const id = rand(16);
       await db.prepare("INSERT INTO players(code, id, name, team, joined) VALUES(?,?,?,?,?)")
         .bind(code, id, clean(b.name, 20) || "Player", b.team | 0, now).run();
@@ -101,7 +101,7 @@ export async function onRequest({ request, env }) {
 
     return json({ error: "Unknown action" }, 400);
   } catch (e) {
-    if (/no such table/i.test(String(e))) return json({ error: "No game with that code." }, 404);
+    if (/no such table/i.test(String(e))) return json({ error: "No game with that PIN." }, 404);
     return json({ error: "Server error: " + String(e.message || e) }, 500);
   }
 }
