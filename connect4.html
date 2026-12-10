@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect Four · Twelve Tenses</title>
+<meta name="description" content="Team Connect Four for live English lessons: 2 to 6 teams, bigger boards for more teams, question mode, and students can join from their own devices with a code.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE: bright, playful game-night energy for kids 5–17, big and readable on a shared screen
+   IDEA: the classic plastic Connect Four frame standing on a table
+   PICTURE: the blue grid itself, discs dropping in with a bounce
+   COLOUR and TYPE: sky ground, toy-blue frame, up to six bright disc colours; Fredoka throughout
+   LAYOUT: team picker and score cards over the board, board centred and large, controls under it */
+:root{color-scheme:light dark;
+  --bg:light-dark(#cfe8ff,#0f1d33);--ink:light-dark(#10213d,#eef4ff);
+  --frame:light-dark(#1f5fd6,#2563eb);--frame2:light-dark(#174bb0,#1b4cc0);
+  --hole:light-dark(#e8f3ff,#0a1424);--card:light-dark(#ffffff,#18294a);
+  --muted:light-dark(#4a5d80,#a9b8d6);
+  --c1:#e63946;--h1:#ff7b86;--k1:#b81f2d;
+  --c2:#ffc93c;--h2:#ffe7a0;--k2:#d99a00;
+  --c3:#2fbf71;--h3:#8ff0b8;--k3:#1a8a4e;
+  --c4:#9b5de5;--h4:#d2b3ff;--k4:#6c35b0;
+  --c5:#ff8a1f;--h5:#ffc48a;--k5:#c75f00;
+  --c6:#ff5fa8;--h6:#ffb3d6;--k6:#c72a77}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(12px,2.5vw,28px) max(3vw,10px) 40px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 8px;text-align:center;font-weight:700}
+h1 .r{color:var(--c1)}h1 .y{color:var(--k2)}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;margin-bottom:10px}
+.teams{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-weight:600}
+.teams button{min-height:40px;padding:0 14px;min-width:44px}
+.teams .sz{color:var(--muted);font-weight:500;font-size:15px}
+.players{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;margin-bottom:10px}
+.pc{background:var(--card);border-radius:14px;padding:6px 10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 8px;border:3px solid transparent;transition:border-color .2s,transform .2s}
+.pc.on{transform:translateY(-3px);border-color:var(--c)}
+.chip{width:26px;height:26px;border-radius:50%;flex:none}
+.chip,.d{background:radial-gradient(circle at 35% 30%,var(--h),var(--c) 55%,var(--k))}
+.t1{--c:var(--c1);--h:var(--h1);--k:var(--k1)}.t2{--c:var(--c2);--h:var(--h2);--k:var(--k2)}
+.t3{--c:var(--c3);--h:var(--h3);--k:var(--k3)}.t4{--c:var(--c4);--h:var(--h4);--k:var(--k4)}
+.t5{--c:var(--c5);--h:var(--h5);--k:var(--k5)}.t6{--c:var(--c6);--h:var(--h6);--k:var(--k6)}
+.who{grid-column:1/-1;font-size:13px;color:var(--muted);line-height:1.25;overflow-wrap:anywhere}
+.who:empty{display:none}
+.live{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;background:var(--card);border-radius:16px;padding:6px 14px}
+.live button{min-height:40px}
+.live .url{font-weight:600}.live .url b{color:var(--frame)}
+.live .code{font-size:clamp(28px,4vw,38px);font-weight:700;letter-spacing:.12em;line-height:1;color:var(--frame)}
+.live .msg{color:var(--muted);font-size:14px;flex-basis:100%;text-align:center}
+.live .msg:empty{display:none}
+.home{position:absolute;left:max(3vw,10px);top:14px;text-decoration:none;color:var(--ink);background:var(--card);border-radius:12px;padding:8px 14px;font-weight:600;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.wrap{position:relative}
+.box .from{font-size:18px;color:var(--ink);margin:0 0 6px}
+.pc input{font:600 17px Fredoka,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:2px dashed transparent;width:100%;padding:2px 0}
+.pc input:focus{outline:none;border-bottom-color:var(--muted)}
+.sc{font-size:24px;font-weight:700;line-height:1.1}
+.status{text-align:center;font-size:clamp(20px,3vw,26px);font-weight:600;min-height:36px;margin:0 0 2px;line-height:1.3}
+.stage{width:100%;margin:0 auto}
+.aim,.board{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap)}
+.stage{--gap:clamp(3px,1vw,9px)}
+.aim{padding:0 var(--pad);align-items:end;margin-bottom:4px}
+.aim div{aspect-ratio:1;border-radius:50%;opacity:0;transform:scale(.85);transition:opacity .12s}
+.aim div.show{opacity:.9}
+.board{--pad:clamp(6px,1.6vw,14px);background:linear-gradient(var(--frame),var(--frame2));padding:var(--pad);border-radius:20px;box-shadow:0 10px 0 var(--frame2),0 22px 30px rgba(0,0,0,.25);position:relative;cursor:pointer;user-select:none}
+.aim{--pad:clamp(6px,1.6vw,14px)}
+.cell{aspect-ratio:1;border-radius:50%;background:var(--hole);box-shadow:inset 0 4px 6px rgba(0,0,0,.3);position:relative}
+.d{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.d.drop{animation:drop .45s cubic-bezier(.3,0,.6,1);z-index:2}
+@keyframes drop{0%{transform:translateY(calc(var(--n) * -116%))}75%{transform:translateY(0)}87%{transform:translateY(-9%)}100%{transform:translateY(0)}}
+.d.win{animation:pulse .9s ease-in-out infinite alternate;box-shadow:0 0 0 4px #fff,0 0 18px 6px rgba(255,255,255,.8)}
+@keyframes pulse{to{transform:scale(.86)}}
+.legs{display:flex;justify-content:space-between;padding:0 8%}
+.legs i{display:block;width:18px;height:24px;background:var(--frame2);border-radius:0 0 8px 8px;margin-top:10px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+button{font:600 17px Fredoka,sans-serif;min-height:46px;padding:0 20px;border-radius:14px;border:0;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+button:focus-visible{outline:3px solid var(--frame);outline-offset:2px}
+button.main,.teams button[aria-pressed=true]{background:var(--frame);color:#fff}
+#qBtn[aria-pressed=true]{background:#2a9d5c;color:#fff}
+.hint{text-align:center;color:var(--muted);font-size:14px;margin-top:12px}
+.ov{position:fixed;inset:0;background:rgba(5,12,28,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.ov.open{display:flex}
+.box{background:var(--card);border-radius:22px;padding:26px;max-width:440px;width:100%;text-align:center;border:5px solid var(--c)}
+.box h2{margin:0 0 6px;font-size:28px;line-height:1.1}
+.box p{margin:0 0 18px;color:var(--muted)}
+.box .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ok{background:#2a9d5c;color:#fff}.no{background:#e63946;color:#fff}
+@media(max-width:760px){.players{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.sc{font-size:22px}.chip{width:24px;height:24px}}
+@media(prefers-reduced-motion:reduce){.d.drop,.d.win{animation:none}.pc{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" id="tt-home" href="/">🏠 Home</a>
+  <h1><span class="r">Connect</span> <span class="y">Four</span></h1>
+  <div class="top"><div class="teams" id="teams"><span>Teams:</span></div>
+  <div class="live" id="live"><button id="liveBtn">📡 Let students join from their devices</button><span class="msg" id="liveMsg"></span></div></div>
+  <div class="players" id="players"></div>
+  <div class="status" id="status" aria-live="polite"></div>
+  <div class="stage" id="stage">
+    <div class="aim" id="aim"></div>
+    <div class="board" id="board" role="grid" aria-label="Connect Four board"></div>
+    <div class="legs"><i></i><i></i></div>
+  </div>
+  <div class="ctrl">
+    <button class="main" id="newBtn">New round</button>
+    <button id="undoBtn">Undo</button>
+    <button id="qBtn" aria-pressed="false">Question mode: off</button>
+    <button id="resetBtn">Reset scores</button>
+  </div>
+  <p class="hint">Click a column or press keys 1–9 (0 = column 10) to drop a disc. U = undo. Click a team name to change it.<br>More teams = bigger board. Question mode: before each drop, ask the team a question. Right answer = drop the disc. Wrong answer = they lose their turn.</p>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="askT">
+  <div class="box" id="box">
+    <h2 id="askT"></h2>
+    <p class="from" id="askFrom"></p>
+    <p>Ask your question now. Did they get it right?</p>
+    <div class="row">
+      <button class="ok" id="okBtn">Correct – drop it</button>
+      <button class="no" id="noBtn">Wrong – lose turn</button>
+    </div>
+    <div class="row" style="margin-top:10px"><button id="cancelBtn">Cancel</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// board size for each number of teams: [columns, rows]
+const SIZES={2:[7,6],3:[9,7],4:[10,8],5:[11,9],6:[12,10]};
+const COLOURS=['Red','Yellow','Green','Purple','Orange','Pink'];
+let N=2,R,C,g,turn,moves,over,winner,starter=1,qmode=false,pending=null,hoverC=-1;
+let names=COLOURS.slice(),scores=[0,0,0,0,0,0,0];
+try{const s=JSON.parse(localStorage.getItem('c4names')||'null');if(Array.isArray(s))s.forEach((v,i)=>{if(i<6&&v)names[i]=v})}catch(e){}
+try{const t=+localStorage.getItem('c4teams');if(SIZES[t])N=t}catch(e){}
+
+const name=p=>(names[p-1]||'').trim()||COLOURS[p-1];
+const lowest=c=>{for(let r=R-1;r>=0;r--)if(!g[r][c])return r;return -1};
+const next=p=>p%N+1;
+
+function buildTeams(){
+  let h='<span>Teams:</span>';
+  for(let n=2;n<=6;n++)h+=`<button data-n="${n}" aria-pressed="${n===N}">${n}</button>`;
+  h+=`<span class="sz">Board ${C} × ${R}</span>`;
+  $('teams').innerHTML=h;
+}
+$('teams').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-n]');if(!b)return;
+  const n=+b.dataset.n;if(n===N)return;
+  N=n;try{localStorage.setItem('c4teams',N)}catch(e){}
+  scores=[0,0,0,0,0,0,0];starter=1;setup();
+});
+
+function buildPlayers(){
+  const p=$('players');p.style.setProperty('--n',N);
+  p.innerHTML=Array.from({length:N},(_,i)=>`<div class="pc t${i+1}" id="pc${i+1}"><span class="chip"></span><input data-i="${i}" maxlength="16" aria-label="Team ${i+1} name"><span class="sc" id="s${i+1}">0</span><div class="who" id="who${i+1}"></div></div>`).join('');
+  p.querySelectorAll('input').forEach(inp=>{inp.value=names[+inp.dataset.i];inp.addEventListener('input',()=>{names[+inp.dataset.i]=inp.value;ui();try{localStorage.setItem('c4names',JSON.stringify(names))}catch(e){}})});
+}
+
+function setup(){
+  [C,R]=SIZES[N];
+  const st=$('stage');st.style.setProperty('--cols',C);
+  buildTeams();buildPlayers();showWho();newRound();fit();
+}
+
+// make the whole board fit on the screen (board top to bottom of window)
+function fit(){
+  const st=$('stage');st.style.width='100%';
+  const top=st.getBoundingClientRect().top+scrollY;
+  const avail=innerHeight-top-34;           // room for the legs
+  const w=st.clientWidth;
+  // height ≈ aim row + board; each is roughly (w / C) per row
+  const perRow=w/C, need=perRow*(R+1)+40;
+  if(need>avail&&avail>200)st.style.width=Math.max(260,(avail-40)/(R+1)*C)+'px';
+}
+addEventListener('resize',fit);
+function newRound(){g=Array.from({length:R},()=>Array(C).fill(0));moves=[];over=false;winner=0;turn=starter;render();ui()}
+
+function findWin(r,c){
+  const p=g[r][c];
+  for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){
+    const line=[[r,c]];
+    for(const s of[1,-1]){let rr=r+dr*s,cc=c+dc*s;while(rr>=0&&rr<R&&cc>=0&&cc<C&&g[rr][cc]===p){line.push([rr,cc]);rr+=dr*s;cc+=dc*s}}
+    if(line.length>=4)return line;
+  }
+  return null;
+}
+
+function render(nr=-1,nc=-1,w=null){
+  const wk=new Set((w||[]).map(([r,c])=>r+','+c));
+  let h='';
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++){
+    const v=g[r][c];let d='';
+    if(v){const cls='d t'+v+(r===nr&&c===nc?' drop':'')+(wk.has(r+','+c)?' win':'');d=`<div class="${cls}" style="--n:${r+1}"></div>`}
+    h+=`<div class="cell" data-c="${c}" role="gridcell">${d}</div>`;
+  }
+  $('board').innerHTML=h;
+  aim();
+}
+
+function aim(){
+  $('aim').innerHTML=Array.from({length:C},(_,c)=>`<div class="${c===hoverC&&!over&&lowest(c)>=0?'show d t'+turn:''}" style="position:relative"></div>`).join('');
+}
+
+function ui(){
+  for(let p=1;p<=N;p++){$('s'+p).textContent=scores[p];$('pc'+p).classList.toggle('on',!over&&turn===p)}
+  const st=$('status');
+  if(winner)st.textContent=name(winner)+' wins! Four in a row!';
+  else if(over)st.textContent="It's a draw – the board is full.";
+  else st.textContent=name(turn)+"'s turn";
+  $('undoBtn').disabled=!moves.length;
+  push();
+}
+
+function play(c,from){
+  if(over||c<0||c>=C||lowest(c)<0||pending!==null)return;
+  if(qmode){pending=c;$('askFrom').textContent=from||'';$('askT').textContent=name(turn)+"'s question";$('box').className='box t'+turn;$('ov').classList.add('open');$('okBtn').focus();ui();return}
+  drop(c);
+}
+
+function drop(c){
+  const r=lowest(c);g[r][c]=turn;moves.push([r,c]);
+  const w=findWin(r,c);
+  if(w){over=true;winner=turn;scores[turn]++}
+  else if(moves.length===R*C)over=true;
+  else turn=next(turn);
+  render(r,c,w);ui();
+}
+
+function closeAsk(){$('ov').classList.remove('open');pending=null;ui()}
+
+function undo(){
+  if(!moves.length)return;
+  const[r,c]=moves.pop();const p=g[r][c];g[r][c]=0;
+  if(winner){scores[winner]--;winner=0}
+  over=false;turn=p;render();ui();
+}
+
+$('board').addEventListener('click',e=>{const cell=e.target.closest('.cell');if(cell)play(+cell.dataset.c)});
+$('board').addEventListener('mousemove',e=>{const cell=e.target.closest('.cell');const c=cell?+cell.dataset.c:-1;if(c!==hoverC){hoverC=c;aim()}});
+$('board').addEventListener('mouseleave',()=>{hoverC=-1;aim()});
+$('newBtn').onclick=()=>{starter=next(starter);newRound()};
+$('undoBtn').onclick=undo;
+$('resetBtn').onclick=()=>{scores=[0,0,0,0,0,0,0];ui()};
+$('qBtn').onclick=()=>{qmode=!qmode;$('qBtn').setAttribute('aria-pressed',qmode);$('qBtn').textContent='Question mode: '+(qmode?'on':'off')};
+$('okBtn').onclick=()=>{const c=pending;closeAsk();drop(c)};
+$('noBtn').onclick=()=>{closeAsk();turn=next(turn);aim();ui()};
+$('cancelBtn').onclick=closeAsk;
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if($('ov').classList.contains('open')){if(e.key==='Escape')closeAsk();return}
+  if(e.key>='1'&&e.key<='9')play(+e.key-1);
+  else if(e.key==='0')play(9);
+  else if(e.key==='u'||e.key==='U')undo();
+});
+
+// ---------- Live: students join from their own devices ----------
+let live=null,players=[],inflight=false,dirty=false,toClear=0,lastReq=0,timer=0;
+const API='/api/live';
+function snap(){return{N,C,R,names:Array.from({length:N},(_,i)=>name(i+1)),turn,over,winner,
+  scores:scores.slice(1,N+1),grid:g.map(r=>r.join('')).join(''),pend:pending!==null?{team:turn,col:pending}:null,
+  last:moves.length?moves[moves.length-1]:null}}
+function push(){if(!live)return;dirty=true;schedule(80)}
+function schedule(ms){clearTimeout(timer);timer=setTimeout(tick,ms)}
+function liveMsg(t){$('liveMsg').textContent=t||''}
+async function post(body){
+  const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  let d={};try{d=await r.json()}catch(e){}
+  if(!r.ok)throw d.error?d:{error:'Connection problem – trying again…'};
+  return d;
+}
+async function tick(){
+  if(!live)return;
+  if(inflight){schedule(200);return}
+  inflight=true;
+  const body={a:'host',code:live.code,key:live.key};
+  if(dirty){body.state=snap();dirty=false}
+  if(toClear){body.clear=toClear;toClear=0}
+  try{
+    const d=await post(body);
+    players=d.players||[];showWho();liveMsg('');
+    if(d.req&&d.reqid>lastReq){lastReq=d.reqid;toClear=d.reqid;handleReq(d.req);inflight=false;schedule(40);return}
+  }catch(e){
+    if(body.state)dirty=true;if(body.clear&&!toClear)toClear=body.clear;
+    liveMsg(e.error||'Connection problem – trying again…');
+    if(String(e.error).includes('Not your room')){stopLive();liveMsg('That game code has expired. Click the button to get a new one.')}
+  }
+  inflight=false;schedule(1000);
+}
+function handleReq(q){
+  if(q.team!==turn||over||pending!==null||q.col<0||q.col>=C||lowest(q.col)<0)return;
+  if(qmode)play(q.col,q.name+' chose column '+(q.col+1));
+  else drop(q.col);
+}
+function showWho(){
+  for(let p=1;p<=N;p++){const el=$('who'+p);if(el)el.textContent=players.filter(x=>x.team===p).map(x=>x.name).join(', ')}
+  fit();
+}
+function showLive(){
+  if(!live){$('live').innerHTML='<button id="liveBtn">📡 Let students join from their devices</button><span class="msg" id="liveMsg"></span>';$('liveBtn').onclick=startLive;return}
+  $('live').innerHTML=`<span class="url">Students go to <b>${location.host}/join</b> and type</span><span class="code">${live.code}</span><button id="liveStop">Stop</button><span class="msg" id="liveMsg"></span>`;
+  $('liveStop').onclick=()=>{stopLive()};
+}
+async function startLive(){
+  $('liveBtn').disabled=true;liveMsg('Making a game code…');
+  try{
+    const d=await post({a:'create',game:'connect4',state:snap()});
+    live={code:d.code,key:d.key};lastReq=0;players=[];
+    try{sessionStorage.setItem('c4live',JSON.stringify(live))}catch(e){}
+    showLive();push();fit();
+  }catch(e){$('liveBtn').disabled=false;liveMsg(e.error||'Could not connect. Check your internet and try again.')}
+}
+function stopLive(){
+  live=null;players=[];clearTimeout(timer);showWho();
+  try{sessionStorage.removeItem('c4live')}catch(e){}
+  showLive();fit();
+}
+$('liveBtn').onclick=startLive;
+try{const s=JSON.parse(sessionStorage.getItem('c4live')||'null');if(s&&s.code&&s.key){live=s;showLive()}}catch(e){}
+
+if(window.parent!==window)$('tt-home').style.display='none';
+setup();
+}
+</script>
+</body>
+</html>

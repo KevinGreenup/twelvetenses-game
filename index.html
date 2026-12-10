@@ -1767,6 +1767,7 @@ body{background:
 
   <div class="hsec hidden teacher-only" data-door="teach"><h2>🗣️ Speaking <small>live lessons · share your screen</small></h2><div class="tiles4">
     <button class="tile t-sp" data-page="spider"><span class="tag">Teens &amp; adults · conversation</span><div class="ic">🕸️</div><h3>Spider Board</h3><p>Ask the centre question, then follow a different thread depending on how the student answers.</p></button>
+    <button class="tile t-sp" data-page="connect4"><span class="tag">2–6 teams · students join with a code</span><div class="ic">🔴</div><h3>Connect Four</h3><p>Team Connect Four with question mode. More teams get a bigger board. Students can play from their own devices.</p></button>
     <!--ng-teach-->
   </div></div>
 
@@ -14787,7 +14788,7 @@ window.addEventListener("message",e=>{const f=$("page-frame");if(!f||e.source!==
   if(d.pq==="coins")pqChip();});
 
 $("homePacks").onclick=()=>openPage("packs.html","🎴 Packs & cards");
-document.querySelectorAll(".tile[data-page]").forEach(t=>t.onclick=()=>t.dataset.page==="det"?openPage("det.html","💻 DET Practice"):t.dataset.page==="spider"?openPage("spider.html","🕸️ Spider Board"):t.dataset.page==="verbs"?openPage("verbs.html","📝 Irregular Verbs"):openPage("ielts.html","🎧 IELTS Papers"));
+document.querySelectorAll(".tile[data-page]").forEach(t=>t.onclick=()=>t.dataset.page==="det"?openPage("det.html","💻 DET Practice"):t.dataset.page==="spider"?openPage("spider.html","🕸️ Spider Board"):t.dataset.page==="connect4"?openPage("connect4.html","🔴 Connect Four"):t.dataset.page==="verbs"?openPage("verbs.html","📝 Irregular Verbs"):openPage("ielts.html","🎧 IELTS Papers"));
 pqChip();
 
 /* =====================================================================

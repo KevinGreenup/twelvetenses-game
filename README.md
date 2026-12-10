@@ -14,3 +14,6 @@ Hosted on Cloudflare Pages; every push to `main` goes live.
 - `privacy.html` – privacy page
 - `fonts/` – self-hosted fonts (SIL Open Font License)
 - `_headers` – browser caching rules for Cloudflare Pages
+- `connect4.html` – Team Connect Four (2–6 teams; more teams = bigger board), question mode, and "Let students join" (live game code) (Teachers door)
+- `join.html` – students join a live game at /join with the 4-digit code and play from their own device
+- `functions/api/live.js` – Cloudflare Pages Function for live games; needs a D1 database bound as `DB` (tables are created automatically)
