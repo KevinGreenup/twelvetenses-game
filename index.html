@@ -16928,6 +16928,7 @@ let GCAT=null;
   .gc-shows{background:linear-gradient(135deg,#f5b400,#d98a00)}.gc-board{background:linear-gradient(135deg,#ef3b55,#b5122d)}.gc-words{background:linear-gradient(135deg,#22b455,#13803a)}.gc-puzzles{background:linear-gradient(135deg,#8b5cf6,#5b2bc4)}.gc-arcade{background:linear-gradient(135deg,#1fb5d6,#0b7fa6)}
   #gcats .door .di{font-size:40px}
   #home.in-gcat .hsec[data-cat] h2{display:none!important}
+  #home:not(.is-student) .hub-top .chips .btn,#home:not(.is-student) .hub-top .pp-top{padding:9px 13px!important;font-size:14px!important}#home:not(.is-student) .hub-top .chips{gap:8px}
   .tt-badge{position:absolute;top:12px;right:12px;z-index:2;background:#fff;color:#46178f;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.2)}`;document.head.append(st);
   const box=document.createElement("div");box.id="gcats";box.className="hidden";
   const bar=document.getElementById("door-bar");bar.after(box);
@@ -16955,8 +16956,24 @@ let GCAT=null;
       document.querySelectorAll("#modal .tt-tools [data-i]").forEach(x=>x.onclick=()=>{hideModal();btns[+x.dataset.i].click();});
       document.getElementById("tools-teach").onclick=()=>{hideModal();try{show("home");}catch(e){}VIEW="teach";hubRender();window.scrollTo(0,0);};
       document.getElementById("tools-close").onclick=hideModal;});}
-  const _chip=pqChip;pqChip=function(){_chip.apply(this,arguments);const el=document.getElementById("who-chip");
-    if(el&&pqMode()==="teacher"&&row&&!document.getElementById("who-tools")){const b=document.createElement("button");b.className="btn";b.id="who-tools";b.textContent="🧰 Tools";b.onclick=toolsMenu;el.append(b);}};
+  /* teacher → student view and back (no PIN needed to come back in the same browser tab) */
+  const ss={get:k=>{try{return sessionStorage.getItem(k);}catch(e){return null;}},set:(k,v)=>{try{v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v);}catch(e){}}};
+  function toStudent(){const t=pqLoad();ss.set("tt-preview",JSON.stringify({cur:t&&t.current||null}));if(t){t.current=null;pqSave(t);}
+    pqSetMode("student");VIEW="main";GCAT=null;try{hideModal();}catch(e){}try{show("home");}catch(e){}pqChip();window.scrollTo(0,0);}
+  function toTeacher(){let p={};try{p=JSON.parse(ss.get("tt-preview")||"{}");}catch(e){}ss.set("tt-preview",null);
+    const t=pqLoad();if(t&&p.cur&&t.students&&t.students[p.cur]){t.current=p.cur;pqSave(t);}
+    pqSetMode("teacher");VIEW="main";GCAT=null;try{hideModal();}catch(e){}try{show("home");}catch(e){}pqChip();window.scrollTo(0,0);}
+  const back=document.createElement("button");back.id="tt-back-teacher";back.className="hidden";back.textContent="🧑‍🏫 Back to teacher mode";back.onclick=toTeacher;document.body.append(back);
+  st.textContent+=`#tt-back-teacher{position:fixed;right:18px;bottom:18px;z-index:9000;border:0;border-radius:999px;padding:12px 20px;font:800 15px Montserrat,system-ui,sans-serif;background:#ffd35c;color:#46178f;box-shadow:0 5px 0 #b8860b;cursor:pointer}#tt-back-teacher:active{transform:translateY(3px);box-shadow:0 2px 0 #b8860b}`;
+  const _chip=pqChip;pqChip=function(){_chip.apply(this,arguments);const el=document.getElementById("who-chip");const tm=pqMode()==="teacher";
+    if(el&&tm&&row&&!document.getElementById("who-tools")){const b=document.createElement("button");b.className="btn";b.id="who-tools";b.textContent="🧰 Tools";b.onclick=toolsMenu;el.append(b);}
+    /* teacher top bar: "Student view" does the job of "Switch", so hide Switch to keep one row */
+    if(el&&tm&&document.getElementById("who-sw"))document.getElementById("who-sw").style.display="none";
+    if(el&&tm&&!document.getElementById("who-student")){const b=document.createElement("button");b.className="btn";b.id="who-student";b.title="See the site the way students see it";b.textContent="👀 Student view";b.onclick=toStudent;el.append(b);}
+    syncBack();};
+  /* only on the home pages, so it never covers game buttons */
+  function syncBack(){back.classList.toggle("hidden",pqMode()==="teacher"||!ss.get("tt-preview")||CUR!=="home");}
+  const _show=show;show=function(){_show.apply(this,arguments);syncBack();};
   pqChip();
 })();
 </script>
