@@ -1,0 +1,279 @@
+# B2 · FCE · line: type|difficulty 0-2|question|answer|wrong;wrong;wrong|explanation
+# ---------- COLLOCATIONS ----------
+C|0|I need to ___ a decision by Friday.|make|do;take up;have|make a decision
+C|0|Can you ___ me a favour and close the window?|do|make;give;take|do someone a favour
+C|0|Let's ___ a break – we've been working for hours.|take|make;do;get|take a break
+C|0|She ___ a mistake in the last question.|made|did;took;had|make a mistake
+C|0|I always ___ my homework before dinner.|do|make;take;have|do homework
+C|0|Could you ___ a photo of us, please?|take|make;do;shoot|take a photo
+C|0|He ___ his best, but he didn't win.|did|made;took;had|do your best
+C|0|Don't ___ a noise – the baby is asleep.|make|do;have;take|make a noise
+C|0|I'd like to ___ an appointment with the dentist.|make|do;take;have|make an appointment
+C|0|It's important to ___ exercise regularly.|do|make;play;have|do exercise
+C|0|Could you ___ attention, please?|pay|give;take;make|pay attention
+C|0|You should ___ advantage of the sunny weather.|take|make;have;get|take advantage of
+C|0|I'm sorry – I didn't mean to ___ your feelings.|hurt|damage;break;injure|hurt someone's feelings
+C|0|Can you ___ a secret?|keep|hold;save;guard|keep a secret
+C|0|She ___ a promise to call every day.|made|did;said;took|make a promise
+C|0|It's going to be a long journey, so let's ___ an early start.|make|do;take;go|make an early start
+C|1|The company ___ a profit of two million last year.|made|did;won;took|make a profit
+C|1|We need to ___ action before it's too late.|take|make;do;give|take action
+C|1|He ___ a speech at his sister's wedding.|gave|said;told;spoke|give a speech
+C|1|The children were told to ___ the truth.|tell|say;speak;talk|tell the truth
+C|1|Has anyone ___ a suggestion for the trip?|made|done;given;told|make a suggestion
+C|1|You can't ___ the blame on me – it was your idea!|put|make;give;throw|put the blame on someone
+C|1|I'd like to ___ a complaint about the service.|make|do;tell;give|make a complaint
+C|1|The bad weather didn't ___ any difference to our plans.|make|do;give;have|make a difference
+C|1|He ___ an interest in politics when he was at university.|took|made;did;gave|take an interest in
+C|1|I've ___ friends with my new neighbours.|made|done;had;taken|make friends
+C|1|Please ___ a seat – the doctor will see you soon.|take|make;sit;do|take a seat
+C|1|We ___ a lot of progress with the project this week.|made|did;had;took|make progress
+C|1|It took me a long time to ___ my mind about which car to buy.|make up|do up;take up;put up|make up your mind
+C|1|The police are trying to ___ the law more strictly.|enforce|make;force;hold|enforce the law
+C|1|She ___ birth to twins last year.|gave|had;made;took|give birth to
+C|1|The meeting ___ place in the main hall.|took|had;made;did|take place
+C|1|I can't ___ to buy a new car right now.|afford|allow;spend;pay|can't afford to
+C|1|There's a ___ chance that it will rain later.|strong|heavy;thick;hard|a strong chance
+C|1|We had a ___ conversation about our plans for the future.|long|tall;wide;high|a long conversation
+C|1|It was ___ rain all night, so the roads were flooded.|heavy|strong;thick;hard|heavy rain
+C|1|There was ___ traffic on the way to the airport.|heavy|strong;big;thick|heavy traffic
+C|1|He's a ___ supporter of the local football team.|keen|deep;high;tall|a keen supporter
+C|1|I prefer ___ coffee with no milk.|strong|heavy;powerful;hard|strong coffee
+C|1|We ___ the risk of missing the train.|ran|made;did;put|run the risk of
+C|1|I need to ___ some money out of the cash machine.|take|pull;carry;put|take money out
+C|1|You have to ___ your seat belt in the car.|wear|carry;put;close|wear a seat belt
+C|1|The film ___ a lasting impression on me.|made|did;gave;put|make an impression
+C|1|The government ___ a lot of criticism for the new tax.|came in for|came up with;came down to;came out of|come in for criticism
+C|1|It's ___ knowledge that he wants to leave the company.|common|usual;normal;ordinary|common knowledge = something everyone knows
+C|1|She has a ___ sense of humour.|good|high;big;wide|a good sense of humour
+C|1|I'll ___ you a ring tomorrow.|give|make;do;call|give someone a ring (BrE)
+C|1|The hotel ___ a good view of the sea.|has|makes;takes;does|have a view
+C|2|The new rules have ___ a lot of controversy.|caused|made;done;given|cause controversy
+C|2|We need to ___ a balance between work and family life.|strike|hit;make;find out|strike a balance
+C|2|The company has ___ a new set of rules.|drawn up|drawn out;drawn in;drawn on|draw up rules / a plan
+C|2|His results ___ the expectations of his teachers.|exceeded|passed;crossed;overcame|exceed expectations
+C|2|She ___ a lot of pressure on herself before exams.|puts|makes;gives;does|put pressure on
+C|2|The scientists ___ an experiment to test the theory.|carried out|carried on;took out;made out|carry out an experiment
+C|2|It is ___ forbidden to smoke in the building.|strictly|hardly;highly;deeply|strictly forbidden
+C|2|I'm ___ aware of the problem.|fully|heavily;widely;greatly|fully aware
+C|2|She was ___ disappointed with her results.|bitterly|heavily;hardly;widely|bitterly disappointed
+C|2|The decision was ___ criticised in the press.|heavily|hardly;deeply;tightly|heavily criticised
+C|2|He's ___ in love with her.|madly|highly;strongly;heavily|madly in love
+C|2|The museum is ___ recommended.|highly|deeply;heavily;hardly|highly recommended
+C|2|You can ___ a lot of time by booking online.|save|keep;spare;win|save time
+C|2|She ___ the record for the 100 metres.|broke|won;hit;cut|break a record
+C|2|We ___ a lot of attention to detail.|paid|did;made;took|pay attention to detail
+C|2|The two countries ___ an agreement after months of talks.|reached|arrived;got;made up|reach an agreement
+C|2|The teacher ___ the class a difficult question.|asked|said;made;told|ask a question
+C|2|His explanation didn't ___ sense to me.|make|do;have;give|make sense
+C|2|He ___ his temper and started shouting.|lost|missed;dropped;broke|lose your temper
+C|2|They ___ a lot of time and effort into the project.|put|made;did;gave|put time and effort into
+C|2|We need to ___ steps to reduce pollution.|take|make;do;put|take steps
+C|2|She ___ a career in medicine.|pursued|followed up;chased;hunted|pursue a career
+C|2|I ___ no idea what you're talking about.|have|make;do;know|have no idea
+C|2|The rescue team ___ every effort to find the climbers.|made|did;took;gave|make every effort
+# ---------- PHRASAL VERBS ----------
+P|0|Can you ___ the music a bit? It's too loud.|turn down|turn on;turn up;turn over|turn down = make quieter
+P|0|I ___ at 7 o'clock every morning.|get up|get on;get off;get over|get up = leave your bed
+P|0|Please ___ your coat – it's warm in here.|take off|take out;take up;take over|take off clothes
+P|0|We ran ___ milk, so I went to the shop.|out of|off;away from;down on|run out of = have none left
+P|0|Could you ___ the children while I'm out?|look after|look for;look up;look into|look after = take care of
+P|0|I'm ___ to seeing you next week!|looking forward|looking ahead;looking up;looking after|look forward to
+P|0|I can't find my keys. Can you help me ___ them?|look for|look after;look at;look out|look for = try to find
+P|0|___ the word in a dictionary if you don't know it.|Look up|Look for;Look over;Look into|look up = find information
+P|0|She ___ the form and handed it in.|filled in|filled up;filled on;filled off|fill in a form
+P|0|Don't ___! You're nearly at the top.|give up|give out;give back;give off|give up = stop trying
+P|0|The plane ___ on time.|took off|took up;took out;took over|take off = leave the ground
+P|0|I ___ my old friend in town yesterday.|ran into|ran over;ran out;ran off|run into = meet by chance
+P|0|She ___ her mother – they're both very tall.|takes after|takes on;takes up;takes in|take after = look/behave like an older relative
+P|0|Please ___ the TV when you go to bed.|turn off|turn down;turn over;turn out of|turn off = stop a machine
+P|0|My grandparents ___ me when my parents were working abroad.|brought up|brought on;brought in;brought about|bring up = raise a child
+P|0|He ___ a cold last week but he's better now.|came down with|came up with;came across;came off|come down with = start to have an illness
+P|0|I ___ well with my sister – we never argue.|get on|get by;get over;get out|get on (with) = have a good relationship
+P|0|Hurry up! The bus is about to ___.|set off|set up;set out of;set in|set off = start a journey
+P|1|It took her months to ___ the flu.|get over|get by;get through to;get on|get over = recover from
+P|1|The plan didn't ___ – we had to change everything.|work out|work up;work off;work on|work out = be successful
+P|1|They've ___ the wedding until next summer.|put off|put out;put up;put away|put off = postpone
+P|1|I ___ an old photo of my grandparents in a box.|came across|came over;came into;came about|come across = find by chance
+P|1|He ___ the offer because the salary was too low.|turned down|turned off;turned over;turned out|turn down = refuse
+P|1|The party ___ to be really fun.|turned out|turned up;turned in;turned over|turn out = have a particular result
+P|1|Only five people ___ for the meeting.|turned up|turned out of;turned over;turned on|turn up = arrive
+P|1|We need to ___ costs this year.|cut down on|cut up;cut out of;cut off from|cut down on = reduce
+P|1|I can't ___ with her any more – she's always late!|put up|put off;put on;put away|put up with = tolerate
+P|1|The meeting was ___ because the manager was ill.|called off|called up;called on;called for|call off = cancel
+P|1|The police are ___ the cause of the fire.|looking into|looking up;looking over;looking out|look into = investigate
+P|1|We ___ a great idea for the school project.|came up with|came down with;came round to;came across as|come up with = think of
+P|1|Could you ___ me ___ at the station?|pick … up|pick … out;pick … on;pick … off|pick someone up = collect them
+P|1|I'll ___ you ___ at your hotel at 8.|drop … off|drop … out;drop … in;drop … by|drop someone off = take them somewhere and leave them
+P|1|My car ___ on the motorway.|broke down|broke up;broke out;broke in|break down = stop working
+P|1|A fire ___ in the kitchen.|broke out|broke down;broke up;broke into|break out = start suddenly (fire, war)
+P|1|Thieves ___ the house while we were away.|broke into|broke out of;broke down;broke up with|break into = enter illegally
+P|1|She's ___ a new hobby – painting.|taken up|taken on;taken over;taken in|take up = start a hobby
+P|1|The company is ___ twenty new staff.|taking on|taking up;taking off;taking after|take on = employ
+P|1|A bigger company ___ the business last year.|took over|took on;took up;took off|take over = get control of
+P|1|Can you ___ what he's saying? I can't hear.|make out|make up;make over;make off|make out = see or hear with difficulty
+P|1|That story isn't true – he ___ it ___.|made … up|made … out;made … over;made … off|make up a story = invent it
+P|1|They argued, but they've ___ now.|made up|made out;made off;made over|make up = become friends again
+P|1|Prices have ___ again this month.|gone up|gone on;gone off;gone over|go up = increase
+P|1|The milk has ___ – it smells horrible.|gone off|gone out;gone down;gone away|go off = become bad (food)
+P|1|Please ___ – what happened next?|go on|go off;go over;go by|go on = continue
+P|1|Let's ___ our notes before the exam.|go over|go off;go by;go along|go over = check / review
+P|1|I don't earn much, but I ___ .|get by|get off;get away;get through|get by = manage with little money
+P|1|She ___ her driving test on the third attempt.|got through|got by;got over;got on|get through = pass (a test)
+P|1|I tried to call the office but couldn't ___.|get through|get by;get on;get off|get through = make contact by phone
+P|1|The thief ___ with all the money.|got away|got off;got by;got out|get away (with) = escape
+P|2|Our teacher ___ the importance of revision.|pointed out|pointed up;pointed off;pointed in|point out = draw attention to
+P|2|I've ___ my old jeans – they're too small.|grown out of|grown up with;grown into;grown on|grow out of = become too big for
+P|2|The new manager ___ some important changes.|brought about|brought up;brought on;brought out|bring about = cause to happen
+P|2|Stress can ___ headaches.|bring on|bring up;bring out;bring round|bring on = cause (an illness, a symptom)
+P|2|The lights ___ during the storm.|went out|went away;went down with;went over|go out = stop shining
+P|2|They ___ over money and haven't spoken since.|fell out|fell through;fell over;fell off|fall out = argue and stop being friends
+P|2|I can always ___ my parents when I need help.|count on|count in;count up;count out|count on = rely on
+P|2|Don't ___ me – I'm doing my best!|tell … off|tell … on;tell … apart;tell … over|tell someone off = criticise angrily
+P|2|I can't ___ the twins ___ – they look identical.|tell … apart|tell … off;tell … on;tell … about|tell apart = see the difference
+P|2|The company ___ 200 workers because of the crisis.|laid off|laid out;laid down;laid on|lay off = dismiss workers (no work)
+P|2|The fireworks ___ at midnight.|set off|set up;set in;set about|set off fireworks
+P|2|Winter has ___ early this year.|set in|set off;set up;set out|set in = begin and continue (weather)
+P|2|He ___ the challenge of running a marathon.|took on|took over;took up with;took after|take on a challenge
+P|2|I was completely ___ by his story – I believed every word.|taken in|taken on;taken up;taken off|be taken in = be deceived
+P|2|She ___ her phone to show me the photos.|got out|got off;got over;got by|get out = take out of a bag/pocket
+P|2|Sales have ___ since we lowered the price.|picked up|picked out;picked on;picked off|pick up = improve
+P|2|He always ___ his little brother. It's not fair!|picks on|picks up;picks out;picks over|pick on = treat unkindly
+P|2|After years of hard work, his efforts finally ___.|paid off|paid back;paid out;paid up|pay off = be successful
+P|2|I'll ___ you ___ the money next week.|pay … back|pay … off;pay … out;pay … up|pay back = return money
+P|2|The children ___ when they saw the clown.|burst out laughing|burst into laughing;burst off laughing;burst up laughing|burst out laughing
+P|2|Don't worry about the tickets – I'll ___ it.|see to|see off;see out;see through|see to = deal with
+P|2|We went to the airport to ___ her ___.|see … off|see … to;see … out of;see … through|see someone off = say goodbye at the start of a journey
+# ---------- IDIOMS ----------
+I|0|‘It's a piece of cake’ means it's…|very easy|delicious;very expensive;a small part|a piece of cake = very easy
+I|0|If you ‘break the ice’, you…|make people feel relaxed|make someone angry;break something;go skating|break the ice = start a friendly conversation
+I|0|‘I'm all ears’ means…|I'm listening carefully|my ears hurt;I can't hear;I'm very tired|all ears = listening eagerly
+I|0|If you're ‘under the weather’, you are…|a bit ill|very happy;outside in the rain;worried|under the weather = slightly ill
+I|0|‘Hold your horses!’ means…|wait / slow down|hurry up;go riding;be brave|hold your horses = wait a moment
+I|0|If something is ‘on the tip of your tongue’, you…|almost remember it|have just eaten it;want to say something rude;can taste it|on the tip of your tongue = nearly remembered
+I|0|If you ‘get cold feet’, you…|become nervous about doing something|feel ill;forget your shoes;get angry|get cold feet = lose confidence before an event
+I|0|‘It costs an arm and a leg’ means it's…|very expensive|very cheap;dangerous;painful|cost an arm and a leg = very expensive
+I|0|If you ‘see eye to eye’ with someone, you…|agree with them|look at them angrily;meet them;compete with them|see eye to eye = agree
+I|0|If you ‘sleep on it’, you…|think about it before deciding|forget about it;go to bed early;ignore the problem|sleep on it = wait a day before deciding
+I|0|‘Keep an eye on’ the baby means…|watch the baby carefully|look at the baby once;wake the baby;feed the baby|keep an eye on = watch / look after
+I|0|If you're ‘in the same boat’, you…|are in the same difficult situation|are on holiday together;work on a ship;are friends|in the same boat = in the same situation
+I|1|If you ‘hit the books’, you…|study hard|throw your books;stop studying;buy new books|hit the books = study
+I|1|‘Once in a while’ means…|sometimes, not often|never;every day;only once|once in a while = occasionally
+I|1|If someone ‘has a sweet tooth’, they…|love sugary food|have a bad tooth;are very kind;hate sweets|have a sweet tooth
+I|1|If you ‘miss the boat’, you…|lose an opportunity|arrive late for a trip;miss home;make a mistake in maths|miss the boat = miss a chance
+I|1|‘The ball is in your court’ means…|it's your decision now|you are good at tennis;you have lost;it's my turn|the ball is in your court
+I|1|If you ‘call it a day’, you…|stop working for now|phone someone;start a new day;give up forever|call it a day = finish work for the day
+I|1|If you ‘go the extra mile’, you…|make more effort than expected|travel far;get lost;give up|go the extra mile
+I|1|If you ‘bite off more than you can chew’, you…|try to do too much|eat too fast;talk too much;lose a tooth|bite off more than you can chew
+I|1|If something is ‘the last straw’, it…|is the final problem that makes you lose patience|is the best thing;is the last drink;is very cheap|the last straw
+I|1|‘To be on cloud nine’ means to be…|extremely happy|confused;very tired;in a plane|on cloud nine = very happy
+I|1|If you ‘beat about the bush’, you…|avoid saying something directly|work in a garden;win easily;tell the truth|beat about the bush (BrE) = avoid the main point
+I|1|If you ‘face the music’, you…|accept the consequences of your actions|enjoy a concert;dance;ignore criticism|face the music
+I|1|If someone ‘spills the beans’, they…|tell a secret|make a mess;cook dinner;lie|spill the beans = reveal a secret
+I|1|‘Better late than never’ means…|it's better to do something late than not at all|always be on time;never be late;it's too late|better late than never
+I|1|If you're ‘over the moon’, you are…|delighted|very tired;in space;disappointed|over the moon = very happy
+I|1|‘To have your head in the clouds’ means…|to be unrealistic or dreamy|to be very tall;to be a pilot;to be clever|head in the clouds
+I|2|If you ‘cut corners’, you…|do something quickly and cheaply, not properly|take a shorter road;save money wisely;draw a square|cut corners
+I|2|‘To get the hang of something’ means…|to learn how to do it|to hang it on a wall;to give up;to forget it|get the hang of
+I|2|If you're ‘on thin ice’, you…|are in a risky situation|are skating;are very calm;are very cold|on thin ice
+I|2|‘To take something with a pinch of salt’ means…|not to believe it completely|to add flavour;to accept it fully;to be rude|take with a pinch of salt
+I|2|If you ‘burn the midnight oil’, you…|work or study late at night|waste money;cook late;have a party|burn the midnight oil
+I|2|If something happens ‘out of the blue’, it happens…|unexpectedly|slowly;every day;on a sunny day|out of the blue
+I|2|‘To be in two minds’ means…|to be undecided|to be very clever;to disagree with someone;to be confused about names|in two minds = undecided
+I|2|If you ‘keep your fingers crossed’, you…|hope for good luck|promise something;lie;are nervous about your hands|keep your fingers crossed
+I|2|If you ‘let off steam’, you…|release strong feelings or energy|cook dinner;get angry with someone;take a hot bath|let off steam
+I|2|‘To be a fish out of water’ means…|to feel uncomfortable in a new situation|to be very thirsty;to swim badly;to be very happy|a fish out of water
+I|2|If a plan ‘goes down the drain’, it…|is wasted / fails|works well;is cleaned;is delayed|go down the drain
+I|2|If you ‘pull your socks up’, you…|start to make more effort|get dressed;relax;give up|pull your socks up = improve your work
+I|2|‘To make ends meet’ means…|to have just enough money to live|to finish a task;to tie a knot;to meet friends|make ends meet
+I|2|If someone ‘jumps the gun’, they…|act too soon|win a race;get angry;run away|jump the gun
+I|2|‘To be up in the air’ means a plan is…|not decided yet|cancelled;very exciting;flying|up in the air = uncertain
+I|2|If you ‘play it by ear’, you…|decide what to do as things happen|play music;listen carefully;follow a plan|play it by ear
+I|2|‘A blessing in disguise’ is…|something bad that brings a good result|a surprise party;a secret present;a lucky charm|a blessing in disguise
+I|2|If you ‘sit on the fence’, you…|avoid choosing a side|relax outside;agree strongly;fix a fence|sit on the fence
+# ---------- WORD FORMATION (FCE Part 3 style) ----------
+W|0|The museum has a large ___ of old coins. (COLLECT)|collection|collector;collecting;collective|COLLECT → collection (noun)
+W|0|She gave a very ___ talk about the rainforest. (INFORM)|informative|information;informed;informing|INFORM → informative (adjective: full of useful facts)
+W|0|We were ___ by the size of the building. (AMAZE)|amazed|amazing;amazement;amazingly|-ed = how people feel
+W|0|There is a strong ___ between the two cities. (COMPETE)|competition|competitor;competitive;competing|COMPETE → competition (noun)
+W|0|The hotel staff were very ___. (HELP)|helpful|helpless;helping;helpfully|HELP → helpful (adjective)
+W|0|He drove ___ and had an accident. (CARE)|carelessly|careless;careful;carefully|CARE → carelessly (negative adverb)
+W|0|Her ___ to the problem was very clever. (SOLVE)|solution|solving;solver;solvable|SOLVE → solution (noun)
+W|0|The ___ of the film was excellent. (DIRECT)|direction|director;directly;directing|DIRECT → direction (noun)
+W|0|I'm ___ in learning Chinese. (INTEREST)|interested|interesting;interest;interestingly|-ed = how a person feels
+W|0|It was ___ to cross the road without looking. (DANGER)|dangerous|endangered;danger;dangerously|DANGER → dangerous (adjective)
+W|0|There's a big ___ between the two brothers. (DIFFER)|difference|different;differently;differ|DIFFER → difference (noun)
+W|0|We had a ___ time at the beach. (WONDER)|wonderful|wondering;wonderfully;wondered|WONDER → wonderful (adjective)
+W|0|Her ___ made everyone laugh. (FOOL)|foolishness|foolish;foolishly;fooled|FOOL → foolishness (noun)
+W|0|The weather was ___ cold for May. (USUAL)|unusually|usually;unusual;usual|USUAL → unusually (negative adverb)
+W|0|You need to make an ___ before you see the doctor. (APPOINT)|appointment|appointed;appointing;appointer|APPOINT → appointment (noun)
+W|1|The ___ of the new road took two years. (BUILD)|building|builder;built;builds|BUILD → building (noun: the process)
+W|1|Most people agree that ___ is a serious problem. (POLLUTE)|pollution|polluted;polluting;pollutant|POLLUTE → pollution (noun)
+W|1|It's ___ to drive without insurance. (LEGAL)|illegal|unlegal;legally;delegal|LEGAL → illegal (il- before l)
+W|1|The film was a complete ___. (DISAPPOINT)|disappointment|disappointing;disappointed;disappointedly|DISAPPOINT → disappointment (noun)
+W|1|There's no ___ that he's guilty. (PROVE)|proof|proving;proven;provable|PROVE → proof (noun)
+W|1|We were surprised by the ___ of the ocean. (DEEP)|depth|deepness;deeply;deepen|DEEP → depth (noun)
+W|1|The ___ of the bridge is 500 metres. (LONG)|length|longness;longing;lengthy|LONG → length (noun)
+W|1|The ___ of the room is about four metres. (WIDE)|width|wideness;widely;widen|WIDE → width (noun)
+W|1|She's a very ___ person – she loves new ideas. (CREATE)|creative|creation;creator;creatively|CREATE → creative (adjective)
+W|1|Thank you for your ___. (KIND)|kindness|kindly;kind;unkind|KIND → kindness (noun)
+W|1|The ___ of the competition will receive a prize. (WIN)|winner|winning;winnings;won|WIN → winner (person)
+W|1|There was a long ___ before he answered. (SILENT)|silence|silently;silencer;silentness|SILENT → silence (noun)
+W|1|He gave a ___ answer, so nobody understood. (CONFUSE)|confusing|confused;confusion;confusingly|-ing = describes the thing that causes the feeling
+W|1|My ___ was to become a doctor. (AMBITIOUS)|ambition|ambitiously;ambitiousness;ambitions|AMBITIOUS → ambition (singular noun)
+W|2|The airline apologised for the ___ caused by the delay. (CONVENIENT)|inconvenience|convenience;inconveniently;unconvenience|CONVENIENT → inconvenience (negative noun)
+W|2|Her ___ to work long hours impressed everyone. (WILLING)|willingness|willingly;unwilling;willed|WILLING → willingness (noun)
+W|2|The ___ of the medicine was proved in tests. (EFFECTIVE)|effectiveness|effectively;ineffective;effection|EFFECTIVE → effectiveness (noun)
+W|2|The children's ___ was obvious when they saw the presents. (EXCITE)|excitement|excitedly;exciting;excitation|EXCITE → excitement (noun)
+W|2|The rules were ___ – nobody understood them. (CLEAR)|unclear|clearly;uncleared;clearness|CLEAR → unclear (negative adjective)
+W|2|There has been a ___ improvement in the weather. (NOTICE)|noticeable|noticed;noticing;unnoticed|NOTICE → noticeable (adjective)
+W|2|The project was a great ___. (SUCCEED)|success|successful;succession;successor|SUCCEED → success (noun)
+W|2|He was ___ about his chances of winning. (OPTIMISM)|optimistic|optimism;optimist;optimistically|OPTIMISM → optimistic (adjective)
+W|2|There was ___ agreement with the decision. (WIDE)|widespread|widely;widen;width|WIDE → widespread (adjective)
+W|2|The weather forecast was ___ – it rained all day! (ACCURATE)|inaccurate|accurate;accuracy;inaccurately|ACCURATE → inaccurate (in- before a)
+W|2|He apologised for his ___ behaviour. (POLITE)|impolite|unpolite;politely;politeness|POLITE → impolite (im- before p)
+W|2|The ___ of the area makes it popular with tourists. (BEAUTIFUL)|beauty|beautify;beautifully;beauties|BEAUTIFUL → beauty (noun)
+W|2|The scientist made an important ___. (DISCOVER)|discovery|discoverer;discovering;discovered|DISCOVER → discovery (noun)
+W|2|She has a lot of ___ – she's not afraid of anything. (BRAVE)|bravery|bravely;braveness;bravest|BRAVE → bravery (noun)
+W|2|The ___ between rich and poor is growing. (EQUAL)|inequality|unequality;equally;inequal|EQUAL → inequality (noun, in-)
+W|2|His story was ___ – nobody believed it. (BELIEVE)|unbelievable|believable;disbelieving;unbelievably|BELIEVE → unbelievable (adjective)
+W|2|We need to find an ___ source of energy. (ALTERNATE)|alternative|alternate;alternatively;alternation|ALTERNATE → alternative (adjective)
+W|2|It's ___ to swim here – the water is too dangerous. (ADVISE)|inadvisable|advisable;advisory;unadvised|ADVISE → inadvisable (adjective: not a good idea)
+# ---------- VOCABULARY ----------
+V|0|A ‘colleague’ is…|someone you work with|a family member;a classmate at university only;a neighbour|colleague = a person you work with
+V|0|‘Exhausted’ means…|extremely tired|very excited;a little bored;very hungry|exhausted = extremely tired
+V|0|If something is ‘compulsory’, you…|must do it|can choose to do it;mustn't do it;did it in the past|compulsory = required by rules
+V|0|‘Rarely’ means…|not often|always;quickly;never|rarely = not often
+V|0|A ‘receipt’ is…|a paper that shows you paid|a cooking recipe;a type of bank card;a shop assistant|receipt = proof of payment
+V|0|If you ‘borrow’ something, you…|take it and give it back later|give it to someone;buy it;steal it|borrow ≠ lend
+V|0|‘Ancient’ means…|very old|very modern;very small;very famous|ancient = from a long time ago
+V|0|A ‘fare’ is…|the money you pay to travel|a party;a ticket office;a type of food|fare = price of a journey
+V|0|If you are ‘broke’, you…|have no money|are injured;are tired;are unhappy|broke (informal) = having no money
+V|1|An ‘itinerary’ is…|a plan of a journey|a type of passport;a hotel bill;a tour guide|itinerary = travel plan
+V|1|‘Affordable’ means…|cheap enough to buy|very expensive;free;out of stock|affordable = not too expensive
+V|1|If you ‘postpone’ something, you…|move it to a later time|cancel it completely;bring it forward;repeat it|postpone = put off
+V|1|‘Accurate’ means…|correct and exact|fast;very old;difficult|accurate = exact, without mistakes
+V|1|‘Persuade’ means…|make someone agree to do something|tell someone off;ask a question;argue loudly|persuade = convince someone
+V|1|‘Crowded’ means…|full of people|empty;very quiet;closed|crowded = full of people
+V|1|A ‘landmark’ is…|a famous building or place that is easy to recognise|a map;a border;a type of land tax|landmark
+V|1|If you ‘apply for’ a job, you…|formally ask for it|leave it;start it;refuse it|apply for = make a formal request
+V|1|A ‘commute’ is…|a regular journey to work or school|a phone call;a type of train;a holiday|commute = travel to work regularly
+V|1|‘Generous’ means…|happy to give to others|selfish;rich;careful with money|generous = giving freely
+V|1|‘Fluent’ means…|able to speak a language easily and well|able to read only;a beginner;bilingual from birth|fluent = speaks easily
+V|1|‘Obvious’ means…|easy to see or understand|hidden;strange;difficult|obvious = clear
+V|1|A ‘refund’ is…|money returned to you|an extra charge;a discount card;a loan|refund = money given back
+V|2|‘Reliable’ means…|you can trust it or depend on it|very cheap;new;unusual|reliable = dependable
+V|2|‘Spontaneous’ means…|done without planning|done very slowly;carefully planned;done every day|spontaneous = unplanned
+V|2|‘Sustainable’ means…|able to continue without damaging the environment|very expensive;made of plastic;quick to finish|sustainable
+V|2|If something is ‘outdated’, it is…|old-fashioned, no longer useful|brand new;very popular;outside|outdated = old-fashioned
+V|2|‘Hesitate’ means…|pause before doing something because you're unsure|act quickly;refuse;laugh|hesitate
+V|2|A ‘drawback’ is…|a disadvantage|a drawing;an advantage;a type of bag|drawback = disadvantage
+V|2|‘Considerate’ means…|thinking about other people's feelings|very large;clever;rude|considerate ≠ considerable
+V|2|‘Considerable’ means…|large in size or amount|kind;thoughtful;small|considerable = quite large
+V|2|‘Sensible’ means…|showing good judgement|easily upset;very emotional;sensitive to pain|sensible ≠ sensitive
+V|2|‘Sensitive’ means…|easily upset or affected|showing good judgement;practical;strong|sensitive ≠ sensible
+V|2|If a shop is ‘out of stock’ of something, it…|has none left to sell|is closed;has a sale;sells it cheaply|out of stock
+V|2|‘Eventually’ means…|in the end, after a long time|possibly;immediately;every time|eventually = in the end (it doesn't mean ‘possibly’)
+V|2|‘Actually’ means…|in fact|now;at the moment;currently|actually = in fact (not ‘currently’)
+V|2|If you ‘overcome’ a problem, you…|succeed in dealing with it|cause it;ignore it;make it worse|overcome = deal with successfully
+V|2|‘Thoroughly’ means…|completely and carefully|quickly;partly;rarely|thoroughly

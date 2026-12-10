@@ -1,0 +1,164 @@
+# C2 · CPE · line: type|difficulty 0-2|question|answer|wrong;wrong;wrong|explanation
+# ---------- COLLOCATIONS ----------
+C|0|The proposal was met with ___ hostility.|open|bare;naked;plain|open hostility
+C|0|She has an ___ appetite for knowledge.|insatiable|unfillable;unquenched;unsatisfying|an insatiable appetite
+C|0|The report ___ no punches in its criticism.|pulls|draws;holds;throws|pull no punches = criticise directly
+C|0|The minister ___ the brunt of the criticism.|bore|carried;held;lifted|bear the brunt of
+C|0|His comments ___ a storm of protest.|unleashed|undid;unlocked;unwound|unleash a storm of protest
+C|0|The village was ___ by the floods.|devastated|demolished;deprived;depleted|devastated by
+C|0|The company is ___ a fine line between profit and ethics.|treading|stepping;marching;striding|tread a fine line
+C|0|The evidence is ___ – he must be guilty.|damning|damaged;cursing;dooming|damning evidence
+C|0|He made a ___ attempt to apologise.|half-hearted|half-minded;half-souled;half-headed|a half-hearted attempt
+C|0|She ___ the blame for the team's failure.|shouldered|backed;armed;handled|shoulder the blame
+C|1|The economy is in a ___ state.|parlous|perilously;parlour;parley|a parlous state = dangerously bad (formal)
+C|1|They have a ___ interest in keeping prices high.|vested|invested;dressed;worn|a vested interest
+C|1|The decision was taken in ___ haste.|unseemly|unseen;unsightly;unseeming|unseemly haste = too quickly to be proper
+C|1|There was a ___ round of applause when she finished.|thunderous|thundered;thunderstruck;thundery|a thunderous round of applause
+C|1|The news ___ shock waves through the industry.|sent|threw;made;gave|send shock waves through
+C|1|He has a ___ for getting into trouble.|knack|knock;knick;nack|a knack for = a natural skill
+C|1|They ___ a hasty retreat when the police arrived.|beat|hit;knocked;struck|beat a hasty retreat
+C|1|The two leaders ___ cordial relations.|enjoy|delight;please;relish|enjoy cordial relations
+C|1|The plan ___ in the face of fierce opposition.|foundered|founded;flourished;fostered|founder = fail (a plan, a ship)
+C|1|Her performance ___ rave reviews.|garnered|gardened;garnished;garaged|garner reviews / praise
+C|1|We ___ the gauntlet and accepted the challenge.|picked up|took off;pulled up;put on|pick up / take up the gauntlet
+C|1|The scandal ___ a shadow over his career.|cast|threw up;put;laid|cast a shadow over
+C|1|The new law ___ sweeping changes.|heralds|harbours;heaves;hails|herald = signal the coming of
+C|1|He is a ___ critic of the government.|vociferous|voracious;vocational;veracious|a vociferous critic
+C|1|She has an ___ memory for faces.|uncanny|uncanned;unkempt;unkind|an uncanny memory
+C|1|The crisis ___ the country's weaknesses.|laid bare|laid down;laid off;laid on|lay bare = reveal
+C|1|There is a ___ consensus among scientists.|broad|wide;loose;large|a broad consensus
+C|1|The film received ___ acclaim.|critical|critic;criticising;criticised|critical acclaim
+C|1|He has a ___ disregard for the rules.|blatant|blasting;blatting;bleating|a blatant disregard
+C|2|The country's economy is ___ on the brink of collapse.|teetering|tottering;tittering;tattering|teeter on the brink
+C|2|Her speech struck a ___ with voters.|chord|cord;code;record|strike a chord
+C|2|Their marriage was on the ___.|rocks|stones;pebbles;cliffs|on the rocks = in trouble
+C|2|He ___ the line between genius and madness.|straddles|stretches;stamps;strides|straddle a line
+C|2|The plan was ___ with difficulties.|fraught|frayed;freight;fought|fraught with
+C|2|She ___ a sigh of relief.|heaved|lifted;pulled;hauled|heave a sigh of relief
+C|2|The company is in ___ straits.|dire|dirt;dear;deer|in dire straits
+C|2|The war ___ a heavy toll on the population.|took|made;did;gave|take a heavy toll
+C|2|The judge ___ a harsh sentence.|handed down|handed out;handed over;handed in|hand down a sentence
+C|2|Her work is ___ to none.|second|equal;close;inferior|second to none = the best
+C|2|They ___ the matter to a vote.|put|set;made;did|put something to a vote
+C|2|The book ___ a fascinating insight into her life.|offers|makes;does;takes|offer an insight
+C|2|He ___ his time until the right moment.|bided|bode;abided;bidded|bide your time
+C|2|The scheme has ___ fruit.|borne|born;beared;bored|bear fruit = produce results
+# ---------- PHRASAL VERBS ----------
+P|0|The government has ___ the new tax because of protests.|backed down on|backed out of;backed up;backed onto|back down on = give up a position
+P|0|She managed to ___ her fears and speak in public.|get over|get away;get round to;get by|get over = overcome
+P|0|The report ___ several serious problems.|singled out|singled up;singled off;singled in|single out = choose for special attention
+P|0|The meeting was ___ for a week.|put back|put by;put over to;put through|put back = postpone (BrE)
+P|0|I'm going to ___ for an hour before dinner.|lie down|lie up;lie in;lie off|lie down = rest
+P|0|On Sundays I like to ___ until ten.|lie in|lie down;lie up;lie off|lie in (BrE) = stay in bed late
+P|0|Prices have ___ after the busy summer.|levelled off|levelled down;levelled out of;levelled up on|level off = stop rising or falling
+P|1|The press ___ the minister's private life.|pried into|pried off;pried out;pried up|pry into = try to find out private things
+P|1|They ___ the remaining tickets in an hour.|snapped up|snapped off;snapped out;snapped on|snap up = buy quickly
+P|1|He ___ the details of his plan.|spelled out|spelled up;spelled off;spelled over|spell out = explain in detail
+P|1|We need to ___ the main points of the report.|pick out|pick off;pick on;pick over at|pick out = choose / identify
+P|1|The opposition tried to ___ the bill.|water down|water off;water up;water out|water down = make weaker
+P|1|Several investors ___ at the last minute.|pulled out|pulled off;pulled up;pulled in|pull out = withdraw
+P|1|Against all odds, they ___ a remarkable victory.|pulled off|pulled out;pulled up;pulled through|pull off = succeed in something difficult
+P|1|Doctors are confident she will ___.|pull through|pull off;pull out;pull up|pull through = recover from serious illness
+P|1|The charity ___ money to people in need.|doles out|doles off;doles up;doles over|dole out = give out (often small amounts)
+P|1|The scandal ___ just before the election.|blew up|blew off;blew out;blew in|blow up = suddenly become a big problem
+P|1|The argument will soon ___.|blow over|blow up;blow out;blow off|blow over = pass without lasting effect
+P|1|I ___ this book in a second-hand shop.|chanced upon|chanced off;chanced into;chanced at|chance upon = find by luck
+P|2|She ___ her opponent's argument point by point.|picked apart|picked out;picked off;picked on|pick apart = criticise in detail
+P|2|The minister ___ questions about the scandal.|fended off|fended out;fended up;fended in|fend off = avoid answering / defend against
+P|2|He ___ the facts to support his theory.|trotted out|trotted off;trotted up;trotted in|trot out = repeat (often unconvincingly)
+P|2|They tried to ___ the problem, but it kept coming back.|paper over|paper up;paper off;paper out|paper over = hide a problem
+P|2|The talks ___ without an agreement.|petered out|petered off;petered up;petered down|peter out = gradually end
+P|2|Don't ___ the problem – it won't go away.|shy away from|shy off from;shy out of;shy down from|shy away from = avoid
+P|2|She ___ her criticism to avoid upsetting him.|toned down|toned up;toned off;toned out|tone down = make less strong
+P|2|The company is trying to ___ its reputation.|shore up|shore off;shore out;shore in|shore up = strengthen something weak
+P|2|The idea ___ me after a while.|grew on|grew up;grew into;grew out of|grow on = start to like
+P|2|At first he hated the plan, but he ___ to it in the end.|came round|came off;came up;came over|come round to = finally accept
+P|2|We ___ our savings to pay for the repairs.|dipped into|dipped out;dipped off;dipped up|dip into = use part of
+P|2|He ___ the work to a junior colleague.|farmed out|farmed off;farmed up;farmed over|farm out = give work to others
+P|2|He finally ___ and admitted the truth.|owned up|owned out;owned off;owned in|own up = confess
+P|2|The minister was ___ for her comments.|hauled over the coals|hauled under the coals;hauled across the coals;hauled into the coals|haul over the coals = criticise severely
+# ---------- IDIOMS ----------
+I|0|‘To be a dark horse’ means…|to have hidden talents or plans|to be dangerous;to be unpopular;to be sad|a dark horse
+I|0|If you're ‘at your wits' end’, you…|don't know what to do next|are very clever;are very funny;are relaxed|at your wits' end
+I|0|‘To bite the bullet’ means…|to accept something unpleasant and deal with it|to get angry;to hurt yourself;to refuse|bite the bullet
+I|0|If something ‘rings a bell’, it…|seems familiar|is very loud;is an alarm;is surprising|ring a bell
+I|0|‘To have a bee in your bonnet’ means…|to be obsessed with an idea|to be stung;to be wearing a hat;to be busy|a bee in your bonnet
+I|0|‘To jump on the bandwagon’ means…|to join something because it's popular|to join a band;to travel;to win a race|jump on the bandwagon
+I|1|If something is ‘a red herring’, it is…|something that distracts from the real issue|a type of fish;an important clue;a warning|a red herring
+I|1|‘To kill two birds with one stone’ means…|to achieve two things with one action|to be cruel;to miss a chance;to fail twice|kill two birds with one stone
+I|1|If you're ‘like a bull in a china shop’, you are…|clumsy and careless|very strong;very angry;very calm|a bull in a china shop
+I|1|‘To be on tenterhooks’ means…|to be anxious and waiting|to be very relaxed;to be fishing;to be in pain|on tenterhooks
+I|1|If you ‘smell a rat’, you…|suspect something is wrong|find something dirty;are hungry;feel ill|smell a rat
+I|1|‘To add insult to injury’ means…|to make a bad situation even worse|to help someone;to apologise;to be injured|add insult to injury
+I|1|If you ‘keep a stiff upper lip’, you…|hide your emotions and stay calm|smile a lot;are very angry;are injured|a stiff upper lip
+I|1|‘To be the last word in’ something means…|to be the best or most modern example|to be finished;to be rude;to be old-fashioned|the last word in
+I|1|If you ‘get your act together’, you…|start to organise yourself better|become an actor;give up;argue|get your act together
+I|1|‘To have the upper hand’ means…|to have an advantage|to be taller;to be rude;to raise your hand|have the upper hand
+I|1|If you ‘put the cart before the horse’, you…|do things in the wrong order|work on a farm;work very hard;travel slowly|put the cart before the horse
+I|1|‘To be over the hill’ means…|to be too old (informal)|to be on a walk;to be successful;to be lost|over the hill
+I|1|If you ‘make a mountain out of a molehill’, you…|make a small problem seem big|work very hard;climb mountains;solve a problem|make a mountain out of a molehill
+I|2|‘To be in the doldrums’ means…|to be inactive or depressed|to be at sea;to be very busy;to be very happy|in the doldrums
+I|2|If you're ‘sailing close to the wind’, you…|are doing something risky or nearly illegal|are going sailing;are very safe;are very slow|sail close to the wind
+I|2|‘To have a skeleton in the cupboard’ means…|to have an embarrassing secret|to be scared;to be very thin;to collect bones|a skeleton in the cupboard (BrE)
+I|2|If someone ‘has an axe to grind’, they…|have a personal reason for complaining|are a woodcutter;are very calm;are very angry with everyone|have an axe to grind
+I|2|‘To rest on your laurels’ means…|to stop trying because of past success|to take a holiday;to sleep;to win again|rest on your laurels
+I|2|If something is ‘a damp squib’, it…|is disappointing and less exciting than expected|is wet;is explosive;is surprising|a damp squib (BrE)
+I|2|‘To be beyond the pale’ means…|to be unacceptable|to be very pale;to be far away;to be excellent|beyond the pale
+I|2|If something is ‘the acid test’, it is…|a test that shows real value or quality|a chemistry experiment;an easy test;a test you fail|the acid test
+I|2|‘To give someone a wide berth’ means…|to avoid them|to give them space to sleep;to be generous;to welcome them|give a wide berth
+I|2|If you ‘throw caution to the wind’, you…|act without worrying about the risks|are very careful;fly a kite;give up|throw caution to the wind
+I|2|‘A Pyrrhic victory’ is…|a win that costs so much it isn't worth it|an easy win;a win by luck;a lost battle|a Pyrrhic victory
+I|2|If you ‘fall on your sword’, you…|take the blame and resign|hurt yourself;win a fight;give up easily|fall on your sword
+I|2|‘To be hoist by your own petard’ means…|to be harmed by your own plan|to win;to be lifted up;to be very proud|hoist by your own petard
+I|2|If a remark is ‘below the belt’, it is…|unfair or cruel|very funny;very quiet;true|below the belt
+I|2|‘To cut someone some slack’ means…|to be less strict with them|to cut their hair;to be rude;to ignore them|cut someone some slack
+I|2|If you're ‘chomping at the bit’, you…|are impatient to start|are eating fast;are nervous;are bored|chomping at the bit
+# ---------- WORD FORMATION (CPE Part 3 style) ----------
+W|0|The ___ of the situation became clear later. (GRAVE)|gravity|graveness;gravely;gravitate|GRAVE → gravity (seriousness)
+W|0|His ___ to compromise caused the talks to fail. (WILLING)|unwillingness|willingness;unwilling;willingly|WILLING → unwillingness
+W|0|The ___ of the evidence was questioned. (VALID)|validity|validation;validly;invalid|VALID → validity
+W|0|She spoke with great ___. (ELOQUENT)|eloquence|eloquently;eloquentness;eloquency|ELOQUENT → eloquence
+W|0|The ___ of the attack shocked everyone. (BRUTAL)|brutality|brutally;brutalise;brute|BRUTAL → brutality
+W|1|Despite the criticism, he remained ___ and carried on. (DETER)|undeterred|deterred;deterrent;deterring|DETER → undeterred (not discouraged)
+W|1|The results were ___ – nobody could explain them. (EXPLAIN)|inexplicable|explicable;explanation;explanatory|EXPLAIN → inexplicable
+W|1|Her ___ attitude annoyed her colleagues. (CONDESCEND)|condescending|condescension;condescended;condescendingly|CONDESCEND → condescending
+W|1|The ___ of the tradition goes back centuries. (ORIGIN)|origins|originality;originate;originally|ORIGIN → origins
+W|1|The idea was dismissed as ___. (REAL)|unrealistic|realistic;reality;unreally|REAL → unrealistic
+W|1|The project's ___ depends on funding. (VIABLE)|viability|viably;inviable;viableness|VIABLE → viability
+W|1|The film was ___ long. (BEAR)|unbearably|bearable;unbearable;bearably|BEAR → unbearably (adverb)
+W|2|There is a growing ___ that change is needed. (AWARE)|awareness|aware;unaware;awarely|AWARE → awareness
+W|2|His ___ remarks caused a scandal. (FLAME)|inflammatory|inflammable;flammable;inflamed|FLAME → inflammatory (causing anger)
+W|2|The ___ of the rules was unfair. (APPLY)|application|applicant;appliance;applicable|APPLY → application
+W|2|Her ___ was remarkable for someone so young. (MATURE)|maturity|maturely;immature;maturation|MATURE → maturity
+W|2|Their differences were ___, so they decided to divorce. (RECONCILE)|irreconcilable|reconcilable;reconciliation;reconciling|RECONCILE → irreconcilable (impossible to settle)
+W|2|The situation was handled with great ___. (SENSITIVE)|sensitivity|sensitively;sensible;sensitise|SENSITIVE → sensitivity
+W|2|The scheme was a ___ success. (RESOUND)|resounding|resounded;resoundingly;resound|RESOUND → resounding (great)
+W|2|He was criticised for his ___ approach. (HAND)|heavy-handed|handy;handful;handed|HAND → heavy-handed (too forceful)
+W|2|The proposal was met with ___. (BELIEVE)|disbelief|belief;unbelievable;believer|BELIEVE → disbelief
+W|2|The ___ of the decision is still debated. (WISE)|wisdom|wisely;wiseness;unwise|WISE → wisdom
+W|2|She is ___ the best player in the team. (ARGUE)|arguably|argument;argumentative;argued|ARGUE → arguably (it could be argued)
+W|2|The ___ of the area has attracted artists. (TRANQUIL)|tranquillity|tranquilly;tranquillise;tranquilness|TRANQUIL → tranquillity (BrE spelling)
+W|2|There was a ___ silence after the announcement. (STUN)|stunned|stunning;stunningly;stun|STUN → stunned (shocked)
+# ---------- VOCABULARY ----------
+V|0|‘Gregarious’ means…|enjoying the company of others|shy;greedy;angry|gregarious
+V|0|‘Frugal’ means…|careful with money|wasteful;fragile;fruitful|frugal
+V|1|‘Obstinate’ means…|refusing to change your mind|obvious;flexible;obedient|obstinate
+V|1|‘Fastidious’ means…|very concerned about details and cleanliness|very fast;careless;fantastic|fastidious
+V|1|‘Magnanimous’ means…|generous towards a rival|enormous;proud;mean|magnanimous
+V|1|‘Equivocal’ means…|deliberately unclear|equal;certain;loud|equivocal
+V|1|‘Recalcitrant’ means…|refusing to obey|recovering;relaxed;remarkable|recalcitrant
+V|1|‘Incongruous’ means…|out of place|congratulating;suitable;incomplete|incongruous
+V|1|‘Laconic’ means…|using very few words|talkative;lazy;lucky|laconic
+V|1|‘Perfunctory’ means…|done quickly without care|perfect;thorough;functional|perfunctory
+V|1|‘Assiduous’ means…|showing great care and effort|acidic;careless;aggressive|assiduous
+V|1|‘Mitigate’ means…|make less severe|make worse;imitate;migrate|mitigate
+V|2|‘Obfuscate’ means…|make deliberately unclear|explain;obey;observe|obfuscate
+V|2|‘Sycophantic’ means…|praising people too much to gain advantage|honest;critical;sympathetic|sycophantic
+V|2|‘Truculent’ means…|eager to argue or fight|trustworthy;truthful;calm|truculent
+V|2|‘Insidious’ means…|harmful in a hidden, gradual way|obvious;inside;insincere|insidious
+V|2|‘Vacillate’ means…|keep changing your mind|vaccinate;decide firmly;vanish|vacillate
+V|2|‘Erudite’ means…|having great knowledge|rude;wrong;ignorant|erudite
+V|2|‘Querulous’ means…|complaining in an irritable way|curious;questioning;quiet|querulous
+V|2|‘Sanguine’ means…|optimistic|bloody;sad;sanitary|sanguine
+V|2|‘Recondite’ means…|little known; obscure|well-known;reconditioned;recent|recondite
+V|2|‘Desultory’ means…|lacking purpose or enthusiasm|deserted;determined;dessert-like|desultory

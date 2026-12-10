@@ -1,0 +1,187 @@
+# B1 · PET · line: type|difficulty 0-2|question|answer|wrong;wrong;wrong|explanation
+# ---------- COLLOCATIONS ----------
+C|0|I ___ the washing-up after dinner.|do|make;take;have|do the washing-up
+C|0|Can I ___ a question?|ask|say;tell;make|ask a question
+C|0|We ___ a party for her birthday.|had|did;made;took|have a party
+C|0|Please ___ the bed before you go to school.|make|do;take;have|make the bed
+C|0|He ___ a shower every morning.|has|does;makes;gets|have a shower (BrE)
+C|0|Let's ___ a walk in the park.|go for|make;do;go on|go for a walk
+C|0|I ___ the bus to school every day.|catch|bring;carry;hold|catch the bus
+C|0|She ___ a cake for the party.|made|did;cooked up;had|make a cake
+C|0|Don't ___ jokes about him – he's upset.|make|do;give;have|make jokes about
+C|0|Can you ___ me the way to the station?|tell|say;speak;explain|tell someone the way
+C|0|I ___ my keys at home!|left|forgot at;lost at;missed|leave something somewhere (forget = without a place)
+C|0|We ___ shopping on Saturday mornings.|go|do;make;have|go shopping
+C|0|She ___ the piano very well.|plays|does;makes;goes|play an instrument
+C|0|He ___ football every weekend.|plays|does;makes;goes|play football
+C|0|I ___ yoga twice a week.|do|play;make;go|do yoga
+C|0|We ___ swimming in the summer.|go|do;play;make|go swimming
+C|0|Can you ___ the lights? It's dark.|turn on|open;put up;make|turn on the lights
+C|0|I ___ a lot of money on clothes.|spend|pay;use;give|spend money on
+C|0|I'll ___ for the meal – it's my treat.|pay|spend;buy;give|pay for
+C|1|It's late. I need to ___ home.|get|reach to;come to;arrive to|get home (no ‘to’)
+C|1|She ___ the exam with a high mark.|passed|succeeded;won;took up|pass an exam
+C|1|He ___ the exam and has to take it again.|failed|lost;missed;dropped|fail an exam
+C|1|I ___ the train by two minutes!|missed|lost;failed;left|miss a train
+C|1|They ___ the match 3–1.|won|beat;earned;gained|win a match (beat a team)
+C|1|We ___ the other team easily.|beat|won;gained;earned|beat a team / an opponent
+C|1|I need to ___ some weight.|lose|miss;drop out;fail|lose weight
+C|1|Can you ___ an eye on my bag?|keep|have;hold;put|keep an eye on
+C|1|It's raining. Don't ___ wet!|get|make;do;take|get wet
+C|1|She ___ angry when I was late.|got|made;did;took|get angry
+C|1|We had a ___ time on holiday.|great|big;tall;high|have a great time
+C|1|I ___ a cold – I keep sneezing.|have|make;do;take|have a cold
+C|1|The doctor ___ my temperature.|took|made;did;had|take someone's temperature
+C|1|It ___ ten minutes to walk to school.|takes|needs;makes;spends|it takes (time)
+C|1|Can you ___ me a hand with these bags?|give|make;take;do|give someone a hand = help
+C|1|I ___ a really strange dream last night.|had|did;made;got|have a dream
+C|1|He ___ a lot of noise when he eats.|makes|does;has;gives|make noise
+C|1|I'd like to ___ money for a new bike.|save|keep;spare;win|save money
+C|1|We ___ a lot of fun at the beach.|had|made;did;took|have fun
+C|1|Please ___ quiet – the baby is sleeping.|be|do;make;have|be quiet (keep quiet is also fine)
+C|1|She ___ a lot of mistakes in her homework.|made|did;had;took|make mistakes
+C|1|I ___ a phone call from my aunt.|got|made;did;gave|get a phone call
+C|2|I ___ my best friend a text.|sent|made;did;told|send a text
+C|2|Turn left and ___ straight on.|go|make;do;take|go straight on
+C|2|It's time to ___ a decision.|make|do;take up;give|make a decision
+C|2|There's ___ rain today – take an umbrella.|heavy|strong;big;hard|heavy rain
+C|2|I'm in a ___ hurry – can we talk later?|big|heavy;strong;tall|in a big hurry
+C|2|We ___ a great view from our hotel room.|had|made;took;did|have a view
+C|2|Can I ___ a look at your photos?|have|make;do;see|have a look
+C|2|She ___ her hair cut last week.|had|made;did;took|have your hair cut
+C|2|He ___ a bad accident on his bike.|had|did;made;took|have an accident
+C|2|Our team ___ second place.|came|went;did;made|come first/second/last
+C|2|The shop ___ at six o'clock.|closes|finishes up;stops up;ends up|a shop closes / opens
+C|2|___ care when you cross the road!|Take|Have;Make;Do|take care
+C|2|I ___ a lot about the city on the tour.|learnt|taught;studied up;knew|learn (BrE past: learnt or learned)
+# ---------- PHRASAL VERBS ----------
+P|0|___! The floor is wet.|Look out|Look up;Look after;Look for|look out = be careful
+P|0|Please ___ – the doctor will see you now.|come in|come on;come up;come over|come in = enter
+P|0|I ___ my shoes and went outside.|put on|put off;put up;put out|put on clothes
+P|0|Could you ___ the radio? I can't hear it.|turn up|turn down;turn off;turn over|turn up = make louder
+P|0|I ___ my dog every evening.|take out|take off;take up;take over|take a dog out = for a walk
+P|0|Please ___ your toys – the room is a mess!|put away|put on;put out;put up|put away = put in the right place
+P|0|___! We're going to be late!|Hurry up|Hurry on;Hurry off;Hurry over|hurry up = be quick
+P|0|I ___ the bus at the wrong stop.|got off|got out;got down;got up|get off a bus/train
+P|0|Hurry and ___ the train – it's leaving!|get on|get in;get up;get over|get on a bus/train
+P|0|___ – everything will be OK.|Calm down|Calm up;Calm off;Calm on|calm down
+P|0|I ___ when I heard the alarm.|woke up|woke on;woke off;woke over|wake up
+P|0|She ___ her coat on the hook.|hung up|hung on;hung out;hung off|hang up a coat
+P|0|Please ___ your hand if you know the answer.|put up|put on;put out;put off|put up your hand
+P|1|I'll ___ my cousin's house on the way home.|drop in at|drop off at;drop out at;drop on at|drop in = visit briefly
+P|1|I ___ late to watch the film.|stayed up|stayed on;stayed in;stayed off|stay up = not go to bed
+P|1|It's raining, so let's ___ tonight.|stay in|stay up;stay out;stay over|stay in = stay at home
+P|1|He ___ his homework quickly and went to play.|finished off|finished out;finished on;finished over|finish off = complete
+P|1|Can you ___ your name on this list?|write down|write off;write up on;write in on|write down = write on paper
+P|1|She ___ her bag and left.|picked up|picked out;picked on;picked off|pick up = lift
+P|1|We need to ___ the tent before it gets dark.|put up|put on;put off;put away|put up a tent
+P|1|___ the cooker after you use it!|Switch off|Switch over;Switch out;Switch down|switch off = stop a machine
+P|1|He ___ the stairs and hurt his leg.|fell down|fell off of;fell out;fell over on|fall down the stairs
+P|1|My little brother ___ his bike.|fell off|fell down;fell out;fell over|fall off a bike/horse
+P|1|I need to ___ when the film starts.|find out|find up;find off;find on|find out = discover information
+P|1|We've ___ bread. Can you buy some?|run out of|run off;run over;run away from|run out of = have none left
+P|1|The dog ___ when it saw the cat.|ran away|ran out;ran over;ran off of|run away = escape
+P|1|She ___ the chair and hurt her foot.|tripped over|tripped out;tripped off;tripped down|trip over something
+P|1|I ___ my old toys to a charity shop.|gave away|gave up;gave back;gave off|give away = give for free
+P|1|Can you ___ my pen? I need it.|give back|give away;give up;give off|give back = return
+P|1|Let's ___ our coats and go out.|put on|put away;put off;put down|put on = start wearing
+P|1|I ___ my best friend at the café.|met up with|met on;met in with;met over|meet up with = meet by arrangement
+P|2|I'm going to ___ my sister for a few days.|look after|look at;look up;look out|look after = take care of
+P|2|We ___ at the airport at 9 p.m.|checked in|checked out;checked up;checked off|check in = register at a hotel/airport
+P|2|You must ___ of the hotel by 11 a.m.|check out|check in;check up;check off|check out = leave a hotel
+P|2|Please ___ the TV – I want to watch the news.|switch on|switch off;switch over to;switch out|switch on = start a machine
+P|2|The bus ___ just as I got to the stop.|drove off|drove on;drove up;drove over|drive off = leave in a vehicle
+P|2|I'm ___ a new phone – mine is broken.|looking for|looking after;looking into;looking up|look for = try to find
+P|2|She ___ in the dictionary.|looked it up|looked up it;looked it on;looked on it|look it up (pronoun between verb and particle)
+P|2|___ your shoes – the floor is clean!|Take off|Take up;Take on;Take out|take off = remove
+P|2|My parents ___ me ___ at the cinema.|dropped … off|dropped … out;dropped … in;dropped … on|drop someone off = take them there
+P|2|We ___ for Spain early in the morning.|set off|set up;set in;set on|set off = start a journey
+P|2|I'm so tired I could ___ here!|fall asleep|fall over sleep;fall in sleep;fall off asleep|fall asleep
+# ---------- IDIOMS ----------
+I|0|‘It's raining cats and dogs’ means…|it's raining very hard|animals are falling;it's a little wet;it's sunny|raining cats and dogs = heavy rain
+I|0|If you're ‘feeling blue’, you are…|sad|cold;ill;happy|feel blue = feel sad
+I|0|‘A piece of cake’ means something is…|very easy|tasty;expensive;broken|a piece of cake = very easy
+I|0|If someone ‘gives you a hand’, they…|help you|shake hands;hit you;wave|give someone a hand = help
+I|0|‘Break a leg!’ means…|good luck!|be careful!;go away!;hurry up!|break a leg = good luck (before a show)
+I|0|If you ‘change your mind’, you…|decide something different|go to sleep;feel ill;learn something|change your mind
+I|0|‘Make yourself at home’ means…|relax and be comfortable here|go home;clean the house;build a house|make yourself at home
+I|1|If you ‘keep in touch’, you…|stay in contact|hold hands;touch things;stay quiet|keep in touch
+I|1|‘Time flies’ means…|time passes quickly|time is slow;planes are late;you are late|time flies
+I|1|If you ‘get the hang of’ something, you…|learn how to do it|hang it on the wall;give up;break it|get the hang of
+I|1|‘Take it easy’ means…|relax|work harder;be careful;hurry|take it easy
+I|1|If you're ‘in hot water’, you are…|in trouble|in the bath;on holiday;relaxed|in hot water = in trouble
+I|1|‘Cool as a cucumber’ means…|very calm|very cold;very green;very fresh|cool as a cucumber
+I|1|If you ‘pull someone's leg’, you…|joke with them|hurt them;help them walk;argue with them|pull someone's leg = tease
+I|1|‘It's not my cup of tea’ means…|I don't really like it|I don't drink tea;it's someone else's;it's too hot|not my cup of tea
+I|1|If you ‘learn something by heart’, you…|memorise it|love it;forget it;understand it badly|learn by heart
+I|1|If you ‘lose your temper’, you…|get very angry|lose something;get lost;feel tired|lose your temper
+I|2|If you ‘catch someone's eye’, you…|get their attention|hit their eye;look away;cry|catch someone's eye
+I|2|‘Easier said than done’ means…|it sounds easy but it's difficult|it's very easy;it's finished;talk is good|easier said than done
+I|2|If you ‘get on someone's nerves’, you…|annoy them|help them;calm them;make them laugh|get on someone's nerves
+I|2|If you're ‘as busy as a bee’, you are…|very busy|very lazy;stung;flying|as busy as a bee
+I|2|‘To be in the same boat’ means…|to have the same problem|to go sailing;to be friends;to be on holiday|in the same boat
+I|2|If something ‘costs an arm and a leg’, it's…|very expensive|very cheap;painful;broken|cost an arm and a leg
+I|2|If you ‘can't make head or tail of’ something, you…|can't understand it|can't see it;can't find it;hate it|can't make head or tail of
+I|2|‘Practice makes perfect’ means…|doing something many times makes you better|you must be perfect;don't practise;practice is boring|practice makes perfect
+I|2|If you ‘hit the hay’, you…|go to bed|go to a farm;hit something;get angry|hit the hay = go to sleep
+# ---------- WORD FORMATION ----------
+W|0|She is a very good ___ . (DANCE)|dancer|dancing;danced;dances|DANCE → dancer (person)
+W|0|The film was really ___. (BORE)|boring|bored;boredom;bore|-ing = describes the thing
+W|0|I was ___ because the film was so long. (BORE)|bored|boring;boredom;bores|-ed = describes how a person feels
+W|0|It was a ___ day – the sun was shining. (SUN)|sunny|sunshine;sunned;sunnily|SUN → sunny (adjective)
+W|0|Please be ___ with that glass. (CARE)|careful|careless;caring;carefully|CARE → careful
+W|0|The ___ in the shop was very friendly. (ASSIST)|assistant|assistance;assisted;assisting|ASSIST → assistant (person)
+W|0|I'm very ___ – I want something to eat. (HUNGER)|hungry|hungrily;hungers;hungered|HUNGER → hungry
+W|0|It's ___ to go out in this storm. (DANGER)|dangerous|endanger;dangerously;dangers|DANGER → dangerous
+W|0|The teacher spoke very ___. (QUICK)|quickly|quick;quicker;quickness|QUICK → quickly (adverb)
+W|1|We had a ___ holiday in Italy. (WONDER)|wonderful|wondering;wonderfully;wondered|WONDER → wonderful
+W|1|There's a ___ between the two pictures. (DIFFERENT)|difference|differently;differ;differing|DIFFERENT → difference
+W|1|I need some ___ about the trip. (INFORM)|information|informer;informative;informed|INFORM → information (uncountable)
+W|1|Our ___ was late because of the snow. (ARRIVE)|arrival|arrive;arriving;arrived|ARRIVE → arrival
+W|1|The ___ was very exciting – our team won! (COMPETE)|competition|competitor;competitive;competing|COMPETE → competition
+W|1|He's very ___ – he never shares anything. (SELF)|selfish|selfless;selfishly;selves|SELF → selfish
+W|1|It's ___ to lie to your friends. (KIND)|unkind|kind;kindness;kindly|KIND → unkind (negative)
+W|1|The room was very ___ and messy. (TIDY)|untidy|tidy;tidily;tidiness|TIDY → untidy (negative)
+W|1|I'm ___ that you can't come. (APPOINT)|disappointed|appointed;disappointing;disappointment|APPOINT → disappointed (how you feel)
+W|1|We were ___ by the size of the castle. (SURPRISE)|surprised|surprising;surprise;surprisingly|-ed = how people feel
+W|1|The ___ of the race won a cup. (WIN)|winner|winning;won;wins|WIN → winner
+W|1|My grandfather has ___ stories to tell. (INTEREST)|interesting|interested;interest;interestingly|-ing = describes the thing
+W|1|The town is ___ for its castle. (FAME)|famous|famously;fame;famed|FAME → famous
+W|1|My new job is very ___. (STRESS)|stressful|stressed;stressing;stress|STRESS → stressful (describes the job)
+W|1|It was ___ to finish the work in one day. (POSSIBLE)|impossible|unpossible;possibly;possibility|POSSIBLE → impossible
+W|2|He drove ___ and nobody was hurt. (CAREFUL)|carefully|careful;careless;carelessly|CAREFUL → carefully (adverb)
+W|2|The ___ of the city is about two million. (POPULATE)|population|popular;popularity;populated|POPULATE → population
+W|2|I can't believe the ___ of that building. (HIGH)|height|highness;highly;higher|HIGH → height
+W|2|She showed great ___ in the competition. (STRONG)|strength|strongly;stronger;strengthen|STRONG → strength
+W|2|We need to find a ___ to this problem. (SOLVE)|solution|solving;solved;solver|SOLVE → solution
+W|2|My aunt is a famous ___. (SCIENCE)|scientist|scientific;sciences;scientifically|SCIENCE → scientist (person)
+W|2|We had a ___ time at the party. (FANTASY)|fantastic|fantasise;fantastically;fantasies|FANTASY → fantastic
+W|2|Her ___ was the best in the class. (PERFORM)|performance|performer;performing;performed|PERFORM → performance
+W|2|Learning English is ___ for my job. (USE)|useful|useless;usefully;user|USE → useful
+W|2|I want to improve my ___. (FIT)|fitness|fitted;fitting;fitter|FIT → fitness
+# ---------- VOCABULARY ----------
+V|0|A ‘suitcase’ is…|a bag for clothes when you travel|a type of jacket;a box for shoes;a court case|suitcase
+V|0|‘Delicious’ means…|tastes very good|very hot;very sweet only;not cooked|delicious
+V|0|‘Upset’ means…|unhappy and worried|very excited;very tired;angry with joy|upset
+V|0|A ‘timetable’ shows…|when buses, trains or lessons happen|what time it is;the price of food;where you live|timetable
+V|0|‘Noisy’ means…|making a lot of sound|very quiet;very dirty;very busy|noisy
+V|0|If you ‘lend’ something, you…|give it for a short time|take it for a short time;sell it;lose it|lend ≠ borrow
+V|0|A ‘neighbour’ is…|someone who lives near you|a family member;a classmate;a stranger|neighbour (BrE spelling)
+V|0|‘Brave’ means…|not afraid|very shy;very kind;very lazy|brave
+V|1|‘Pleased’ means…|happy about something|angry;scared;polite|pleased
+V|1|A ‘souvenir’ is…|something you buy to remember a place|a type of food;a guidebook;a holiday photo|souvenir
+V|1|‘Lazy’ means…|not wanting to work|very busy;very tired;very clever|lazy
+V|1|‘Polite’ means…|having good manners|rude;quiet;funny|polite
+V|1|‘Lonely’ means…|sad because you are alone|happy to be alone;in a crowd;afraid|lonely
+V|1|A ‘ticket’ lets you…|travel or enter a place|pay a bill;open a door;park anywhere|ticket
+V|1|‘Huge’ means…|very big|very small;very old;very fast|huge
+V|1|If you ‘recommend’ something, you…|say it's good|say it's bad;buy it;sell it|recommend
+V|1|‘Strict’ means…|making people follow rules|very relaxed;very funny;very old|strict
+V|1|A ‘journey’ is…|travelling from one place to another|a newspaper;a diary;a holiday home|journey
+V|2|If you're ‘embarrassed’, you…|feel silly in front of others|feel proud;feel ill;feel hungry|embarrassed
+V|2|‘Frightened’ means…|scared|excited;surprised;tired|frightened
+V|2|‘Fit’ means…|healthy and strong|thin;tall;ill|fit
+V|2|‘Spicy’ food is…|hot because of strong flavours|very sweet;very cold;not cooked|spicy
+V|2|‘Cheerful’ means…|happy and friendly|sad;angry;tired|cheerful
+V|2|‘Confident’ means…|sure of yourself|shy;worried;confused|confident
+V|2|‘Messy’ means…|untidy|clean;empty;new|messy

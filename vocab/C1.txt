@@ -1,0 +1,236 @@
+# C1 · CAE · line: type|difficulty 0-2|question|answer|wrong;wrong;wrong|explanation
+# ---------- COLLOCATIONS ----------
+C|0|The minister refused to ___ responsibility for the mistake.|accept|make;do;give|accept / take responsibility
+C|0|The two sides finally ___ a compromise.|reached|arrived;got;did|reach a compromise
+C|0|Scientists have ___ a breakthrough in cancer research.|made|done;taken;given|make a breakthrough
+C|0|The proposal ___ a lot of opposition.|met with|met up;met at;met on|meet with opposition
+C|0|We need to ___ the problem before it gets worse.|address|speak;say;talk|address a problem
+C|0|The company has ___ a new marketing strategy.|adopted|adapted to;admitted;applied to|adopt a strategy
+C|0|He ___ a good impression at the interview.|made|did;gave out;put|make a good impression
+C|0|She ___ a key role in the negotiations.|played|did;made;acted|play a role
+C|0|The report ___ serious concerns about safety.|raises|rises;lifts;grows|raise concerns (raise = transitive)
+C|0|It's ___ a matter of time before they find out.|only|right;quite;very|only a matter of time
+C|0|The government has ___ measures to reduce traffic.|introduced|made;given;done|introduce measures
+C|0|The new evidence ___ doubt on his story.|casts|puts off;makes;does|cast doubt on
+C|0|She has a ___ grasp of economics.|firm|hard;tight;stiff|a firm grasp of
+C|1|The village was ___ destroyed by the earthquake.|completely|bitterly;highly;deeply|completely destroyed
+C|1|There is a ___ shortage of nurses.|severe|heavy;strong;thick|a severe shortage
+C|1|They are in ___ need of food and water.|desperate|heavy;strong;high|in desperate need
+C|1|The plan was a ___ failure.|complete|full;whole;entire|a complete failure (a ‘total failure’ is also fine, but it isn't an option)
+C|1|She has made a ___ contribution to science.|significant|heavy;high;deep|a significant contribution
+C|1|There is ___ evidence that the climate is changing.|overwhelming|overcoming;overflowing;overtaking|overwhelming evidence
+C|1|He has a ___ knowledge of history.|thorough|thoroughly;hard;tall|a thorough knowledge
+C|1|The new policy has had a ___ impact on the economy.|profound|tall;widely;high|a profound impact
+C|1|Our company ___ great importance to good communication.|attaches|fixes;joins;sticks|attach importance to
+C|1|The lecture ___ on the history of the city.|focused|based;looked;turned|focus on
+C|1|She ___ the opportunity to study abroad.|seized|caught;held;fetched|seize an opportunity
+C|1|The company ___ a loss of £3 million.|suffered|passed;felt;met|suffer a loss
+C|1|The film ___ huge success around the world.|enjoyed|liked;pleased;won over|enjoy success
+C|1|His behaviour ___ a lot to be desired.|left|made;gave;put|leave a lot to be desired = was poor
+C|1|They ___ a heated argument about politics.|had|made;did;took|have an argument
+C|1|The scandal ___ his reputation.|damaged|injured;wounded;broken|damage someone's reputation
+C|1|He paid a ___ price for his mistake.|heavy|strong;thick;hard|pay a heavy price
+C|1|The company is ___ to expand into Asia.|poised|placed;posed;posted|be poised to = ready to
+C|1|The decision ___ widespread criticism.|attracted|pulled;caught;took|attract criticism
+C|1|The building is in a ___ state of repair.|poor|weak;thin;low|in a poor state of repair
+C|1|There's a ___ difference between the two theories.|subtle|thin;slim;soft|a subtle difference
+C|1|The project ___ a number of challenges.|poses|makes;sets;stands|pose a challenge
+C|1|She ___ a lasting friendship with her neighbour.|formed|did;held;took|form a friendship
+C|1|They ___ a campaign to save the library.|launched|threw;fired;lifted|launch a campaign
+C|1|We ___ a survey of 500 customers.|conducted|drove;guided;steered|conduct a survey
+C|1|The new law ___ a lot of controversy.|sparked|lit;burnt;fired|spark controversy
+C|2|He is a ___ believer in hard work.|firm|hard;tight;stiff|a firm believer
+C|2|She remained ___ silent during the meeting.|stubbornly|heavily;fully;highly|stubbornly silent
+C|2|The country is ___ dependent on tourism.|heavily|thickly;bitterly;strongly|heavily dependent
+C|2|The results were ___ different from what we expected.|markedly|heavily;bitterly;deeply|markedly different
+C|2|It is ___ important that you arrive on time.|vitally|bitterly;heavily;deeply|vitally important
+C|2|He was ___ unaware of the danger.|blissfully|bitterly;heavily;highly|blissfully unaware
+C|2|The two cases are ___ related.|closely|nearly;shortly;tightly|closely related
+C|2|The hotel was ___ expensive.|prohibitively|restrictively;forcefully;exclusively|prohibitively expensive = too expensive for most people
+C|2|The answer is ___ obvious.|glaringly|shiningly;brightly;loudly|glaringly obvious
+C|2|She was ___ ashamed of her behaviour.|deeply|highly;heavily;widely|deeply ashamed
+C|2|Their views are ___ opposed.|diametrically|squarely;roundly;perfectly|diametrically opposed = completely opposite
+C|2|It's a ___ held belief that breakfast is essential.|widely|largely;hugely;greatly|a widely held belief
+C|2|The company ___ the rules to suit itself.|bent|folded;curved;turned|bend the rules
+C|2|The government has ___ its promise to cut taxes.|broken|cracked;split;smashed|break a promise
+C|2|He ___ the line at lying to his family.|drew|made;put;took|draw the line at = refuse to do
+C|2|The project is ___ in mystery.|shrouded|dressed;clothed;packed|shrouded in mystery
+C|2|There's a ___ risk of flooding this winter.|real|true;actual;right|a real risk
+C|2|The film is ___ on a true story.|based|founded;built;placed|based on
+C|2|The decision will ___ consequences for years to come.|have|do;make;give|have consequences
+C|2|We ___ our differences and became friends.|put aside|put off;put out;put down|put aside differences
+C|2|He ___ the case for more investment in schools.|made|did;gave;told|make the case for
+C|2|The rumour ___ like wildfire.|spread|ran away;went out;flew off|spread like wildfire
+C|2|She managed to keep her ___ during the crisis.|nerve|nerves;heart;courage|keep your nerve = stay calm and brave
+C|2|We ___ no expense to make the party perfect.|spared|saved;kept;avoided|spare no expense
+C|2|His comments ___ a nerve with the audience.|struck|knocked;beat;pressed|strike a nerve
+# ---------- PHRASAL VERBS ----------
+P|0|The government has ___ new rules on recycling.|brought in|brought on;brought about it;brought up|bring in = introduce (a law, rule)
+P|0|I'll ___ my promise – you can trust me.|keep to|keep up;keep on;keep off|keep to = do what you agreed
+P|0|They decided to ___ the old factory and build flats.|knock down|knock out;knock over;knock off|knock down = demolish
+P|0|She ___ the details of the plan in her email.|set out|set off;set up;set in|set out = explain clearly
+P|0|You need to ___ your work before you hand it in.|check over|check up on;check out of;check in|check over = examine for mistakes
+P|0|He ___ his chances of getting the job.|played down|played up to;played out;played off|play down = make seem less important
+P|0|We need to ___ some time for revision.|set aside|set off;set out;set back|set aside = keep for a purpose
+P|0|The storm ___ our flight by six hours.|held up|held on;held out;held off|hold up = delay
+P|0|Her speech really ___ the audience.|won over|won out;won back;won through|win over = persuade / make someone like you
+P|0|I'm trying to ___ on sugar.|cut back|cut out;cut off;cut in|cut back on = reduce
+P|1|The company is ___ a new product next month.|rolling out|rolling up;rolling over;rolling in|roll out = launch
+P|1|The police ___ the protesters.|held back|held up;held out;held over|hold back = stop someone moving forward
+P|1|It ___ that he had lied about his age.|came out|came off;came over;came round|come out = become known
+P|1|She ___ to my idea after a few days.|came round|came out;came through;came off|come round to = change your opinion
+P|1|He ___ the operation and is recovering well.|came through|came round;came out;came across|come through = survive
+P|1|The plan ___ really well – everyone was happy.|came off|came round;came over;came about|come off = succeed (informal)
+P|1|How did the accident ___?|come about|come off;come round;come over|come about = happen
+P|1|The noise ___ me ___ the whole night.|kept … up|kept … on;kept … off;kept … back|keep someone up = stop them sleeping
+P|1|She ___ in tears when she heard the news.|broke down|broke up;broke out;broke off|break down = lose control of emotions
+P|1|They ___ their engagement after six months.|broke off|broke up;broke down;broke out|break off = end (a relationship, talks)
+P|1|I can't ___ his handwriting.|make out|make up;make over;make off|make out = read with difficulty
+P|1|The thieves ___ with jewellery worth £10,000.|made off|made out;made up;made over|make off with = steal and escape
+P|1|The new manager has ___ a lot of changes.|pushed through|pushed off;pushed over;pushed in|push through = make something happen despite opposition
+P|1|He tried to ___ his mistakes by blaming others.|cover up|cover over;cover in;cover off|cover up = hide (a mistake, crime)
+P|1|The book ___ the life of a soldier in the war.|deals with|deals in;deals out;deals off|deal with = be about
+P|1|She ___ his offer of help.|brushed aside|brushed up;brushed over;brushed down|brush aside = ignore / dismiss
+P|1|Don't let one mistake ___ you ___.|put … off|put … out;put … up;put … across|put someone off = discourage
+P|1|He's good at ___ his ideas ___ clearly.|putting … across|putting … off;putting … by;putting … up|put across = communicate
+P|1|The meeting ___ for three hours.|dragged on|dragged out of;dragged in;dragged off|drag on = continue for too long
+P|1|They ___ the meeting to make it seem important.|drew out|drew up;drew on;drew in|draw out = make last longer
+P|2|The writer ___ her own childhood for the novel.|drew on|drew up;drew out;drew in|draw on = use (experience, resources)
+P|2|The government has ___ the plan due to protests.|backed down on|backed up;backed out;backed onto|back down (on) = give up a position
+P|2|He agreed to help but ___ at the last minute.|backed out|backed down;backed up;backed off|back out = withdraw from an agreement
+P|2|Can you ___ your claims with evidence?|back up|back down;back out;back off|back up = support
+P|2|The plan ___ – it was a disaster.|backfired|fired back;turned in;fell on|backfire = have the opposite effect
+P|2|The excitement ___ after a few days.|wore off|wore out;wore down;wore away|wear off = gradually disappear
+P|2|Constant criticism can ___ you ___.|wear … down|wear … off;wear … out of;wear … away from|wear someone down = make them weaker
+P|2|The new evidence ___ his story.|bears out|bears up;bears down;bears with|bear out = confirm
+P|2|Please ___ me while I find the file.|bear with|bear out;bear up;bear down on|bear with = be patient with
+P|2|She ___ well under the pressure.|bore up|bore out;bore with;bore down|bear up = cope with difficulty
+P|2|The company is ___ its operations in Europe.|scaling back|scaling off;scaling out;scaling in|scale back = reduce
+P|2|The negotiations ___ because neither side would compromise.|broke down|broke off them;broke up with;broke out|break down = fail (talks)
+P|2|He ___ the opportunity to travel the world.|jumped at|jumped on to;jumped in;jumped off|jump at = accept eagerly
+P|2|I'm ___ for the job – I have all the skills.|cut out|cut off;cut up;cut back|be cut out for = be naturally suited to
+P|2|She was ___ by the people she trusted.|let down|let off;let out;let in on|let down = disappoint
+P|2|They were ___ with a warning instead of a fine.|let off|let down;let out;let in|let off = not punish
+P|2|We need to ___ the costs before we decide.|weigh up|weigh down;weigh in;weigh out|weigh up = consider carefully
+P|2|He ___ the problem until it was too late.|glossed over|glossed up;glossed out;glossed through|gloss over = treat as unimportant
+P|2|The new teacher quickly ___ with the students.|hit it off|hit off it;hit it on;hit on it|hit it off = become friends quickly
+P|2|She ___ the idea of starting her own business.|toyed with|toyed on;toyed around;toyed up|toy with = consider, not seriously
+P|2|The report ___ the risks of the new drug.|played down|played up;played off;played out|play down = make seem less serious
+P|2|The press ___ the story to sell more papers.|played up|played down;played off;played back|play up = exaggerate
+P|2|His knee has been ___ again – he can't run.|playing up|playing down;playing off;playing back|play up = cause trouble / pain (BrE)
+# ---------- IDIOMS ----------
+I|0|‘To be at a loose end’ means…|to have nothing to do|to be very busy;to be lost;to be finishing a project|at a loose end
+I|0|If you ‘bend over backwards’, you…|try very hard to help|do gymnastics;refuse to help;hurt your back|bend over backwards
+I|0|‘A drop in the ocean’ is…|a very small amount compared to what is needed|a huge problem;a holiday by the sea;an accident at sea|a drop in the ocean
+I|0|If something is ‘the tip of the iceberg’, it is…|a small part of a much bigger problem|very cold;the best part;the end of a problem|the tip of the iceberg
+I|0|If you ‘have a lot on your plate’, you…|are very busy|eat a lot;are rich;are hungry|have a lot on your plate
+I|0|‘To hit the ground running’ means…|to start something quickly and successfully|to fall over;to exercise;to fail at first|hit the ground running
+I|0|If someone ‘gets the sack’, they…|lose their job|get a present;go shopping;get promoted|get the sack (BrE)
+I|1|‘To steal the show’ means…|to get the most attention and praise|to rob a theatre;to cancel an event;to perform badly|steal the show
+I|1|If you're ‘in the dark’ about something, you…|don't know about it|are afraid of it;are sad;are hiding it|in the dark = uninformed
+I|1|‘To have a chip on your shoulder’ means…|to feel resentful because you think you've been treated unfairly|to be injured;to be very confident;to be hungry|a chip on your shoulder
+I|1|If something is ‘neither here nor there’, it…|is not important|is lost;is in the middle;is far away|neither here nor there
+I|1|‘To turn a blind eye’ means…|to ignore something you know is wrong|to be unable to see;to look closely;to wink|turn a blind eye
+I|1|If a plan ‘holds water’, it…|is logical and believable|is wet;fails;is expensive|hold water
+I|1|‘To bury the hatchet’ means…|to stop arguing and become friends again|to hide something;to start a fight;to retire|bury the hatchet
+I|1|If you ‘go back to the drawing board’, you…|start planning again because the first plan failed|start art lessons;give up;copy someone|back to the drawing board
+I|1|‘To be on the same wavelength’ means…|to understand each other well|to listen to the radio;to disagree;to be the same age|on the same wavelength
+I|1|If you ‘take the plunge’, you…|finally decide to do something risky|go swimming;lose money;give up|take the plunge
+I|1|‘To have second thoughts’ means…|to start doubting a decision|to think twice as fast;to agree completely;to forget|have second thoughts
+I|1|If you ‘get the wrong end of the stick’, you…|misunderstand something|win a game;get hurt;tell a lie|get the wrong end of the stick
+I|1|‘To be in hot water’ means…|to be in trouble|to have a bath;to be relaxed;to be very busy|in hot water
+I|1|If you're ‘up to your ears’ in work, you…|have a huge amount of work|have no work;love your work;have finished|up to your ears
+I|2|‘To be a far cry from’ something means…|to be very different from it|to be far away from it;to be sad about it;to be similar to it|a far cry from
+I|2|If someone ‘calls the shots’, they…|make the important decisions|play basketball;shout loudly;start a war|call the shots
+I|2|‘To be left in the lurch’ means…|to be left in a difficult situation without help|to be left behind on a trip;to win unexpectedly;to be very lucky|left in the lurch
+I|2|If you ‘cut your losses’, you…|stop doing something that is failing before you lose more|save money;lose everything;try harder|cut your losses
+I|2|‘To be the elephant in the room’ means…|an obvious problem that nobody wants to discuss|a very large person;a funny situation;an important guest|the elephant in the room
+I|2|If you ‘throw in the towel’, you…|give up|clean up;start a fight;win|throw in the towel
+I|2|‘To keep someone at arm's length’ means…|to avoid becoming close to them|to hug them;to help them;to fight them|keep at arm's length
+I|2|If an idea ‘doesn't cut the mustard’, it…|isn't good enough|is too spicy;is too short;is excellent|cut the mustard
+I|2|‘To have your work cut out’ means…|to face a very difficult task|to lose your job;to finish early;to get help|have your work cut out
+I|2|If something is ‘par for the course’, it is…|normal and expected|very unusual;excellent;unfair|par for the course
+I|2|‘To be on the ball’ means…|to be quick to understand and react|to be playing sport;to be lazy;to be confused|on the ball
+I|2|If you ‘sweep something under the carpet’, you…|try to hide a problem|clean the house;solve a problem;tell everyone|sweep under the carpet
+I|2|‘To put your foot in it’ means…|to say something embarrassing by mistake|to step in mud;to make a decision;to walk away|put your foot in it
+I|2|If something ‘goes without saying’, it…|is so obvious it doesn't need to be said|is a secret;is never mentioned;is untrue|it goes without saying
+I|2|‘To pass the buck’ means…|to make someone else responsible|to pay a bill;to lend money;to win|pass the buck
+I|2|If you ‘read between the lines’, you…|understand the hidden meaning|read very slowly;skip parts of a text;read aloud|read between the lines
+I|2|‘To be a dab hand at something’ means…|to be very good at it|to be clumsy;to be new to it;to dislike it|a dab hand (BrE)
+I|2|If you ‘stick your neck out’, you…|take a risk by saying or doing something|look around;hide;agree with everyone|stick your neck out
+I|2|‘To have a field day’ means…|to enjoy yourself a lot, often at someone else's expense|to work on a farm;to have a sports day;to be bored|have a field day
+I|2|If a problem ‘comes to a head’, it…|reaches a point where action must be taken|disappears;starts;gets smaller|come to a head
+# ---------- WORD FORMATION (CAE Part 3 style) ----------
+W|0|The ___ of the new airport caused a lot of protest. (EXPAND)|expansion|expanding;expansive;expanse|EXPAND → expansion
+W|0|The ___ of the two companies created a giant. (MERGE)|merger|merging;merged;mergence|MERGE → merger
+W|0|The meeting ended in ___ – nobody agreed. (AGREE)|disagreement|agreement;disagreeable;agreeably|AGREE → disagreement
+W|0|There has been a ___ rise in unemployment. (DRAMA)|dramatic|dramatically;dramatised;dramatist|DRAMA → dramatic
+W|0|Many species are now ___. (DANGER)|endangered|dangerous;endangering;dangerously|DANGER → endangered (at risk of disappearing)
+W|0|Her ___ as a manager was questioned. (ABLE)|ability|disability;enable;ably|ABLE → ability
+W|0|The film was ___ received by critics. (FAVOUR)|favourably|favourite;unfavourable;favoured|FAVOUR → favourably (adverb)
+W|1|The government promised to improve the ___ of public transport. (RELY)|reliability|reliance;reliable;unreliably|RELY → reliability (being dependable)
+W|1|The company is known for its ___ products. (INNOVATE)|innovative|innovation;innovator;innovatively|INNOVATE → innovative
+W|1|The scheme was a ___ failure. (MISERY)|miserable|miserably;miserly;miseries|MISERY → miserable
+W|1|His ___ of the rules got him into trouble. (OBEY)|disobedience|obedience;disobedient;obediently|OBEY → disobedience
+W|1|The ___ of the documents was confirmed by experts. (AUTHENTIC)|authenticity|authentically;authenticate;unauthentic|AUTHENTIC → authenticity (noun)
+W|1|The new law will ___ the rights of workers. (STRONG)|strengthen|strongly;strength;stronger|STRONG → strengthen (verb)
+W|1|He had a ___ childhood – his parents were always busy. (LONE)|lonely|alone;loneliness;lonesomely|LONE → lonely (adjective before a noun; ‘alone’ can't go before a noun)
+W|1|There's a ___ of information about the disease. (SCARCE)|scarcity|scarcely;scarcer;scarcest|SCARCE → scarcity (noun)
+W|1|The ___ of the area makes it hard to reach. (REMOTE)|remoteness|remotely;remotest;remoted|REMOTE → remoteness
+W|1|We need to ___ the risks before we start. (MINIMUM)|minimise|minimal;minimally;minimum-ise|MINIMUM → minimise (verb, BrE spelling)
+W|1|The decision was completely ___. (JUSTIFY)|unjustified|justified;justifiably;justification|JUSTIFY → unjustified (negative)
+W|1|She was praised for her ___ decision to speak out. (COURAGE)|courageous|encouraging;discouraged;courageously|COURAGE → courageous (adjective)
+W|1|The ___ of the city centre has attracted new shops. (DEVELOP)|redevelopment|developer;developing;underdeveloped|DEVELOP → redevelopment (developing it again)
+W|1|Prices are ___ high in this area. (REASON)|unreasonably|reasonable;reasonably;reasoning|REASON → unreasonably (negative adverb)
+W|1|The book describes the war very ___. (VIVID)|vividly|vivid;vividness;vivify|VIVID → vividly (adverb after a verb)
+W|1|The ___ of the internet changed everything. (ARRIVE)|arrival|arriving;arrived;arrivals|ARRIVE → arrival
+W|1|We were impressed by her ___ in the face of criticism. (CALM)|calmness|calmly;calming;calmed|CALM → calmness
+W|2|The government's response was ___ inadequate. (WOE)|woefully|woeful;woes;woefulness|WOE → woefully (adverb)
+W|2|The plan was rejected as ___. (PRACTICE)|impractical|practical;practically;practitioner|PRACTICE → impractical
+W|2|The museum houses a ___ collection of paintings. (PRICE)|priceless|pricey;unpriced;priced|PRICE → priceless (worth so much that no price can be put on it)
+W|2|There was a ___ of opinions at the meeting. (DIVERSE)|diversity|diversify;diversely;diversion|DIVERSE → diversity
+W|2|The ___ of the economy surprised everyone. (RECOVER)|recovery|recovering;recoverable;recovered|RECOVER → recovery
+W|2|His ___ remarks offended many people. (THINK)|thoughtless|thoughtful;thinking;unthinkable|THINK → thoughtless (careless of others)
+W|2|The results were ___ with previous studies. (CONSIST)|consistent|consistency;inconsistently;consisting|CONSIST → consistent (with)
+W|2|There was a ___ increase in sales. (SIGNIFY)|significant|signify;significance;insignificantly|SIGNIFY → significant
+W|2|The company faced ___ after the scandal. (BANK)|bankruptcy|bankrupt;banking;banker|BANK → bankruptcy
+W|2|The scientist's ___ were published last year. (FIND)|findings|finders;founders;foundations|FIND → findings (plural noun = results)
+W|2|Despite his fame, he remained completely ___. (CHANGE)|unchanged|changeable;exchange;changing|CHANGE → unchanged (not changed)
+W|2|The ___ of the report was criticised. (OBJECT)|objectivity|objection;objective;objectively|OBJECT → objectivity (being fair, not personal)
+W|2|The village has a ___ atmosphere. (WELCOME)|welcoming|welcomed;unwelcome;welcomely|WELCOME → welcoming
+W|2|The new rules are ___ to all students. (APPLY)|applicable|application;applicant;applied|APPLY → applicable (relevant to)
+W|2|The ___ of the speech made everyone cry. (SINCERE)|sincerity|sincerely;insincere;sincereness|SINCERE → sincerity
+W|2|The car's fuel ___ is very good. (EFFICIENT)|efficiency|efficiently;inefficient;efficience|EFFICIENT → efficiency
+W|2|They live in a ___ populated area. (DENSE)|densely|density;dense;denser|DENSE → densely (adverb before populated)
+W|2|Her ___ in three languages helped her get the job. (FLUENT)|fluency|fluently;fluence;influent|FLUENT → fluency
+# ---------- VOCABULARY ----------
+V|0|‘Meticulous’ is closest in meaning to…|very careful about details|very fast;very lazy;very loud|meticulous
+V|0|‘Ambiguous’ means…|having more than one possible meaning|very clear;very angry;very old|ambiguous
+V|0|‘Feasible’ means…|possible and practical|impossible;expensive;attractive|feasible
+V|0|‘Obsolete’ means…|no longer used because it's out of date|brand new;very popular;broken|obsolete
+V|0|‘Thrive’ means…|grow or develop very well|fail slowly;survive only just;stop growing|thrive
+V|0|A ‘setback’ is…|a problem that delays progress|a type of chair;a success;a holiday|setback
+V|0|‘Scrutinise’ means…|examine very carefully|ignore;destroy;copy|scrutinise
+V|1|‘Detrimental’ means…|harmful|helpful;essential;neutral|detrimental (to)
+V|1|‘Lucrative’ means…|producing a lot of money|boring;dangerous;illegal|lucrative
+V|1|‘Inherent’ means…|existing as a natural part of something|added later;borrowed;temporary|inherent
+V|1|‘Comprehensive’ means…|including everything|partly finished;easy to understand;very short|comprehensive ≠ comprehensible
+V|1|‘Comprehensible’ means…|able to be understood|complete;including everything;very long|comprehensible ≠ comprehensive
+V|1|To ‘undermine’ someone means…|to make them weaker or less confident|to support them;to dig a tunnel;to understand them|undermine
+V|1|‘Prevalent’ means…|common in a particular place or time|rare;dangerous;new|prevalent
+V|1|‘Arbitrary’ means…|based on chance, not reason|carefully planned;fair;legal|arbitrary
+V|1|A ‘dilemma’ is…|a difficult choice between two options|an easy answer;a type of illness;a long argument|dilemma
+V|1|‘Pragmatic’ means…|dealing with things in a practical way|idealistic;emotional;theoretical|pragmatic
+V|1|‘Hinder’ means…|make something difficult or slower|help;speed up;finish|hinder
+V|2|‘Mundane’ means…|ordinary and boring|exciting;worldwide;spiritual|mundane
+V|2|‘Candid’ means…|honest and direct|secretive;sweet;careful|candid
+V|2|‘Exacerbate’ means…|make worse|improve;explain;reduce|exacerbate
+V|2|‘Alleviate’ means…|make less severe|make worse;cause;ignore|alleviate
+V|2|‘Elusive’ means…|difficult to find, catch or achieve|easy to see;lost forever;famous|elusive
+V|2|‘Plausible’ means…|seeming reasonable and possibly true|impossible;certainly true;silly|plausible
+V|2|‘Tentative’ means…|not certain or final|definite;strong;angry|tentative
+V|2|‘Diligent’ means…|hard-working and careful|lazy;clever;quick|diligent
+V|2|‘Resilient’ is closest in meaning to…|able to recover quickly|easily broken;very soft;stubborn|resilient
+V|2|‘Notorious’ means…|famous for something bad|famous for something good;unknown;respected|notorious ≠ famous
+V|2|‘Compelling’ means…|very interesting and convincing|boring;forced;unclear|compelling
+V|2|To ‘deteriorate’ means…|to become worse|to improve;to stay the same;to disappear|deteriorate
