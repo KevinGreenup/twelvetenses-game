@@ -2145,7 +2145,7 @@ body{background:
 
 <!-- ================= EXAM STUDIO ================= -->
 <section id="ex-home" class="screen hidden">
-  <div class="setup-head"><button class="btn" id="ex-back">← All games</button><h1>🏛️ Cambridge Exams <span class="muted" style="font-size:16px">· Cambridge & IELTS exam formats</span></h1></div>
+  <div class="setup-head"><button class="btn" id="ex-back">← Back</button><h1>🏛️ Cambridge Exams <span class="muted" style="font-size:16px">· Cambridge & IELTS exam formats</span></h1></div>
   <div id="ex-home-body"></div>
 </section>
 <section id="ex-task" class="screen hidden">
@@ -14855,7 +14855,8 @@ function gameEnd(game,rows){
     if(k<0&&rows.length){k=0;rows.forEach((r,i)=>{if(r.score>rows[k].score)k=i;});}
     const gain=k>=0?rows[k].coins+rows[k].bonus:0,me=s.current;
     $("pay-box").innerHTML=`<h3>🎉 Well done, ${esc(me)}!</h3>${R&&R.total?`<p style="font-size:18px">${R.right} / ${R.total} correct</p>`:""}${gain?`<p style="font-size:24px;font-weight:800">+${gain} 🪙</p>`:""}${rows.map((r,i)=>`<select id="pay${i}" hidden><option value="${i===k?esc(me):""}" selected></option></select>`).join("")}
-      <div class="row" style="margin-top:14px;justify-content:center"><button class="btn" id="rep-cert">🏅 Certificate</button><button class="btn gold big" id="pay-give">${gain?"Collect coins ✓":"Done ✓"}</button></div>`;
+      <div class="row" style="margin-top:14px;justify-content:center"><button class="btn" id="rep-cert">🏅 Certificate</button><button class="btn gold big" id="pay-give">${gain?"Collect coins ✓":"Done ✓"}</button></div>
+      <p class="pp-line">Want to improve faster? <a href="${PP_URL}" target="_blank" rel="noopener">Book a lesson with Kevin on Preply →</a></p>`;
     $("pay").classList.remove("hidden");
     $("rep-cert").onclick=()=>{const sc=R&&R.total?` · ${R.right} / ${R.total} correct`:"";certShow(me,PAY.game.replace(/^Grammar lesson: /,"the grammar lesson: "),(PAY.label&&PAY.label!==PAY.game?PAY.label:"")+sc);};
     $("pay-give").onclick=()=>payClose(true);return;}
