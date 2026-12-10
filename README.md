@@ -12,7 +12,9 @@ Hosted on Cloudflare Pages; every push to `main` goes live.
 - `trials.js` – Trial Bike: 5-level motorbike game with question gates (uses the Arcade screen)
 - `burger.js` – Burger Blast: physics throwing game (chef, burgers, kitchen rats) with a question before each throw; uses `lib/planck.min.js` (planck.js, MIT, see `lib/planck-LICENSE.txt`)
 - `spider.html` – Spider Board: branching conversation map for live speaking lessons (Teachers door, teacher mode only)
-- `privacy.html` – privacy page
+- `landing.js` – the front page for new visitors (I'm a teacher / I'm a student); the logo in the top bar opens it again
+- `live-quiz.js` – Live Quiz: host on the big screen, players join at /join with a PIN (uses functions/api/live.js)
+- `privacy.html`, `terms.html` – privacy and terms pages
 - `fonts/` – self-hosted fonts (SIL Open Font License)
 - `_headers` – browser caching rules for Cloudflare Pages
 - `connect4.html` – Team Connect Four (2–6 teams; more teams = bigger board), question mode, and "Let students join" (live game code) (Teachers door)
