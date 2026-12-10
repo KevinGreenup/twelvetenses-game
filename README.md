@@ -6,6 +6,7 @@ Hosted on Cloudflare Pages; every push to `main` goes live.
 - `index.html` – the whole games app (also works as a single file in a Claude artifact)
 - `packs.html` – English Pack Quest: card packs and coins
 - `ielts.html`, `det.html` – IELTS papers and DET practice
+- `speak.html` + `speak-data.js` – Speaking Practice: IELTS and B2 First questions, timer, record yourself, example answers at 3 levels
 - `verbs.html` – Irregular Verbs (A1 to C2, all three forms)
 - `arcade.js` – Arcade games (Space Shooter, Maze Chase, Snake, Whack-a-Mole) using the normal question picker; loaded at the end of index.html
 - `trials.js` – Trial Bike: 5-level motorbike game with question gates (uses the Arcade screen)

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>function pqPay(g,r){try{if(window.parent!==window)window.parent.postMessage({pq:"payout",game:g,rows:r},"*")}catch(e){}}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaking Practice · Twelve Tenses</title>
+<meta name="description" content="Free IELTS and B2 First (FCE) speaking practice: hear the question, answer with a timer, record yourself, then compare with example answers at three levels.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--bg:#5b2be0;--bg2:#3a148f;--ink:#1d1a2f;--card:#fff;--soft:#f3eeff;--line:#2a0d57;--gold:#ffd35c;--coral:#ff4d6d;--blue:#2d7ff9;--ok:#13a866;--l1:#f59e0b;--l2:#2d7ff9;--l3:#13a866}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#7c4dff,var(--bg) 45%,var(--bg2));color:#fff;font:17px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;padding-bottom:40px}
+h1,h2,h3{margin:0;line-height:1.1}
+button,a.btn{font:inherit;cursor:pointer;border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:9px 16px;font-weight:700;min-height:44px;box-shadow:0 4px 0 var(--line);transition:transform .08s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+button:active,a.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,14px)}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 0 10px}
+.top h1{font-size:clamp(28px,5vw,42px)}
+.top h1 span{color:var(--gold)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.seg button{min-height:40px;padding:7px 14px}
+.seg button[aria-pressed=true]{background:var(--gold)}
+.lbl{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;opacity:.85;margin-top:10px}
+.card{background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:22px;box-shadow:0 7px 0 var(--line);padding:22px;margin-top:16px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;color:#5b2be0;font-size:14px;text-transform:uppercase;letter-spacing:1px}
+.q{font-size:clamp(24px,4vw,34px);font-weight:700;margin:10px 0 6px;line-height:1.2}
+.cue{margin:6px 0 0;padding-left:0;list-style:none}
+.cue li{padding:2px 0 2px 26px;position:relative;font-size:18px}
+.cue li::before{content:"•";position:absolute;left:8px;color:var(--coral);font-weight:900}
+.tip{background:var(--soft);border-radius:12px;padding:8px 12px;font-size:15px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.timer{font-size:40px;font-weight:700;min-width:120px;text-align:center;background:var(--soft);border-radius:16px;padding:4px 14px;font-variant-numeric:tabular-nums}
+.timer small{display:block;font-size:13px;font-weight:600;opacity:.7;margin-top:-4px}
+.timer.go{background:#d1fae5}.timer.prep{background:#fff3c4}.timer.over{background:#ffe4e6}
+.rec{background:#ffe4e6}
+.rec.on{background:var(--coral);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.7}}
+.gold{background:var(--gold)}
+.ans{display:none}
+.ans.show{display:block}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:90px}
+.tabs button[aria-selected=true]{color:#fff}
+.tabs button[data-i="0"][aria-selected=true]{background:var(--l1)}
+.tabs button[data-i="1"][aria-selected=true]{background:var(--l2)}
+.tabs button[data-i="2"][aria-selected=true]{background:var(--l3)}
+.atext{font-size:19px;line-height:1.6;margin:14px 0 0;padding:14px 16px;border-radius:14px;background:var(--soft);border-left:6px solid var(--l2)}
+.atext.l0{border-color:var(--l1)}.atext.l2{border-color:var(--l3)}
+.why{margin-top:10px;font-size:16px}
+.why b{color:#5b2be0}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.dots button{min-height:34px;min-width:34px;padding:2px 8px;font-size:14px;box-shadow:0 3px 0 var(--line)}
+.dots button[aria-current=true]{background:var(--gold)}
+.dots button.done{background:#d1fae5}
+.pp{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#fff8e1;color:var(--ink);border:3px solid var(--line);border-radius:20px;padding:16px 18px;margin-top:22px;box-shadow:0 6px 0 var(--line)}
+.pp p{margin:0;flex:1;min-width:220px}
+.pp a.btn{background:var(--coral);color:#fff}
+.note{font-size:13px;opacity:.8;margin-top:18px;text-align:center}
+@media (max-width:600px){.card{padding:16px}.timer{font-size:32px;min-width:96px}.atext{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="btn" id="home" href="/">🏠 Home</a>
+    <h1>🗣️ Speaking <span>Practice</span></h1>
+  </header>
+
+  <div class="lbl">Exam</div>
+  <div class="seg" id="exams"></div>
+  <div class="lbl">Part</div>
+  <div class="seg" id="parts"></div>
+
+  <section class="card" aria-live="polite">
+    <div class="qhead"><span id="qnum"></span><span id="pname"></span></div>
+    <div class="q" id="q"></div>
+    <ul class="cue" id="cue"></ul>
+    <div class="tip" id="tip"></div>
+    <div class="row">
+      <button id="say">🔊 Hear the question</button>
+      <div class="timer" id="timer">0:30<small>speaking time</small></div>
+      <button class="gold" id="go">▶ Start timer</button>
+      <button class="rec" id="rec">🎙️ Record me</button>
+      <button id="play" disabled>▶ Play my answer</button>
+    </div>
+    <div class="row">
+      <button class="gold" id="show">💡 Show good answers</button>
+      <button id="next">Next question ▶</button>
+    </div>
+    <div class="dots" id="dots" aria-label="Questions"></div>
+  </section>
+
+  <section class="card ans" id="ans">
+    <h3>💡 Example answers</h3>
+    <p style="margin:4px 0 12px;font-size:15px">Compare your answer with these. What could you add to move up a level?</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="atext" id="atext"></div>
+    <div class="why" id="why"></div>
+    <div class="row"><button id="sayans">🔊 Listen to this answer</button></div>
+  </section>
+
+  <div class="pp">
+    <span style="font-size:36px">🎓</span>
+    <p><b>Want feedback on your speaking?</b><br>Practise with Kevin, a CELTA-qualified teacher with 12+ years' experience of IELTS and Cambridge exams.</p>
+    <a class="btn" href="https://preply.in/KEVIN6EN23134467102?ts=17966446" target="_blank" rel="noopener">📅 Book a lesson on Preply</a>
+  </div>
+  <p class="note">Independent practice material. IELTS and Cambridge English exams are trademarks of their owners; this site is not affiliated with or endorsed by them.</p>
+</div>
+
+<script src="speak-data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let ST=Object.assign({ex:"ielts",part:"p1",i:0,lv:1},store.get("spk",{}));
+let DONE=store.get("spk-done",{});
+if(!SPK[ST.ex])ST.ex="ielts";
+if(!SPK[ST.ex].parts[ST.part])ST.part=Object.keys(SPK[ST.ex].parts)[0];
+const save=()=>store.set("spk",ST);
+const P=()=>SPK[ST.ex].parts[ST.part];
+const Q=()=>P().qs[ST.i]||P().qs[0];
+
+/* ---- voice ---- */
+const hasTTS="speechSynthesis" in window;
+function voice(){if(!hasTTS)return null;const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  const score=v=>(/en-GB/i.test(v.lang)?20:0)+(/natural|online|neural/i.test(v.name)?40:0)+(/google/i.test(v.name)?15:0)+(/microsoft/i.test(v.name)?10:0);
+  return v.sort((a,b)=>score(b)-score(a))[0]||null;}
+function speak(t){if(!hasTTS)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=voice();if(v){u.voice=v;u.lang=v.lang;}else u.lang="en-GB";u.rate=.95;speechSynthesis.speak(u);}
+if(hasTTS)speechSynthesis.onvoiceschanged=()=>{};
+if(!hasTTS){$("say").disabled=true;$("sayans").disabled=true;}
+
+/* ---- timer ---- */
+let T={id:null,left:0,phase:"idle"};
+function fmt(s){s=Math.max(0,s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function showTimer(){const p=P(),el=$("timer");el.className="timer "+(T.phase==="prep"?"prep":T.phase==="go"?"go":T.phase==="over"?"over":"");
+  const lab=T.phase==="prep"?"preparation":T.phase==="over"?"time's up!":"speaking time";
+  el.innerHTML=`${fmt(T.phase==="idle"?p.secs:T.left)}<small>${lab}</small>`;
+  $("go").textContent=T.phase==="idle"||T.phase==="over"?(p.prep?"▶ Start (1 min to prepare)":"▶ Start timer"):"⏹ Stop";}
+function stopTimer(){clearInterval(T.id);T.id=null;}
+function startTimer(){const p=P();stopTimer();
+  if(T.phase==="prep"||T.phase==="go"){T.phase="idle";showTimer();return;}
+  T.phase=p.prep?"prep":"go";T.left=p.prep||p.secs;showTimer();
+  T.id=setInterval(()=>{T.left--;
+    if(T.left<=0){if(T.phase==="prep"){T.phase="go";T.left=p.secs;beep(880);}else{T.phase="over";stopTimer();beep(440);}}
+    showTimer();},1000);}
+let actx=null;
+function beep(f){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.15,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.4);o.start();o.stop(actx.currentTime+.4);}catch(e){}}
+
+/* ---- record yourself ---- */
+let REC={mr:null,url:null,chunks:[]};
+async function toggleRec(){
+  if(REC.mr&&REC.mr.state==="recording"){REC.mr.stop();return;}
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});REC.chunks=[];
+    const mr=new MediaRecorder(s);REC.mr=mr;
+    mr.ondataavailable=e=>{if(e.data.size)REC.chunks.push(e.data)};
+    mr.onstop=()=>{s.getTracks().forEach(t=>t.stop());if(REC.url)URL.revokeObjectURL(REC.url);REC.url=URL.createObjectURL(new Blob(REC.chunks,{type:mr.mimeType||"audio/webm"}));$("play").disabled=false;$("rec").classList.remove("on");$("rec").textContent="🎙️ Record again";};
+    mr.start();$("rec").classList.add("on");$("rec").textContent="⏹ Stop recording";
+  }catch(e){$("rec").textContent="🎙️ Microphone not available";$("rec").disabled=true;}
+}
+function resetRec(){if(REC.mr&&REC.mr.state==="recording")REC.mr.stop();if(REC.url)URL.revokeObjectURL(REC.url);REC={mr:null,url:null,chunks:[]};$("play").disabled=true;
+  const ok=!!(navigator.mediaDevices&&window.MediaRecorder);$("rec").disabled=!ok;$("rec").classList.remove("on");$("rec").textContent=ok?"🎙️ Record me":"🎙️ Recording not supported";}
+
+/* ---- render ---- */
+function render(){
+  const ex=SPK[ST.ex],p=P(),q=Q();
+  $("exams").innerHTML=Object.entries(SPK).map(([k,v])=>`<button data-ex="${k}" aria-pressed="${k===ST.ex}">${esc(v.name)}</button>`).join("");
+  $("parts").innerHTML=Object.entries(ex.parts).map(([k,v])=>`<button data-p="${k}" aria-pressed="${k===ST.part}">${esc(v.n)} · ${esc(v.t)}</button>`).join("");
+  $("qnum").textContent=`Question ${ST.i+1} of ${p.qs.length}`;
+  $("pname").textContent=`${ex.name} · ${p.n}`;
+  $("q").textContent=q.q;
+  $("cue").innerHTML=q.cue?`<li style="padding-left:0;font-weight:700">You should say:</li>`+q.cue.map(c=>`<li>${esc(c)}</li>`).join(""):"";
+  $("tip").innerHTML="💬 "+esc(p.tip);
+  const key=`${ST.ex}-${ST.part}`;
+  $("dots").innerHTML=p.qs.map((_,i)=>`<button data-i="${i}" aria-current="${i===ST.i}" class="${(DONE[key]||[]).includes(i)?"done":""}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  stopTimer();T.phase="idle";showTimer();resetRec();
+  $("ans").classList.remove("show");$("show").textContent="💡 Show good answers";
+  document.querySelectorAll("#exams button").forEach(b=>b.onclick=()=>{ST.ex=b.dataset.ex;ST.part=Object.keys(SPK[ST.ex].parts)[0];ST.i=0;save();render();});
+  document.querySelectorAll("#parts button").forEach(b=>b.onclick=()=>{ST.part=b.dataset.p;ST.i=0;save();render();});
+  document.querySelectorAll("#dots button").forEach(b=>b.onclick=()=>{ST.i=+b.dataset.i;save();render();});
+}
+function renderAns(){
+  const ex=SPK[ST.ex],q=Q(),lv=Math.min(ST.lv,2),[txt,why]=q.a[lv];
+  $("tabs").innerHTML=ex.levels.map((l,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===lv}">${esc(l)}</button>`).join("");
+  $("atext").className="atext l"+lv;$("atext").textContent=txt;
+  $("why").innerHTML=`<b>${lv===2?"Why this is a top answer:":lv===1?"Why this works:":"What's missing:"}</b> ${esc(why)}`;
+  document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{ST.lv=+b.dataset.i;save();renderAns();});
+}
+function markDone(){const key=`${ST.ex}-${ST.part}`;const a=DONE[key]||[];if(!a.includes(ST.i)){a.push(ST.i);DONE[key]=a;store.set("spk-done",DONE);
+  const total=Object.values(DONE).reduce((n,x)=>n+x.length,0);if(total%5===0)pqPay("Speaking Practice",[{name:"You",score:5}]);}}
+
+$("say").onclick=()=>{const q=Q();speak(q.cue?q.q+" You should say: "+q.cue.join(", ")+".":q.q);};
+$("go").onclick=startTimer;
+$("rec").onclick=toggleRec;
+$("play").onclick=()=>{if(REC.url)new Audio(REC.url).play();};
+$("show").onclick=()=>{const a=$("ans");const on=!a.classList.contains("show");a.classList.toggle("show",on);$("show").textContent=on?"🙈 Hide answers":"💡 Show good answers";
+  if(on){renderAns();markDone();render.keepAns=true;const d=$("dots").querySelector(`[data-i="${ST.i}"]`);if(d)d.classList.add("done");a.scrollIntoView({behavior:"smooth",block:"start"});}};
+$("sayans").onclick=()=>speak(Q().a[Math.min(ST.lv,2)][0]);
+$("next").onclick=()=>{ST.i=(ST.i+1)%P().qs.length;save();render();window.scrollTo({top:0,behavior:"smooth"});};
+$("home").onclick=e=>{if(window.parent!==window){e.preventDefault();try{window.parent.postMessage({pq:"close"},"*")}catch(x){}}};
+render();
+</script>
+</body>
+</html>
