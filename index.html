@@ -1102,6 +1102,35 @@ body[data-zoom="3"] .screen:not(#d-game),body[data-zoom="3"] .modal,body[data-zo
 .l-tab td:first-child{font-weight:800;color:#1d3a8a}
 .l-use{font-size:19px}.l-use ul{margin:6px 0 12px;padding-left:24px;line-height:1.6}
 .l-tip{background:#fff3c4;border:2px dashed #f0b400;border-radius:14px;padding:12px 16px;font-size:20px;font-weight:700}
+.lr-sec{margin:18px 0 0;padding-top:16px;border-top:2px solid #eef1fa}.lr-sec:first-of-type{border-top:0;padding-top:4px}
+.lr-sec h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:21px;font-weight:900;color:#1d3a8a}
+.lr-sec h3 span{width:30px;height:30px;border-radius:50%;background:#1d3a8a;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.lr-sec h3 small{font-size:14px;font-weight:700;color:#8a94ad}
+.lr-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
+.lr-q{font-weight:800;color:#5b6785;font-size:15px;min-width:96px}
+.lr-chip{border:3px solid #c9d3f5;background:#f2f5ff;color:#1b2540;border-radius:30px;padding:6px 16px;font-weight:800;font-size:17px;cursor:pointer}
+.lr-chip:hover{border-color:#2563eb}.lr-chip.on{background:#1d3a8a;border-color:#1d3a8a;color:#fff}
+.lr-note{margin:0 0 8px;color:#5b6785;font-weight:700}
+.lr-out{font-size:clamp(28px,3.6vw,46px);font-weight:800;margin:14px 0 6px;padding:16px 22px;background:#eef3ff;border-radius:18px;cursor:pointer;line-height:1.5;animation:pop .3s}
+.lr-k{background:#ffe066;border-radius:8px;padding:0 8px;box-shadow:0 3px 0 #f0b400;color:#1b2540}
+.lr-tog{background:none;border:0;color:#2563eb;font-weight:800;font-size:15px;cursor:pointer;padding:6px 0}
+.lr-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.lr-card{background:#f6f8ff;border:2px solid #dde3f5;border-radius:16px;padding:14px 16px;cursor:pointer}
+.lr-ch{font-size:24px;font-weight:900;margin-bottom:6px}.lr-cr{font-size:18px;margin-top:4px;line-height:1.45}
+.lr-cl{display:block;font-style:normal;font-size:13px;font-weight:800;color:#8a94ad}.lr-cr .lr-k,.lr-ve .lr-k{padding:0 5px;box-shadow:0 2px 0 #f0b400}
+.lr-tl{width:100%;max-width:760px;display:block;margin:0 auto 10px}.lr-tt{font:800 15px inherit;font-family:inherit}.lr-tl1{font-family:inherit;font-weight:900;font-size:19px;fill:#1d3a8a}.lr-tc{font-family:inherit;font-weight:800;font-size:17px;fill:#1b2540}
+.lr-pt{margin:0 0 14px}.lr-ptr{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin-bottom:8px}
+.lr-ps{display:flex;flex-direction:column;justify-content:flex-end;background:#eef3ff;border:2px solid #c9d3f5;border-radius:14px;padding:6px 14px}
+.lr-ps span{font-size:13px;font-weight:800;color:#5b6785}.lr-ps b{font-size:22px;font-weight:900;color:#1b2540}
+.lr-ptr .lr-ps:nth-of-type(2){background:#fff3c4;border-color:#f0b400}.lr-pa{align-self:center;font-weight:900;color:#8a94ad;font-size:20px}
+.lr-pc{margin:2px 0 0;font-weight:800;color:#1b2540}
+.lr-uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.lr-use{display:flex;gap:12px;align-items:flex-start;background:#f6f8ff;border-radius:16px;padding:14px 16px;font-size:19px;line-height:1.4;cursor:pointer}
+.lr-use b{flex:none;width:30px;height:30px;border-radius:50%;background:#ffe066;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.lr-use i{display:block;color:#5b6785;margin-top:4px}
+.lr-vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.lr-vc{border:3px solid #dde3f5;border-radius:16px;padding:14px 16px}.lr-vc.me{border-color:#25a244;background:#f0fbf2}
+.lr-vh{font-weight:900;font-size:17px;color:#1d3a8a;margin-bottom:6px}.lr-ve{font-size:21px;font-weight:800;cursor:pointer}.lr-vc p{margin:6px 0 0;color:#5b6785;font-weight:700}
 .l-err{font-size:clamp(24px,2.8vw,36px);font-weight:800;border-radius:16px;padding:16px 20px;margin:10px 0;cursor:pointer}
 .l-err.bad{background:#ffe0e6;color:#9f1239;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(159,18,57,.5)}
 .l-err.good{background:#d8f5d0;color:#14532d;animation:pop .35s}
@@ -10123,7 +10152,7 @@ function tone(freqs,dur=0.18,type="sine",vol=0.18){
 const sfx={correct:()=>tone([523,659,784,1047],0.16,"triangle"),wrong:()=>tone([220,160],0.35,"sawtooth"),lock:()=>tone([440],0.12,"square"),
   life:()=>tone([660,880],0.12),win:()=>tone([523,659,784,1047,1319,1568],0.2,"triangle"),buzz:()=>tone([140],0.7,"sawtooth"),
   ding:()=>tone([1318],0.25,"sine",0.15),tick:()=>tone([1200],0.03,"square",0.05),bankrupt:()=>tone([300,200,120],0.3,"sawtooth"),dd:()=>tone([392,523,659,784,659,784],0.12,"triangle")};
-document.querySelectorAll(".soundBtn").forEach(b=>b.onclick=()=>{sound=!sound;document.querySelectorAll(".soundBtn").forEach(x=>x.textContent=sound?"🔊 Sound on":"🔇 Sound off");});
+document.querySelectorAll(".soundBtn").forEach(b=>b.onclick=()=>{sound=!sound;if(!sound&&window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){};document.querySelectorAll(".soundBtn").forEach(x=>x.textContent=sound?"🔊 Sound on":"🔇 Sound off");});
 document.querySelectorAll(".quitBtn").forEach(b=>b.onclick=()=>{
   showModal(`<h3>Quit this game?</h3><p>You'll go back to the menu. This game won't be saved.</p><div class="row"><button class="btn" id="qNo">Keep playing</button><button class="btn gold" id="qYes">Quit</button></div>`,()=>{
     $("qNo").onclick=hideModal; $("qYes").onclick=()=>{hideModal(); if(T){T.phase="idle";tPublish();T=null;} D=null; XO=null; C4=null; CH=null; HM=null; NG_QUIT.forEach(f=>{try{f();}catch(e){}}); if(SL){clearInterval(SL.ti);SL=null;} GW=null; SE=null; OW=null; PR=null; clearInterval(owTimer); if(CP)cpPublish(false); CP=null; clearTimeout(cpTimer); repNew(); try{speechSynthesis.cancel();}catch(e){} show("home");};
@@ -14863,7 +14892,7 @@ function repCopyOld(t,ok){const ta=document.createElement("textarea");ta.value=t
 let SAY_LAST="";
 const sayClean=t=>qStrip(t).replace(/_{3,}/g," blank ").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,"").replace(/\s+/g," ").trim();
 function say(text,force){
-  SAY_LAST=text;if(!(S.tts||force)||!window.speechSynthesis)return;
+  SAY_LAST=text;if(!(S.tts||force)||!window.speechSynthesis||(typeof sound!=="undefined"&&!sound))return;
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(sayClean(text));u.lang="en-GB";u.rate=S.ttsRate||0.9;
     const v=voicePick();if(v){u.voice=v;u.lang=v.lang;}speechSynthesis.speak(u);}catch(e){}
 }
@@ -15855,6 +15884,143 @@ const L_LEVELS=[["pre","Pre-A1","Starters"],["A1","A1","Movers"],["A2","A2","Fly
 const E_LEVELS=[["P","Pre-A1","Starters"],["A1","A1","Movers"],["A2","A2","Flyers · KET"],["B1","B1","PET"],["B2","B2","FCE"],["C1","C1","CAE"],["C2","C2","CPE"]];
 let LMODE="g";
 const lList=()=>LMODE==="e"?EMO_LESSONS:LESSONS,lLevels=()=>LMODE==="e"?E_LEVELS:L_LEVELS,lLvKey=()=>LMODE==="e"?"elv":"llv";
+
+const LR_SIGN={"➕":"positive","➖":"negative","❓":"question"};
+const LR_DG={
+be:{m:[["r",220,420,"I am happy"]],c:"am / is / are → how things are now"},
+hg:{m:[["r",220,420,"I've got a bike"]],c:"things we have now"},
+there:{t:"sc",l:"one",r:"lots",p:[[8,"There is","a cat"],[50,"There are","two cats"],[92,"There are","lots of cats"]],c:"one thing → is · two or more → are"},
+can:{t:"sc",l:"not able",r:"able",p:[[10,"can't","Fish can't walk."],[90,"can","Birds can fly."]],c:"can / can't + verb – what we are able to do"},
+ps:{m:[["x",100],["x",170],["x",240],["x",400],["x",470],["x",540]],c:"again and again – habits and facts"},
+pc:{m:[["w",275,365,"I'm eating"]],c:"happening right now"},
+qw:{t:"pt",rows:[[["question word","Where"],["be","is"],["subject","the cat?"]],[["question word","What"],["do / does","do"],["subject","you"],["verb","like?"]]],c:"question word first, then be or do"},
+art:{m:[["a",110,260],["x",110,"_I saw a cat."],["x",260,"_The cat was black."]],c:"first time → a / an · second time → the"},
+poss:{t:"pt",rows:[[["owner","my / your / Tom's"],["thing","bag"]],[["it's…","It's"],["owner alone","mine / yours / Tom's"]]],c:"before a noun → my · alone → mine"},
+prep:{t:"sc",l:"small time",r:"big time",p:[[8,"at","5 o'clock"],[50,"on","Monday, 3rd May"],[92,"in","June, 2025, summer"]],c:"at a time → on a day → in a month or year"},
+pas:{m:[["x",150,"yesterday"],["s",160]],c:"finished in the past – we often say when"},
+pac:{m:[["w",70,230,"I was cooking"],["x",170,"_the phone rang"]],c:"long action in progress + short action"},
+pp:{m:[["x",130],["a",130,316]],c:"past action → still important now"},
+fs:{m:[["a",324,480],["x",480,"I'll help"]],c:"decision now → action in the future"},
+gt:{m:[["f",200,"plan"],["x",480,"I'm going to…"],["a",200,480]],c:"plan made before now → action in the future"},
+c0:{m:[["x",100],["x",180],["x",260],["x",400],["x",480],["x",560]],c:"if A happens → B happens, every time"},
+comp:{t:"sc",l:"",r:"",p:[[8,"tall","Ann"],[50,"taller (than)","Ben"],[92,"the tallest","Carl"]],c:"one → comparing two → the most of three or more"},
+qty:{t:"sc",l:"nothing",r:"lots",p:[[5,"not any","no milk"],[35,"a few / a little","3 apples"],[65,"some","some milk"],[95,"a lot of","lots!"]],c:"many = countable · much = uncountable"},
+must:{t:"sc",l:"✋ not allowed",r:"✅ necessary",p:[[6,"mustn't","Don't do it!"],[50,"don't have to","Your choice"],[94,"must / have to","You need to"]],c:"mustn't ≠ don't have to"},
+should:{t:"sc",l:"soft advice",r:"strong rule",p:[[8,"could","You could ask."],[50,"should","You should rest."],[92,"must","You must stop!"]],c:"should = good advice"},
+ut:{m:[["x",80],["x",140],["x",200],["s",235]],c:"a past habit – not true now"},
+toen:{t:"sc",l:"too little",r:"too much",p:[[8,"not … enough","not old enough"],[50,"enough","just right ✅"],[92,"too","too cold"]],c:"too = a problem · enough = the right amount"},
+ppc:{m:[["w",110,318,"I've been waiting"]],c:"started in the past and still going on now"},
+pap:{m:[["x",90,"1st: train left"],["x",230,"2nd: I arrived"]],c:"the earlier of two past actions → had + pp"},
+c1:{m:[["x",420,"if it rains"],["x",540,"we'll stay"],["a",420,540]],c:"a real possibility in the future"},
+c2:{m:[["q",420,"if I had wings"],["q",550,"I'd fly"]],c:"imaginary – now or in the future (not real)"},
+ppvps:{m:[["x",110,"in 2019"],["s",120],["x",220],["a",220,316]],c:"past simple: finished time · present perfect: linked to now"},
+pas1:{t:"pt",rows:[[["the thing","Cars"],["be + past participle","are made"],["(by + who)","in Japan."]],[["the thing","It"],["be + past participle","was built"],["(by + who)","by Romans."]]],c:"the action is more important than who did it"},
+rs1:{m:[["x",320,"_“I am tired”"],["x",150,"_he said he was tired"],["a",320,150]],c:"reported speech: go one step back in time"},
+gi:{t:"pt",rows:[[["enjoy / finish / mind","I enjoy"],["-ing","swimming."]],[["want / decide / hope","I want"],["to + verb","to swim."]]],c:"learn the verbs in groups"},
+rel:{t:"pt",rows:[[["noun","the man"],["who / which / that","who"],["more information","lives here"]]],c:"who = people · which = things · where = places"},
+may:{t:"sc",l:"0% sure",r:"100% sure",p:[[30,"might / could","maybe"],[55,"may","perhaps"],[95,"will","certain"]],c:"may / might / could = possible, not certain"},
+qt:{t:"pt",rows:[[["positive","You're tired,"],["negative tag","aren't you?"]],[["negative","She didn't go,"],["positive tag","did she?"]]],c:"positive → negative tag · negative → positive tag"},
+sosuch:{t:"pt",rows:[[["so","so"],["adjective","tired"]],[["such (a)","such a"],["adjective + noun","nice day"]]],c:"noun? → such · no noun? → so"},
+papc:{m:[["w",60,200,"it had been raining"],["f",210,"then"]],c:"in progress up to a moment in the past"},
+fc:{m:[["w",430,530,"I'll be working"],["f",480,"8 pm"]],c:"in progress at a time in the future"},
+fp:{m:[["x",440,"I'll have finished"],["f",530,"by 6"]],c:"finished before a time in the future"},
+c3:{m:[["q",120,"if I had known"],["q",250,"I'd have helped"]],c:"imaginary past – it didn't happen"},
+calt:{t:"pt",rows:[[["Unless","Unless you hurry,"],["result","you'll miss it."]],[["action now","Take water"],["in case","in case you get thirsty."]]],c:"unless = if not · in case = to be safe"},
+pas2:{t:"pt",rows:[[["the thing","The house"],["be (any tense)","is being / has been / will be"],["past participle","painted."]]],c:"change only the be – the past participle stays"},
+caus:{t:"pt",rows:[[["have / get","I had"],["object","my car"],["past participle","washed."]]],c:"someone else did it for me"},
+rs2:{t:"pt",rows:[[["asked","She asked"],["wh- / if","where"],["subject + verb","I lived."]],[["told + person","He told me"],["(not) to + verb","to sit down."]]],c:"no question mark, normal word order"},
+wish:{m:[["q",150,"I wish I'd gone"],["q",380,"I wish I were taller"]],c:"wish + one tense back: now → past · past → past perfect"},
+ded:{t:"sc",l:"0% sure",r:"100% sure",p:[[6,"can't be","No way!"],[50,"might / could be","Maybe"],[94,"must be","I'm sure"]],c:"must ↔ can't (not mustn't)"},
+pmod:{m:[["q",170,"I should have studied"]],c:"looking back at the past – it didn't happen"},
+bused:{m:[["x",70],["x",130],["x",190],["s",225],["r",360,560,"I'm used to it"]],c:"used to = past habit · be used to = normal now"},
+nrel:{t:"pt",rows:[[["noun","My uncle,"],["who / which…,","who lives in Rome,"],["rest","is 60."]]],c:"extra information between commas"},
+link:{t:"pt",rows:[[["sentence","It rained,"],["although / but","but"],["sentence","we went out."]],[["despite","Despite"],["noun / -ing","the rain,"],["sentence","we went out."]]],c:"although + sentence · despite + noun"},
+fpc:{m:[["w",330,500,"I'll have been working"],["f",510,"by 6"]],c:"how long, up to a time in the future"},
+cm:{m:[["q",140,"_if I'd studied"],["q",420,"_I'd be a doctor now"],["a",140,400]],c:"imaginary past → imaginary present result"},
+cinv:{t:"pt",rows:[[["Had / Were / Should","Had"],["subject","I"],["verb…,","known,"],["result","I'd have helped."]]],c:"no if – the helping verb comes first"},
+rverb:{t:"pt",rows:[[["verb","He promised"],["to + verb","to call."]],[["verb + person","She advised me"],["to + verb","to rest."]],[["verb","He denied"],["-ing","taking it."]]],c:"each reporting verb has its own pattern"},
+ninv:{t:"pt",rows:[[["negative word","Never"],["helping verb","have"],["subject","I"],["verb…","seen such a mess!"]]],c:"like a question: helping verb before subject"},
+cleft:{t:"pt",rows:[[["What…","What I need"],["is","is"],["focus","a holiday."]],[["It was","It was"],["focus","Tom"],["who / that…","who called."]]],c:"move the important part into focus"},
+part:{t:"pt",rows:[[["-ing / -ed clause","Feeling tired,"],["main clause","I went to bed."]],[["Having + pp","Having finished,"],["main clause","she left."]]],c:"same subject in both parts"},
+ipass:{t:"pt",rows:[[["It","It"],["is said / believed","is said"],["that…","that he's rich."]],[["subject","He"],["is said","is said"],["to + verb","to be rich."]]],c:"used in news and formal English"},
+itstime:{t:"pt",rows:[[["It's time","It's time"],["subject + past","we went."]],[["I'd rather","I'd rather"],["subject + past","you stayed."]]],c:"past form, but the meaning is now"},
+fip:{m:[["f",140,"then"],["x",260,"would happen"],["a",140,260]],c:"the future seen from a moment in the past"}
+};
+const LR_VS={
+ pp:["Past simple","I *saw* it yesterday.","Time is said: yesterday, in 2020, ago","I *have seen* it.","No time said: ever, just, already, yet"],
+ ppvps:["Past simple","I *visited* Rome in 2019.","Finished time is said","I *have visited* Rome.","Experience – no time said"],
+ pas:["Present perfect","I *have lost* my keys.","No time said – the result is now","I *lost* my keys yesterday.","Finished time: yesterday, ago, last week"],
+ ps:["Present continuous","She *is playing* now.","Happening right now","She *plays* every day.","Habits, routines and facts"],
+ pc:["Present simple","She *plays* every day.","Habits and routines","She *is playing* now.","Happening right now"],
+ fs:["Going to","I'm *going to* visit Gran.","A plan made before now","OK, I*'ll* help you!","A decision made now"],
+ gt:["Will","OK, I*'ll* help you!","A decision made now","I'm *going to* visit Gran.","A plan made before now"],
+ pac:["Past simple","The phone *rang*.","Short, finished action","I *was cooking* when the phone rang.","Long action in progress"],
+ ppc:["Present perfect","I*'ve written* 3 emails.","Result – how many?","I*'ve been writing* emails all day.","Activity – how long?"],
+ pap:["Past simple","I *got* to the station.","The later action","The train *had left*.","The earlier action"],
+ ut:["Present simple","I *play* tennis now.","True now","I *used to* play football.","True before – not now"],
+ c1:["Second conditional","If I *won* the lottery, I*'d* buy a house.","Imaginary or unlikely","If it *rains*, we*'ll* stay home.","Real and possible"],
+ c2:["First conditional","If it *rains*, we*'ll* stay home.","Real and possible","If I *won* the lottery, I*'d* buy a house.","Imaginary or unlikely"],
+ must:["Don't have to","You *don't have to* come.","No need – you can choose","You *mustn't* touch it.","Not allowed ✋"]
+};
+function lrKey(c){return esc(c).replace(/\*([^*]+)\*/g,'<span class="lr-k">$1</span>');}
+function lrDiagram(d){
+  if(!d)return"";
+  if(d.t==="pt")return `<div class="lr-pt">${d.rows.map(r=>`<div class="lr-ptr">${r.map((c,i)=>`${i?'<span class="lr-pa">+</span>':""}<div class="lr-ps"><span>${esc(c[0])}</span><b>${esc(c[1])}</b></div>`).join("")}</div>`).join("")}<p class="lr-pc">${esc(d.c)}</p></div>`;
+  if(d.t==="sc"){const X=v=>40+v*5.6;
+    return `<svg class="lr-tl" viewBox="0 0 640 150" role="img" aria-label="${esc(d.c)}">
+     <defs><linearGradient id="lrg"><stop offset="0" stop-color="#ff8fa3"/><stop offset=".5" stop-color="#ffd75e"/><stop offset="1" stop-color="#7ae582"/></linearGradient></defs>
+     <rect x="40" y="62" width="560" height="10" rx="5" fill="url(#lrg)"/>
+     ${d.l?`<text x="40" y="96" class="lr-tt" fill="#5b6785">${esc(d.l)}</text>`:""}${d.r?`<text x="600" y="96" text-anchor="end" class="lr-tt" fill="#5b6785">${esc(d.r)}</text>`:""}
+     ${d.p.map(([v,l,sb])=>`<circle cx="${X(v)}" cy="67" r="11" fill="#1d3a8a" stroke="#fff" stroke-width="3"/><text x="${X(v)}" y="44" text-anchor="${v<15?"start":v>85?"end":"middle"}" class="lr-tl1">${esc(l)}</text><text x="${X(v)}" y="${d.l||d.r?118:100}" text-anchor="${v<15?"start":v>85?"end":"middle"}" class="lr-tt" fill="#5b6785">${esc(sb)}</text>`).join("")}
+     <text x="320" y="144" text-anchor="middle" class="lr-tc">${esc(d.c)}</text></svg>`;}
+  const L=(v,t,c)=>t?`<text x="${v}" y="${t[0]==="_"?96:38}" text-anchor="${v<90?"start":v>550?"end":"middle"}" class="lr-tt" fill="${c}">${esc(t.replace(/^_/,""))}</text>`:"";
+  const op={
+   x:(v,t)=>`<path d="M${v-8} 52l16 16M${v+8} 52l-16 16" stroke="#d6246e" stroke-width="5" stroke-linecap="round"/>`+L(v,t,"#d6246e"),
+   q:(v,t)=>`<circle cx="${v}" cy="60" r="12" fill="#fff" stroke="#7c3aed" stroke-width="3" stroke-dasharray="4 3"/><text x="${v}" y="66" text-anchor="middle" class="lr-tt" fill="#7c3aed">?</text>`+L(v,t,"#7c3aed"),
+   w:(a,b,t)=>{let p=`M${a} 60`;for(let x=a;x<b;x+=20)p+=` q5 -12 10 0 q5 12 10 0`;return `<path d="${p}" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>`+L((a+b)/2,t,"#2563eb");},
+   f:(v,t)=>`<line x1="${v}" y1="44" x2="${v}" y2="80" stroke="#7c3aed" stroke-width="3" stroke-dasharray="5 4"/><text x="${v}" y="98" text-anchor="middle" class="lr-tt" fill="#7c3aed">${esc(t||"")}</text>`,
+   a:(a,b)=>`<path d="M${a} 48 Q${(a+b)/2} 14 ${b} 48" fill="none" stroke="#d96d12" stroke-width="3.5" stroke-dasharray="7 5"/><circle cx="${b}" cy="48" r="5" fill="#d96d12"/>`,
+   s:v=>`<line x1="${v}" y1="44" x2="${v}" y2="76" stroke="#5b6785" stroke-width="4" stroke-linecap="round"/>`,
+   r:(a,b,t)=>`<rect x="${a}" y="49" width="${b-a}" height="22" rx="11" fill="#25a244" fill-opacity=".22" stroke="#25a244" stroke-width="2"/>`+L((a+b)/2,t,"#1d7a35")
+  };
+  const nowL=!d.m.some(m=>{const t=m[0]==="a"?"":m[0]==="w"||m[0]==="r"?m[3]:m[2];return t&&t[0]!=="_"&&Math.abs((m[0]==="w"||m[0]==="r"?(m[1]+m[2])/2:m[1])-320)<90;});
+  return `<svg class="lr-tl" viewBox="0 0 640 136" role="img" aria-label="Timeline: ${esc(d.c)}">
+   <line x1="20" y1="60" x2="620" y2="60" stroke="#9aa6c7" stroke-width="3"/><path d="M610 52l12 8-12 8" fill="#9aa6c7"/>
+   <text x="24" y="92" class="lr-tt" fill="#5b6785">past</text><text x="600" y="92" text-anchor="end" class="lr-tt" fill="#5b6785">future</text>
+   <rect x="317" y="42" width="6" height="36" rx="3" fill="#25a244"/><text x="320" y="${nowL?30:96}" text-anchor="middle" class="lr-tt" fill="#25a244">NOW</text>
+   ${d.m.map(m=>op[m[0]](...m.slice(1))).join("")}<text x="320" y="128" text-anchor="middle" class="lr-tc">${esc(d.c)}</text></svg>`;
+}
+function lRuleHTML(L){
+  const F=L.form||[],hd=F[0]||[],bd=F.slice(1),sg=/^(➕|➖|❓)/,colF=hd.slice(1).some(c=>sg.test(c)),rowF=!colF&&bd.some(r=>sg.test(r[0]||""));
+  let make="";
+  if((colF||rowF)&&bd.length){
+    const st=LS.rb||(LS.rb={r:colF&&bd.length>1?bd.length-1:0,c:1});if(st.r>=bd.length)st.r=0;if(st.c>=hd.length)st.c=1;
+    const nice=c=>{const m=String(c).match(sg);return m&&LR_SIGN[m[1]]&&String(c).trim()===m[1]?m[1]+" "+LR_SIGN[m[1]]:c;};
+    const rowChips=bd.map((r,i)=>`<button class="lr-chip ${i===st.r?"on":""}" data-rb="r:${i}">${esc(nice(r[0]))}</button>`).join(""),
+      colChips=hd.length>2?hd.slice(1).map((c,i)=>`<button class="lr-chip ${i+1===st.c?"on":""}" data-rb="c:${i+1}">${esc(nice(c))}</button>`).join(""):"";
+    const cell=bd[st.r][st.c]||"";
+    const rl=colF?["Who?","Which form?"]:["Which form?","Which one?"];
+    make=`<div class="lr-pick"><span class="lr-q">${rl[0]}</span>${rowChips}</div>
+      ${colChips?`<div class="lr-pick"><span class="lr-q">${rl[1]}</span>${colChips}</div>`:hd[1]?`<p class="lr-note">${esc(hd[1])}</p>`:""}
+      <div class="lr-out" id="lr-out" data-say="${esc(lPlain(cell))}">${lrKey(cell)}</div>
+      <button class="lr-tog" id="lr-tog">${LS.rt?"▲ Hide the table":"▼ See the whole table"}</button>
+      ${LS.rt?`<table class="l-tab">${F.map((r,i)=>`<tr>${r.map(c=>i===0?`<th>${esc(c)}</th>`:`<td>${lHL(c)}</td>`).join("")}</tr>`).join("")}</table>`:""}`;
+  }else if(bd.length){
+    make=`<div class="lr-cards">${bd.map(r=>`<div class="lr-card" data-say="${esc(lPlain(r[r.length-1]||r[0]))}">
+      <div class="lr-ch">${lrKey(r[0]||"")}</div>${r.slice(1).map((c,i)=>c?`<div class="lr-cr">${hd[i+1]?`<em class="lr-cl">${esc(hd[i+1])}</em>`:""}${lrKey(c)}</div>`:"").join("")}</div>`).join("")}</div>`;
+  }
+  const uses=(L.use||[]).map((u,i)=>{const m=u.match(/<i>([\s\S]*?)<\/i>/),t=u.replace(/<i>[\s\S]*<\/i>/,"").replace(/[:\s]+$/,"").trim();
+    return `<div class="lr-use" ${m?`data-say="${esc(m[1].replace(/<[^>]+>/g,""))}"`:""}><b>${i+1}</b><div>${t||u}${m&&t?`<i>${m[1]}</i>`:""}</div></div>`;}).join("");
+  const dg=LMODE==="e"?null:LR_DG[L.id],pt=dg&&dg.t==="pt"?lrDiagram(dg):"",tl=dg&&dg.t!=="pt"?lrDiagram(dg):"",vs=LMODE==="e"?null:LR_VS[L.id];
+  return `<h2 class="l-h">${LMODE==="e"?"📘 Learn it":"📘 The rule"}: ${esc(L.n)}</h2>
+   <section class="lr-sec"><h3><span>1</span> How do we make it?${(colF||rowF)?` <small>Tap to change the sentence</small>`:""}</h3>${pt}${make}</section>
+   ${uses||tl?`<section class="lr-sec"><h3><span>2</span> When do we use it?</h3>${tl}<div class="lr-uses">${uses}</div></section>`:""}
+   <section class="lr-sec"><h3><span>${uses||tl?3:2}</span> Remember</h3>
+    ${L.tip?`<div class="l-tip">💡 ${esc(L.tip)}</div>`:""}
+    ${vs?`<div class="lr-vs"><div class="lr-vc me"><div class="lr-vh">✅ ${esc(L.n)}</div><div class="lr-ve" data-say="${esc(lPlain(vs[3]))}">${lrKey(vs[3])}</div><p>${esc(vs[4])}</p></div>
+      <div class="lr-vc"><div class="lr-vh">↔️ ${esc(vs[0])}</div><div class="lr-ve" data-say="${esc(lPlain(vs[1]))}">${lrKey(vs[1])}</div><p>${esc(vs[2])}</p></div></div>`:""}
+   </section>`;
+}
 const L_STEPS=[["👀","Examples"],["🤔","Check"],["📘","The rule"],["📏","Rule check"],["⚠️","Spot the mistake"],["✏️","Quick quiz"],["🎮","Play"]];
 const lHL=s=>esc(s).replace(/\*([^*]+)\*/g,'<mark>$1</mark>');
 const lPlain=s=>String(s).replace(/\*/g,"");
@@ -15941,10 +16107,7 @@ function lRender(){
       ${a!==undefined?`<div class="l-fb ${a===1?"ok":"no"}">${a===1?"✔ Yes, that's right!":"✘ Not quite – the answer is: "+esc(c[1])}</div>`:""}`;
     if(a===undefined)say(c[0]+" "+c[ord[0]]+", or "+c[ord[1]]+"?");
   }else if(step===2){
-    h=`<h2 class="l-h">${LMODE==="e"?"📘 Learn it":"📘 The rule"}: ${esc(L.n)}</h2>
-      <table class="l-tab">${L.form.map((r,i)=>`<tr>${r.map(c=>i===0?`<th>${esc(c)}</th>`:`<td>${lHL(c)}</td>`).join("")}</tr>`).join("")}</table>
-      <div class="l-use"><b>When do we use it?</b><ul>${L.use.map(u=>`<li>${u}</li>`).join("")}</ul></div>
-      <div class="l-tip">💡 ${esc(L.tip)}</div>`;
+    h=lRuleHTML(L);
     say("");
   }else if(step===3){
     if(!L.rq.length){h=`<h2 class="l-h">📏 Rule check</h2><p class="l-sub">No rule questions for this topic yet.</p>`;}
@@ -15984,6 +16147,8 @@ function lRender(){
   // events
   document.querySelectorAll("#l-slide [data-say]").forEach(el=>el.onclick=()=>say(el.dataset.say,true));
   if(step===1)document.querySelectorAll(".l-opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;LS.ans[sub]=i;i===1?sfx.correct():sfx.wrong();lRender();});
+  if(step===2){document.querySelectorAll("#l-slide [data-rb]").forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.rb.split(":");LS.rb=LS.rb||{r:0,c:1};LS.rb[k]=+v;sfx.ding&&sfx.ding();lRender();const o=$("lr-out");if(o)say(o.dataset.say,true);});
+    const t=$("lr-tog");if(t)t.onclick=()=>{LS.rt=!LS.rt;lRender();};}
   if(step===3)document.querySelectorAll(".l-opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.ri;LS.ans["r"+sub]=i;i===1?sfx.correct():sfx.wrong();lRender();});
   if(step===4){if($("l-show"))$("l-show").onclick=()=>{LS.ans["e"+sub]=1;sfx.ding();lRender();};
     const sp=lSpot(L.err[sub]);document.querySelectorAll("#l-slide .l-w").forEach(b=>b.onclick=()=>{const i=+b.dataset.w;
