@@ -16580,7 +16580,7 @@ const AV_BG=["#f1e9ff","#ffe4e6","#fff3c4","#d1fae5","#dbeafe","#fde68a","#c7d2f
 const withTone=(e,t)=>{if(!t)return e;const c=[...e];return c[0]+t+c.slice(1).join("");};
 const avBg=st=>st&&st.avc?`background:${st.avc}`:"";
 const GRPS=[["kids","🧒","Kids","Picture words and fun games"],["teens","🧑","Teens & adults","Grammar, vocabulary and speaking"],["exam","🎓","Exam preparation","Cambridge, IELTS and the DET"]];
-const PICKS={kids:["hm","mp","d","rc","ws","o"],teens:["p","page:verbs","o","m","pb","sb","eh"],exam:["page:det","page:ielts","ex","se","wf","eh"]};
+const PICKS={kids:["hm","mp","d","rc","ws","o"],teens:["p","page:verbs","o","m","pb","sb","eh"],exam:["page:det","page:ielts","ex","wf","eh"]};
 const DOORS=[["learn","📘","Learn","Exam practice, lessons and practice questions"],["games","🎮","Play games","Game shows, board games, word games, puzzles and arcade"],["teach","🧑‍🏫","Teachers","Tools for live lessons, starting with speaking"]];
 let VIEW="main";
 function tileKey(t){return t.dataset.g?t.dataset.g:t.dataset.page?"page:"+t.dataset.page:t.id?"#"+t.id:"";}
@@ -16700,7 +16700,9 @@ const TT_EXAM_KEYS=["se","page:ielts","page:det","ex","wf","eh","p","o","pb","m"
 const ttLvKey=()=>store.get("tt-level",null);
 const ttLv=()=>{const k=ttLvKey();return TT_LV.find(x=>x.k===k)||TT_EXTRA.find(x=>x.k===k)||null;};
 const ttStyle=l=>`--c:${l.c};${l.ink?`--ink:${l.ink}`:""}`;
-function ttFits(key,l){if(!l||l.k==="all"||key==="page:spider")return true;if(l.k==="exam")return TT_EXAM_KEYS.includes(key);
+/* games that need a teacher or a group: only shown in teacher mode */
+const TT_CLASS_ONLY=["t","bi","sl","cp","se"];
+function ttFits(key,l){if(TT_CLASS_ONLY.includes(key)&&pqMode()!=="teacher")return false;if(!l||l.k==="all"||key==="page:spider")return true;if(l.k==="exam")return TT_EXAM_KEYS.includes(key);
   const f=TT_FIT[key];return !f||(l.r>=f[0]&&l.r<=f[1]);}
 function ttBtn(l){const sel=ttLvKey()===l.k?" sel":"";
   return l.sub?`<button class="lv-b${sel}" style="${ttStyle(l)}" data-lv="${l.k}"><span class="lv-e">${l.e}</span><div style="text-align:left"><b>${l.n}</b><small>${l.sub}</small></div></button>`
@@ -16874,7 +16876,7 @@ new MutationObserver(()=>{const b=$("si-box");if(b&&TT_L!=="en")ttTr(b);}).obser
   const chips=document.querySelector("#home .hub-top>.chips");
   if(chips&&!chips.querySelector(".tt-lang"))chips.insertAdjacentHTML("beforeend",ttLangSelect("tt-hub-lang"));
   /* games that need a teacher or a class (describing, bingo calling, speaking tasks, buzzing in) */
-  ["t","bi","sl","cp"].forEach(g=>{const t=document.querySelector(`#home .tile[data-g="${g}"]`);if(t)t.classList.add("teacher-only");});
+  TT_CLASS_ONLY.forEach(g=>{const t=document.querySelector(`#home .tile[data-g="${g}"]`);if(t)t.classList.add("teacher-only");});
   /* "slides for screen sharing" only means something to the teacher */
   document.querySelectorAll("#home .tile .tag").forEach(t=>{if(/screen sharing/.test(t.textContent)){t.dataset.full=t.textContent;t.dataset.short=t.textContent.replace(/\s*·\s*slides for screen sharing/,"");}});
   const pm=document.getElementById("hub-main");
@@ -16919,12 +16921,14 @@ let GCAT=null;
 (function(){
   const home=document.getElementById("home"),row=document.getElementById("hub-tools");
   if(row)row.style.display="none";
+  home.querySelectorAll(".hsec .tile.teacher-only").forEach(t=>{const b=document.createElement("span");b.className="tt-badge";b.textContent="🧑‍🏫 Teacher only";t.append(b);});
   const st=document.createElement("style");st.textContent=`
   .tt-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.tt-tools .btn{text-align:left;font-size:16px;padding:12px 16px}
   #gcats{margin:0 0 30px}#gcats .door{min-height:150px}#gcats .gc-sub{font-size:18px;font-weight:800;margin:0 0 14px}
   .gc-shows{background:linear-gradient(135deg,#f5b400,#d98a00)}.gc-board{background:linear-gradient(135deg,#ef3b55,#b5122d)}.gc-words{background:linear-gradient(135deg,#22b455,#13803a)}.gc-puzzles{background:linear-gradient(135deg,#8b5cf6,#5b2bc4)}.gc-arcade{background:linear-gradient(135deg,#1fb5d6,#0b7fa6)}
   #gcats .door .di{font-size:40px}
-  #home.in-gcat .hsec[data-cat] h2{display:none!important}`;document.head.append(st);
+  #home.in-gcat .hsec[data-cat] h2{display:none!important}
+  .tt-badge{position:absolute;top:12px;right:12px;z-index:2;background:#fff;color:#46178f;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.2)}`;document.head.append(st);
   const box=document.createElement("div");box.id="gcats";box.className="hidden";
   const bar=document.getElementById("door-bar");bar.after(box);
   const secs=()=>[...home.querySelectorAll('.hsec[data-cat]')];
