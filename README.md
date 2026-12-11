@@ -19,4 +19,6 @@ Hosted on Cloudflare Pages; every push to `main` goes live.
 - `_headers` – browser caching rules for Cloudflare Pages
 - `connect4.html` – Team Connect Four (2–6 teams; more teams = bigger board), question mode, and "Let students join" (live game code) (Teachers door)
 - `join.html` – students join a live game at /join with the 4-digit code and play from their own device
+- `accounts.js` – online accounts (nickname + 4 or 6 digit PIN, no email) that work on any device, progress sync, and 🏫 My classes for teachers (class codes, see students' progress, give a new PIN); loaded at the end of index.html
+- `functions/api/acct.js` – Cloudflare Pages Function for online accounts and classes (same D1 database `DB`; tables are created automatically). PINs are hashed; 5 wrong tries = locked for 10 minutes
 - `functions/api/live.js` – Cloudflare Pages Function for live games; needs a D1 database bound as `DB` (tables are created automatically)
